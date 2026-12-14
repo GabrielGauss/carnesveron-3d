@@ -87,6 +87,8 @@ def proc_bones(Lf,idx,X0=None,Z0=None,VOX=0.004):
             bb=tproc&Rin
             if 'bone' in LOIN: bb=LOIN['bone']&(R|ndimage.binary_dilation(R,iterations=1))
             out['bife_angosto']=(bb,np.zeros_like(R))
+    if 'bone' in LOIN2 and 'bife_ancho' in idx:
+        out['bife_ancho']=(LOIN2['bone'].copy(),np.zeros(Lf.shape,bool))
     # ---- costillar: costillas con su recorrido real, embebidas contra la cara interna (pleura) ----
     RM=rib_maps(NZ,NX,X0,Z0,VOX) if X0 is not None else None
     for c in ('asado','falda'):
@@ -129,7 +131,7 @@ def proc_bones(Lf,idx,X0=None,Z0=None,VOX=0.004):
         if c in ('brazuelo','garron'): continue
         R=(Lf==idx[c]); Ri=ndimage.binary_erosion(R,st,iterations=1)
         b,cm=out[c]; Rp=Ri|np.roll(Ri,1,axis=1)
-        out[c]=(b&(Rp if c in ('aguja','bife_ancho','cogote','espinazo','pecho') else (R if c=='bife_angosto' else Ri)),cm&Ri)
+        out[c]=(b&(Rp if c in ('aguja','cogote','espinazo','pecho') or (c=='bife_ancho' and 'bone' not in LOIN2) else (R if c in ('bife_angosto','bife_ancho') else Ri)),cm&Ri)
     return out
 
 def fill_spine(L,solid,idx,ymid=124):
@@ -354,6 +356,25 @@ def cap_ventral(L,solid,idx,k,pct=35):
     return int(ex.sum())
 
 LOIN={}
+LOIN2={}
+def drop_islands(L,solid,k,zr=None,frac=0.08):
+    """Islas de un corte desconectadas de su cuerpo principal pasan al vecino más cercano (nada vuela suelto)."""
+    M=(L==k)&solid
+    Mo=ndimage.binary_opening(M,iterations=3)                  # corta puentes finos
+    lb,n=ndimage.label(Mo)
+    if n<1: return 0
+    sz=ndimage.sum(Mo,lb,range(1,n+1)); big=np.argmax(sz)+1
+    main=ndimage.binary_dilation(lb==big,iterations=4)&M
+    lb2,n2=ndimage.label(main); 
+    if n2>1:
+        s2=ndimage.sum(main,lb2,range(1,n2+1)); main=lb2==(np.argmax(s2)+1)
+    isl=M&~main
+    if not isl.any(): return 0
+    other=solid&(L>=0)&(L!=k)
+    zz=np.nonzero(isl.any((1,2)))[0]; sub=slice(max(zz.min()-3,0),zz.max()+4)
+    _,ind=ndimage.distance_transform_edt(~other[sub],return_indices=True)
+    r=isl[sub]; Ls=L[sub]; Ls[r]=L[sub][ind[0][r],ind[1][r],ind[2][r]]
+    return int(isl.sum())
 def loin_template(L,solid,idx,ymid=124,nv=7):
     """Bife angosto como en la res real (corte transversal tipo T-bone, IPCVA):
     apófisis espinosa en la línea media, cuerpo vertebral (media vértebra por el aserrado),
@@ -371,26 +392,44 @@ def loin_template(L,solid,idx,ymid=124,nv=7):
     xt=ndimage.uniform_filter1d(xt,9,mode='nearest')
     yi=np.arange(NY)[:,None].astype(float); xi=np.arange(NX)[None,:].astype(float)
     bone=np.zeros(L.shape,bool); eye=np.zeros(L.shape,bool); cap=np.zeros(L.shape,bool); pso=np.zeros(L.shape,bool)
+    part=np.zeros(L.shape,np.int8)
     Lv=(z1-z0)/nv
     for j,z in enumerate(zz):
         t=xt[j]; ph=((z-z0)%Lv)/Lv; u=(z-z0)/max(z1-z0-1,1)
         e=1.0-0.25*np.clip(abs(u-0.5)*2-0.6,0,1)/0.4             # extremos levemente más chicos (sierra)
         dy=ymid-yi; dx=t-xi
-        spin=(dy>=-0.5)&(dy<=1.2)&(dx>=1.5)&(dx<=24)&(ph>0.18)&(ph<0.82)
-        body=((dy/8.0)**2+((dx-30)/7.0)**2<1)&(dy>=-0.5)
-        disc=(ph<0.06)|(ph>0.94)
-        body&=~(disc&((dy>5)|(abs(dx-30)>5)))                      # disco: el cuerpo se angosta entre vértebras
-        tp=(dx>=23.5)&(dx<=26.2)&(dy>=6)&(dy<=6+22*e*(1-0.35*abs(ph-0.5)*2))&(ph>0.14)&(ph<0.86)
+        q=ph-0.5                                                   # posición dentro de la vértebra (-.5 .. .5)
+        # apófisis espinosa: lámina fina inclinada hacia craneal, punta redondeada
+        hs=np.clip((dx-1.5)/22.5,0,1)                              # 0 en la punta dorsal, 1 en la base
+        qs=q+0.16*(1-hs)                                           # inclinación
+        ws=0.16+0.12*hs                                            # más ancha en la base
+        spin=(dy>=-0.5)&(dy<=1.0+0.5*hs)&(dx>=1.5)&(dx<=24)&(np.abs(qs)<ws)
+        spin&=~((dx<4.5)&(np.abs(qs)>ws*np.sqrt(np.clip((dx-1.5)/3.0,0,1))))   # redondeo de la punta
+        # cuerpo vertebral: medio cilindro, más angosto en los discos
+        rb=7.2*(1-0.16*np.exp(-((np.abs(q)-0.5)/0.07)**2))
+        body=((dy/(rb+0.8))**2+((dx-30)/rb)**2<1)&(dy>=-0.5)
+        # apófisis transversa: se afina y se angosta hacia la punta, levemente caída
+        L_tp=22*e
+        s_=np.clip((dy-6)/L_tp,0,1)
+        th=1.6+1.3*(1-s_)
+        xc=24.9+1.2*s_**2
+        wq=0.30-0.14*s_
+        tp=(np.abs(dx-xc)<th/2)&(dy>=6)&(dy<=6+L_tp)&(np.abs(q-0.04)<wq)
+        tp&=~((s_>0.85)&(np.abs(q-0.04)>wq*np.sqrt(np.clip((1-s_)/0.15,0,1))))
         b=spin|body|tp
         # ojo (longissimus): superelipse que llena el ángulo espinosa/transversa
         ey=(dy-1.2-14.0*e)/(14.0*e); ex=(dx-12.5)/(11.0)
         oj=(np.abs(ey)**2.6+np.abs(ex)**2.6<1)&(dy>1.2)&(dx>1.0)&(dx<23.5)
+        oj|=(dy>=-0.5)&(dy<=4)&(dx>0.8)&(dx<23.5)                 # carne entre espinosas, a ras del aserrado
         cp=ndimage.binary_dilation(oj,iterations=2)&~oj&(dx>-0.5)&(dx<16)&(dy>1.2)
         cord=((dy-1.2-29*e)/(5.0))**2+((dx-9)/7.0)**2<1                 # cordón lateral del bife angosto
         cp|=cord&(dx>0)&~oj
         ps=(((dy-14.0)/11.0)**2+((dx-33.4)/8.2)**2<1)&(dx>26.2)&(dy>6.5)
         ps|=(dx>=23.5)&(dx<=26.4)&(dy>6)&(dy<=6+18*e)            # entre transversas: músculos intertransversos, sin hueco
         bone[z]=b; eye[z]=oj&~b; cap[z]=cp&~b&~oj; pso[z]=ps&~b&~oj&~cp
+        pz=np.zeros(b.shape,np.int8); pz[oj|cp]=1; pz[(cord|((dy>1.2+24*e)&cp))&~oj]=2
+        pso_z=ps&~b&~oj&~cp; pz[pso_z]=3; pz[pso_z&(dy<10.5)&(dx<31.0)]=4
+        part[z]=pz
     new=eye|cap|pso|bone
     allowed=(L<0)|~solid|R|Lo|np.isin(L,[idx[c] for c in ('vacio','matambre','hueso') if c in idx])
     new&=allowed
@@ -407,5 +446,140 @@ def loin_template(L,solid,idx,ymid=124,nv=7):
         _,ind=ndimage.distance_transform_edt(~other[sub],return_indices=True)
         rz=rest[sub]; tgt=L[sub][ind[0][rz],ind[1][rz],ind[2][rz]]
         Ls=L[sub]; Ls[rz]=tgt
-    LOIN['bone']=bone&new; LOIN['z']=(z0,z1)
+    drop_islands(L,solid,ka); drop_islands(L,solid,kl)
+    LOIN['bone']=bone&new; LOIN['z']=(z0,z1); LOIN['part']=np.where(new,part,0).astype(np.int8)
+    return int(new.sum()),int(rest.sum()),(z0,z1)
+
+
+def forearm(L,solid,idx,X0,Z0,Y0,VOX,bonedir,ymid=124):
+    """Brazuelo completo: columna muscular redonda a lo largo del radio, del codo (olécranon) hasta el carpo."""
+    import trimesh as _tm
+    def vox(f):
+        v=_tm.load(f,process=False).vertices
+        return np.c_[(Z0-v[:,2])/VOX,(v[:,1]-Y0)/VOX,(v[:,0]-X0)/VOX]
+    R=vox(bonedir+'/radius_L.ply'); U=vox(bonedir+'/ulna_L.ply')
+    c=R.mean(0); _,_,vt=np.linalg.svd(R-c,full_matrices=False); ax=vt[0]
+    if ax[2]<0: ax=-ax                                  # t crece hacia el codo (x dorsal)
+    tR=(R-c)@ax; tU=(U-c)@ax
+    t0=tR.min()+1.0; t1=max(tR.max(),tU.max())-2.0
+    k=idx['brazuelo']; NZ,NY,NX=L.shape
+    lo=np.floor(np.minimum(R.min(0),U.min(0))-18).astype(int); hi=np.ceil(np.maximum(R.max(0),U.max(0))+18).astype(int)
+    lo=np.maximum(lo,0); hi=np.minimum(hi,[NZ-1,NY-1,NX-1])
+    zz,yy,xx=np.mgrid[lo[0]:hi[0]+1,lo[1]:hi[1]+1,lo[2]:hi[2]+1]
+    Q=np.stack([zz,yy,xx],-1).reshape(-1,3).astype(float)
+    t=(Q-c)@ax
+    f=np.clip((t-t0)/(t1-t0),0,1)
+    cen=c+np.outer(t,ax)
+    cen[:,0]-=3.0*(0.4+0.6*f)                           # la masa muscular va por detrás (caudal) del radio
+    cen[:,1]=np.minimum(cen[:,1],ymid+4-(9+7*f))       # pata entera: sección redonda pegada a la línea media
+    r=9.0+7.5*f**0.8
+    r*=np.sqrt(np.clip(f/0.05,0,1))*0.25+0.75           # extremo distal redondeado
+    d=Q-cen; d-=np.outer(d@ax,ax); dist=np.sqrt((d[:,0]/1.0)**2+(d[:,1]/0.92)**2+(d[:,2])**2)
+    keep=(dist<r)&(t>=t0)&(t<=t1)
+    q=Q[keep].astype(int)
+    lab=L[q[:,0],q[:,1],q[:,2]]; sol=solid[q[:,0],q[:,1],q[:,2]]
+    low=q[:,2]<70
+    okm=(lab<0)|(~sol)|(lab==k)|np.isin(lab,[idx[n] for n in ('canilla',) if n in idx])|(low&np.isin(lab,[idx[n] for n in ('pecho','chingolo') if n in idx]))
+    q=q[okm]
+    L[q[:,0],q[:,1],q[:,2]]=k; solid[q[:,0],q[:,1],q[:,2]]=True
+    return int(len(q))
+
+def twin_lobes(I,a=6.5,b=5.2,sep=5.0,trim=0.07,stretch=1.0):
+    """Entraña gruesa (pilares del diafragma): dos lóbulos carnosos lado a lado con su veta, el extremo tendinoso más fino."""
+    P=np.argwhere(I).astype(float); c=P.mean(0); _,_,vt=np.linalg.svd(P-c,full_matrices=False); ax,v1,v2=vt
+    t=(P-c)@ax; t0,t1=np.percentile(t,[trim*100,100-trim*100])
+    _e=(stretch-1)*(t1-t0)/2; t0-=_e; t1+=_e
+    zz,yy,xx=np.nonzero(ndimage.binary_dilation(I,iterations=int(a+sep+12+_e)))
+    Q=np.c_[zz,yy,xx].astype(float); tq=(Q-c)@ax
+    nb=16; edges=np.linspace(t0,t1,nb+1); cen=[]
+    for i in range(nb):
+        m=(t>=edges[i])&(t<edges[i+1]); cen.append(P[m].mean(0) if m.any() else c+ax*(edges[i]+edges[i+1])/2)
+    cen=ndimage.uniform_filter1d(np.array(cen),5,axis=0); tc=(edges[:-1]+edges[1:])/2
+    cq=np.stack([np.interp(tq,tc,cen[:,d]) for d in range(3)],1)
+    cq+=np.outer(tq-np.clip(tq,tc[0],tc[-1]),ax)             # prolonga el eje en línea recta
+    ext=abs(v1[1])*(sep+a)+abs(v2[1])*b+1.5
+    cq[:,1]=np.minimum(cq[:,1],I.shape[1]-9-ext)          # entera, sin chocar con la línea media
+    f=np.clip((tq-t0)/(t1-t0),0,1)
+    s=(0.55+0.45*np.sqrt(f))*np.sqrt(np.clip(np.minimum(f,1-f)/0.07,0,1))
+    d=Q-cq; p1=d@v1; p2=d@v2
+    O=np.zeros(len(Q),bool)
+    for sg,sc in ((-1,1.0),(1,0.86)):
+        O|=((p1-sg*sep*s)/(a*s*sc+1e-6))**2+(p2/(b*s*sc+1e-6))**2<1
+    O&=(tq>=t0)&(tq<=t1)
+    R=np.zeros_like(I); q=Q[O].astype(int); R[q[:,0],q[:,1],q[:,2]]=True
+    return R
+
+
+def rib_template(L,solid,idx,ymid=124,nv=5):
+    """Bife ancho con hueso (IPCVA): media vértebra torácica aserrada, apófisis espinosa alta inclinada hacia caudal,
+    cuerpo vertebral y cabeza/cuello de costilla saliendo hacia lateral; el ojo de bife (longísimo + espinal) con su tapa
+    apoyado entre la espinosa y la costilla, carne a ras del aserrado."""
+    NZ,NY,NX=L.shape
+    ka=idx['bife_ancho']; R=(L==ka)&solid
+    zs=np.nonzero(R.any((1,2)))[0]
+    if not len(zs): return 0
+    cnt=R.sum((1,2)); zs=np.nonzero(cnt>400)[0]
+    z0=max(int(zs.min()),LOIN.get('z',(0,0))[1]); z1=int(zs.max())+1
+    if z1-z0<10: return 0
+    zz=np.arange(z0,z1)
+    xt=np.array([np.nonzero(solid[z,ymid-6:ymid+1].any(0))[0].max() if solid[z,ymid-6:ymid+1].any() else np.nan for z in zz],float)
+    ok=~np.isnan(xt); xt=np.interp(np.arange(len(zz)),np.nonzero(ok)[0],xt[ok]); xt=ndimage.uniform_filter1d(xt,9,mode='nearest')
+    yi=np.arange(NY)[:,None].astype(float); xi=np.arange(NX)[None,:].astype(float)
+    bone=np.zeros(L.shape,bool); eye=np.zeros(L.shape,bool); cap=np.zeros(L.shape,bool)
+    part=np.zeros(L.shape,np.int8)
+    Lv=(z1-z0)/nv
+    for j,z in enumerate(zz):
+        t=xt[j]; ph=((z-z0)%Lv)/Lv; q=ph-0.5; u=(z-z0)/max(z1-z0-1,1)
+        dy=ymid-yi; dx=t-xi
+        H=30.0+6.0*u                                          # espinosas más altas hacia la cruz
+        hs=np.clip((dx-1.5)/H,0,1)
+        qs=q-0.20*(1-hs)                                      # torácicas: inclinadas hacia caudal
+        ws=0.13+0.12*hs
+        spin=(dy>=-0.5)&(dy<=1.0+0.6*hs)&(dx>=1.5)&(dx<=H+1.5)&(np.abs(qs)<ws)
+        spin&=~((dx<4.5)&(np.abs(qs)>ws*np.sqrt(np.clip((dx-1.5)/3.0,0,1))))
+        bx=H+8.5
+        rb=7.0*(1-0.16*np.exp(-((np.abs(q)-0.5)/0.07)**2))
+        body=((dy/(rb+0.8))**2+((dx-bx)/rb)**2<1)&(dy>=-0.5)
+        # cabeza y cuello de costilla: del cuerpo hacia lateral y abajo (sigue hacia el asado)
+        s_=np.clip((dy-4)/26,0,1)
+        xc=bx-4+9*s_**1.4
+        rib=(np.abs(dx-xc)<1.7+0.5*(1-s_))&(dy>=4)&(dy<=30)&(np.abs(q-0.1)<0.22-0.05*s_)
+        b=spin|body|rib
+        # ojo de bife: redondo, apoyado sobre la costilla y contra la espinosa
+        cy,cx,ry,rx=13.5,H*0.60,12.5,H*0.40
+        rr=np.sqrt(((dy-cy)/ry)**2+((dx-cx)/rx)**2)
+        oj=(rr<1.0)&(dy>1.0)
+        oj|=(dy>=-0.5)&(dy<=4)&(dx>0.8)&(dx<bx-rb)               # carne entre espinosas, a ras del aserrado
+        oj|=(dy>=-0.5)&(dy<=cy+ry*0.7)&(dx>cx)&(dx<bx)           # sin huecos entre el ojo, el cuerpo y la costilla
+        oj&=dx<xc-1.6
+        # tapa / ceja: medialuna chata (~2 cm) que envuelve al ojo por arriba y por el costado, con su veta de grasa
+        th=np.arctan2(-(dx-cx)/rx,(dy-cy)/ry)                     # 0 = lateral, +pi/2 = dorsal
+        band=(rr>1.10)&(rr<1.10+5.2/ry*(0.55+0.45*np.sin(np.clip((th+0.55)/(2.55)*np.pi,0,np.pi))))
+        crest=band&(th>-0.55)&(th<2.0)&(dx>-0.5)&(dy>1.0)
+        seam=(rr>=1.0)&(rr<=1.10)&(th>-0.55)&(th<2.0)&(dx>-0.5)&(dy>1.0)   # veta (grasa intermuscular) – pertenece a la tapa
+        tapa=crest|seam
+        cp=ndimage.binary_dilation(oj|tapa,iterations=2)&~oj&~tapa&(dx>-0.5)&(dx<cx)&(dy>1.0)   # cobertura de grasa
+        cp|=tapa
+        bone[z]=b; eye[z]=oj&~b; cap[z]=cp&~b&~oj
+        pz=np.zeros(b.shape,np.int8); pz[oj|cp]=1
+        pz[(tapa|cp)&~oj]=6                                        # tapa / ceja (con su cobertura)
+        esp=(tapa|cp)&~oj&(th>1.15)                                     # extremo medial de la medialuna junto a la espinosa: espinal
+        pz[esp]=5
+        part[z]=pz
+    new=eye|cap|bone
+    allowed=(L<0)|~solid|R|np.isin(L,[idx[c] for c in ('hueso','asado','espinazo') if c in idx])
+    new&=allowed
+    old=R.copy(); old[:z0]=False; old[z1:]=False
+    keep=old&ndimage.binary_dilation(new,iterations=2)&~new
+    rest=old&~new&~keep
+    solid[new]=True
+    L[new]=ka
+    if rest.any():
+        other=solid&(L>=0)&(L!=ka)
+        sub=slice(max(z0-2,0),min(z1+2,NZ))
+        _,ind=ndimage.distance_transform_edt(~other[sub],return_indices=True)
+        rz=rest[sub]; tgt=L[sub][ind[0][rz],ind[1][rz],ind[2][rz]]
+        Ls=L[sub]; Ls[rz]=tgt
+    drop_islands(L,solid,ka)
+    LOIN2['bone']=bone&new; LOIN2['z']=(z0,z1); LOIN2['part']=np.where(new,part,0).astype(np.int8)
     return int(new.sum()),int(rest.sum()),(z0,z1)

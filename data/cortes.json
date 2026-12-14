@@ -221,7 +221,26 @@
    "grasa": "5 a 10 mm en el borde, con el cordón y el nervio debajo",
    "musculos": "Longísimo dorsal (el ojo), espinal y multífidos, con una tira de grasa y nervio en el borde.",
    "hueso": "Con hueso: mitad de las vértebras T11 a T13 y lumbares L1 a L6, con sus apófisis transversas y el extremo alto de las costillas 11 a 13. Sin hueso es el bife de chorizo.",
-   "subcortes": [],
+   "subcortes": [
+    {
+     "id": "ojo",
+     "nombre": "Ojo de bife angosto",
+     "musculo": "ojo",
+     "descripcion": "El longísimo dorsal: el centro magro y parejo del bife de chorizo."
+    },
+    {
+     "id": "cordon",
+     "nombre": "Cordón",
+     "musculo": "cordon",
+     "descripcion": "La tira de grasa y nervio del borde, que en la parrilla se dora y le da sabor."
+    },
+    {
+     "id": "t-bone",
+     "nombre": "Con lomo (T-bone)",
+     "musculo": "*tbone",
+     "descripcion": "El bife angosto cortado con su hueso en T y el lomo del otro lado: de un lado el ojo de bife, del otro el lomo, unidos por la vértebra lumbar."
+    }
+   ],
    "ipcva": "bife-angosto-3-4-costillas-sin-cordon",
    "ancla": "#bife_angosto"
   },

@@ -22,6 +22,7 @@ cd "$MR_WORK/vol"
 python3 surf_only.py >/dev/null
 python3 build_vol.py | grep -E "TOTAL|rror" || true
 python3 bone_split.py >/dev/null
+python3 cartilagos.py
 python3 bone_vox.py
 # 3) empaquetado GLB + simplificación
 cd "$MR_WORK/web"

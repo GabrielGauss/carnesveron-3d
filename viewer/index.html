@@ -167,7 +167,7 @@ float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.03+17.1;
 const VCOMMON='#include <common>\nvarying vec3 vOP;uniform vec3 uOrigin;';
 const VBEGIN='#include <begin_vertex>\nvec3 sc=vec3(length(modelMatrix[0].xyz),length(modelMatrix[1].xyz),length(modelMatrix[2].xyz));vOP=transformed*sc+uOrigin;';
 // grasa de cobertura (m), marmoleado (0-1)
-const TIS={aranita:[0.001,0.45],garron:[0.001,0.1],nalga_afuera:[0.005,0.3],bola_lomo:[0.001,0.12],cuadril:[0.006,0.32],colita_cuadril:[0.005,0.3],tortuguita:[0.001,0.12],nalga_adentro:[0.005,0.25],bife_angosto:[0.009,0.45],bife_ancho:[0.009,0.65],lomo:[0.003,0.42],asado:[0.006,0.55],vacio:[0.01,0.38],matambre:[0.006,0.2],entrana:[0.002,0.4],falda:[0.01,0.5],cogote:[0.004,0.35],aguja:[0.006,0.62],carnaza_paleta:[0.002,0.22],chingolo:[0.001,0.2],marucha:[0.004,0.55],brazuelo:[0.001,0.15],pecho:[0.015,0.35],azotillo:[0.004,0.25],roast_beef:[0.006,0.6],espinazo:[0.003,0.3]};
+const TIS={aranita:[0.001,0.45],garron:[0.005,0.1],nalga_afuera:[0.005,0.3],bola_lomo:[0.005,0.12],cuadril:[0.006,0.32],colita_cuadril:[0.005,0.3],tortuguita:[0.001,0.12],nalga_adentro:[0.005,0.25],bife_angosto:[0.009,0.45],bife_ancho:[0.009,0.65],lomo:[0.003,0.42],asado:[0.006,0.55],vacio:[0.01,0.38],matambre:[0.006,0.2],entrana:[0.002,0.4],falda:[0.01,0.5],cogote:[0.004,0.35],aguja:[0.006,0.62],carnaza_paleta:[0.002,0.22],chingolo:[0.001,0.2],marucha:[0.004,0.55],brazuelo:[0.004,0.15],pecho:[0.015,0.35],azotillo:[0.004,0.25],roast_beef:[0.006,0.6],espinazo:[0.003,0.3]};
 const MN=`
 vec3 m_h33(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.xxy+p.yxx)*p.zyx)*2.-1.;}
 vec2 m_h22(vec2 p){vec3 p3=fract(p.xyx*vec3(.1031,.1030,.0973));p3+=dot(p3,p3.yzx+33.33);return fract((p3.xx+p3.yz)*p3.zy);}
@@ -265,7 +265,7 @@ if(uStamp.w>.5){ // sello de tinta violeta de Carnes Verón sobre la cara extern
  }
 }
 #endif
-if(uClean>.001){float cl=uClean*clamp(mRem*1.25,0.,1.);
+if(uClean>.001){float cl=uClean*smoothstep(.10,.40,mRem);
  vec3 ln=uLeanP*.56*(1.0+.16*m_n3(q*.05)+.07*m_n3(q*.4));
  diffuseColor.rgb=mix(diffuseColor.rgb,ln,cl);mFat=max(0.,mFat-cl);mSil*=1.-uClean;mHgt*=1.-.6*cl;cav*=1.-uClean;seam*=1.-uClean;}
 if(!gl_FrontFacing&&uSlice>.5){vec2 cc=m_cell(q.yz/20.+w*1.5);float con=1.-smoothstep(.02,.08,cc.y);diffuseColor.rgb=mix(mix(uLean*1.15,fatC,marb*.5),vec3(.78,.74,.70),con*.85);mFat=max(marb*.5,con*.6);mSil=con;mHgt=0.;}
@@ -302,7 +302,7 @@ function shellMaterial(src){
   m.customProgramCacheKey=()=>'shell1';
   return m;
 }
-function boneMaterial(){
+function boneMaterial(saw){
   const m=new THREE.MeshPhysicalMaterial({color:0xcfbba2,roughness:.6,clearcoat:.15,sheen:.2,sheenColor:new THREE.Color(.6,.4,.35),side:THREE.DoubleSide,vertexColors:true});
   m.userData.u={uHL:{value:0},uOrigin:{value:new THREE.Vector3()}};
   m.onBeforeCompile=s=>{Object.assign(s.uniforms,m.userData.u);
@@ -313,9 +313,9 @@ float sawn=vColor.r;
 float bn=fbm(vOP*40.);diffuseColor.rgb*=.86+.22*bn;
 if(sawn>.5){float sp=smoothstep(.30,.70,.6*vn(vOP*900.)+.4*vn(vOP*2300.));diffuseColor.rgb=mix(vec3(.70,.40,.33),vec3(.90,.82,.70),.25+.7*sp);}
 diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.55,.2,.16),smoothstep(.62,.8,fbm(vOP*12.))*.28);
-if(!gl_FrontFacing){float sp=vn(vOP*220.);diffuseColor.rgb=mix(vec3(.42,.08,.07),vec3(.78,.42,.32),smoothstep(.35,.75,sp));}`)
+${saw?'if(!gl_FrontFacing){float sp=vn(vOP*220.);diffuseColor.rgb=mix(vec3(.42,.08,.07),vec3(.78,.42,.32),smoothstep(.35,.75,sp));}':''}`)
     .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nfloat frb=pow(1.-abs(dot(normal,normalize(vViewPosition))),2.);totalEmissiveRadiance+=uHL*(.05+.5*frb)*vec3(1.,.46,.28);');};
-  m.customProgramCacheKey=()=>'bone2';
+  m.customProgramCacheKey=()=>saw?'bone2s':'bone2';
   return m;
 }
 function cartMaterial(){
@@ -384,6 +384,7 @@ const SUB={
  tortuguita:[['bananita','Bananita','flexor','Flexor superficial de los dedos: músculo largo y fusiforme.']],
  cuadril:[['tapa-cuadril','Tapa de cuadril (picaña)','tapa_cuadril','La picaña: porción del bíceps femoral en forma de triángulo, con 1 a 2 cm de grasa encima. Parrilla.'],['corazon-cuadril','Corazón de cuadril','corazon_cuadril','Glúteo medio: bloque magro y compacto. Bifes y medallones.']],
  bife_ancho:[['ojo-bife-ancho','Ojo de bife ancho','ojo','Longísimo dorsal con el espinal: el centro del bife ancho, el más marmoleado.'],['tapa-bife-ancho','Tapa de bife ancho','tapa_bife','Trapecio y gran dorsal: la lámina externa. Parrilla lenta, horno.']],
+ bife_angosto:[['ojo','Ojo de bife angosto','ojo','El longísimo dorsal: el centro magro y parejo del bife de chorizo.'],['cordon','Cordón','cordon','La tira de grasa y nervio del borde, que en la parrilla se dora y le da sabor.'],['t-bone','Con lomo (T-bone)','*tbone','El bife angosto cortado con su hueso en T y el lomo del otro lado: de un lado el ojo de bife, del otro el lomo, unidos por la vértebra lumbar.']],
  lomo:[['cordon','Cordón','psoas_menor','Psoas menor: la tira lateral pegada al lomo.']],
  entrana:[['entrana-fina','Entraña fina','entrana_fina','Porción costal del diafragma: cinta larga y fina.'],['entrana-gruesa','Entraña gruesa','entrana_gruesa','Pilares del diafragma: más gruesa y corta.']],
  falda:[['asado-falda','Asado de falda','recto_transverso','La capa interna, con las puntas de costilla y el cartílago: se corta en tiras como el asado.']],
@@ -392,7 +393,7 @@ const SUB={
  garron:[['osobuco','Osobuco trasero','*slice','El garrón cortado en rodajas con el hueso al centro.']],
  brazuelo:[['osobuco-del','Osobuco delantero','*slice','El brazuelo cortado en rodajas con el hueso al centro.']],
 };
-const PIECES_MUS={"garron": ["extensores", "flexores"], "nalga_afuera": ["cuadrada", "peceto"], "bola_lomo": ["recto_femoral", "vasto_intermedio", "vasto_lateral", "vasto_medial"], "cuadril": ["corazon_cuadril", "tapa_cuadril"], "colita_cuadril": ["colita_cuadril"], "tortuguita": ["flexor", "gastrocnemio_lat", "gastrocnemio_med"], "nalga_adentro": ["semimembranoso", "tapa_nalga"], "aranita": ["aranita"], "bife_angosto": ["ojo"], "bife_ancho": ["espinal", "ojo", "tapa_bife"], "lomo": ["psoas_mayor", "psoas_menor"], "asado": ["intercostales", "serrato"], "vacio": ["oblicuo_ext", "oblicuo_int"], "matambre": ["matambre"], "entrana": ["entrana_fina", "entrana_gruesa"], "falda": ["pectoral_caudal", "recto_transverso"], "cogote": ["esplenio", "largo_cuello", "trapecio_cerv"], "aguja": ["longisimo", "romboides", "serrato"], "carnaza_paleta": ["triceps_largo", "triceps_lateral"], "chingolo": ["chingolo"], "marucha": ["marucha"], "brazuelo": ["extensores", "flexores"], "pecho": ["pectoral_prof", "pectoral_sup"], "azotillo": ["azotillo"], "roast_beef": ["roast_beef"], "espinazo": ["espinazo"]};
+const PIECES_MUS={"garron": ["extensores", "flexores"], "nalga_afuera": ["cuadrada", "peceto"], "bola_lomo": ["recto_femoral", "vasto_intermedio", "vasto_lateral", "vasto_medial"], "cuadril": ["corazon_cuadril", "tapa_cuadril"], "colita_cuadril": ["colita_cuadril"], "tortuguita": ["flexor", "gastrocnemio_lat", "gastrocnemio_med"], "nalga_adentro": ["semimembranoso", "tapa_nalga"], "aranita": ["aranita"], "bife_angosto": ["cordon", "ojo"], "bife_ancho": ["espinal", "ojo", "tapa_bife"], "lomo": ["psoas_mayor", "psoas_menor"], "asado": ["intercostales", "serrato"], "vacio": ["oblicuo_ext", "oblicuo_int"], "matambre": ["matambre"], "entrana": ["entrana_fina", "entrana_gruesa"], "falda": ["pectoral_caudal", "recto_transverso"], "cogote": ["esplenio", "largo_cuello", "trapecio_cerv"], "aguja": ["longisimo", "romboides", "serrato"], "carnaza_paleta": ["triceps_largo", "triceps_lateral"], "chingolo": ["chingolo"], "marucha": ["marucha"], "brazuelo": ["extensores", "flexores"], "pecho": ["pectoral_prof", "pectoral_sup"], "azotillo": ["azotillo"], "roast_beef": ["roast_beef"], "espinazo": ["espinazo"]};
 const BONES_TXT={asado:'Tercio medio de las 13 costillas, serrado en tiras.',bife_ancho:'Con hueso: vértebras T4 a T10 y el extremo alto de las costillas 4 a 10. Sin hueso es el ojo de bife con su tapa.',bife_angosto:'Con hueso: mitad de las vértebras T11 a T13 y lumbares L1 a L6, con sus apófisis transversas y el extremo alto de las costillas 11 a 13. Sin hueso es el bife de chorizo.',aguja:'Con hueso: vértebras T1 a T3 y el extremo alto de las costillas 1 a 3.',pecho:'Se vende sin hueso: al separarlo del asado se descartan el esternón, los extremos de las costillas y sus cartílagos.',falda:'Con hueso y cartílago: extremos ventrales de las costillas 7 a 13, sus cartílagos costales (el arco costal) y la mitad caudal del esternón. La tapa de asado va sin hueso.',espinazo:'Vértebras cervicales con su carne.',cogote:'Con hueso: vértebras cervicales.',brazuelo:'Con hueso: húmero, radio y cúbito. En rodajas es el osobuco.',garron:'Con hueso: tibia y tarso. En rodajas es el osobuco trasero.'};
 
 /* ---------- estado ---------- */
@@ -453,11 +454,11 @@ loadGLB(g=>{
       o.material.userData.u.uOrigin.value.copy(o.position);
     }else if(id.startsWith('hb__')||id.startsWith('hc__')||id.startsWith('hl__')){
       if(o.geometry.attributes.normal===undefined) o.geometry.computeVertexNormals();
-      o.material=id.startsWith('hc__')?cartMaterial():(id.startsWith('hl__')?tendonMaterial():boneMaterial()); o.material.userData.u.uOrigin.value.copy(o.position); hbs.push(o);
+      o.material=id.startsWith('hc__')?cartMaterial():(id.startsWith('hl__')?tendonMaterial():boneMaterial(true)); o.material.userData.u.uOrigin.value.copy(o.position); hbs.push(o);
     }else if(id==='gancho'){
       o.visible=false;
     }else{
-      if(o.geometry.attributes.normal===undefined) o.geometry.computeVertexNormals(); o.material=id.startsWith('tejido_')?fatMaterial():boneMaterial(); o.material.userData.u.uOrigin.value.copy(o.position); others.push(o);
+      if(o.geometry.attributes.normal===undefined) o.geometry.computeVertexNormals(); o.material=id.startsWith('tejido_')?fatMaterial():(id.startsWith('hueso_cartilago')?cartMaterial():boneMaterial(false)); o.material.userData.u.uOrigin.value.copy(o.position); others.push(o);
     }
   });
   hbs.forEach(o=>{const c=o.name.slice(4);if(pieces[c]){(pieces[c].bones=pieces[c].bones||[]).push({mesh:o,home:o.position.clone()});}});
@@ -496,6 +497,7 @@ function fitIds(ids,scale=1,anim=true){
 }
 
 /* ---------- navegación ---------- */
+function isTB(){return level==='cut'&&curCut==='bife_angosto'&&curSub==='t-bone';}
 function setTargets(){
   for(const k in pieces){
     const p=pieces[k];
@@ -506,6 +508,7 @@ function setTargets(){
     if(level==='cut') f=k===curCut?1:(inG?.32:.05);
     p.fadeT=f;
   }
+  if(isTB()&&pieces.lomo){pieces.lomo.off.copy(pieces.bife_angosto.off);pieces.lomo.fadeT=1;}
   others.forEach(o=>o.userData.fadeT=o.name.startsWith('tejido_')?(level==='all'?(skel?.15:1):(level==='group'?.1:.04)):(level==='all'?1:(level==='group'?.035:.02)));
   slot.visible=level==='cut'; if(level==='cut'){const p=pieces[curCut];slot.geometry=p.mesh.geometry;p.mesh.parent.add(slot);slot.position.copy(p.home);slot.scale.copy(p.mesh.scale);slot.quaternion.copy(p.mesh.quaternion);}
   $('#sepw').hidden=level==='all';
@@ -514,7 +517,7 @@ function setTargets(){
 const subOff=new THREE.Vector3(),subOffT=new THREE.Vector3();
 function applySub(){subOffT.set(0,0,0);subOff.set(0,0,0);for(const k in pieces){const u=pieces[k].mesh.material.userData.u;u.uMus.value=-1;u.uSubOff.value.set(0,0,0);u.uSlice.value=0;pieces[k].mesh.material.side=THREE.FrontSide;}
   if(curSub&&curCut&&pieces[curCut]){const e=(SUB[curCut]||[]).find(x=>x[0]===curSub);if(e){const m=pieces[curCut].mesh;const u=m.material.userData.u;
-    if(e[2]==='*slice'){u.uSlice.value=1;m.material.side=THREE.DoubleSide;}else{const j=(PIECES_MUS[curCut]||[]).indexOf(e[2]);u.uMus.value=j;
+    if(e[2]==='*tbone'){}else if(e[2]==='*slice'){u.uSlice.value=1;m.material.side=THREE.DoubleSide;}else{const j=(PIECES_MUS[curCut]||[]).indexOf(e[2]);u.uMus.value=j;
       const d=m.userData.mcen[j].clone().sub(m.userData.cen);if(d.length()<1e-3)d.set(0,1,0);subOffT.copy(d.normalize().multiplyScalar(.11));subOff.set(0,0,0);}}}
   for(const k in pieces) pieces[k].mesh.material.needsUpdate=true;}
 function go(lv,g,c,anim=true,sub=null){
@@ -522,7 +525,7 @@ function go(lv,g,c,anim=true,sub=null){
   level=lv; curGroup=g; curCut=c; applySub(); setTargets(); t0=performance.now();
   if(lv==='all') camHome(anim);
   else if(lv==='group') setTimeout(()=>fitIds(GROUPS[g].ids,1.08,anim),anim?60:0);
-  else fitIds([c],1.9,anim);
+  else fitIds(isTB()?[c,'lomo']:[c],1.9,anim);
   const h=lv==='all'?'':hashOf(lv==='group'?g:c)+(curSub?'/'+curSub:'');
   if(location.hash.slice(1)!==h) history.replaceState(null,'',h?'#'+h:location.pathname+location.search);
   render_ui();
@@ -665,7 +668,7 @@ renderer.setAnimationLoop(()=>{
     m.position.copy(p.home).add(p.cur);
     if(p.bones) p.bones.forEach(b=>{b.mesh.position.copy(b.home).add(p.cur);const bm=b.mesh.material;const bf=(level==='all'&&skel)?0:(p.fade>.9?p.fade:p.fade*.3);const tr=bf<.985;if(bm.transparent!==tr){bm.transparent=tr;bm.depthWrite=!tr;bm.needsUpdate=true;}bm.opacity=bf;bm.userData.u.uHL.value=u.uHL.value;b.mesh.visible=bf>.02;});
     p.fade+=(p.fadeT-p.fade)*k;
-    if(p.shell){const ct=(level==='cut'&&id===curCut&&(!window.__SOLOK||window.__SOLOCLEAN))?1:0;p.cl+=(ct-p.cl)*k;u.uClean.value=p.cl;p.shell.material.userData.u.uShell.value=p.cl*.14*p.fade;p.shell.visible=p.cl>.01;}
+    if(p.shell){const ct=(level==='cut'&&(id===curCut||(id==='lomo'&&isTB()))&&(!window.__SOLOK||window.__SOLOCLEAN))?1:0;p.cl+=(ct-p.cl)*k;u.uClean.value=p.cl;p.shell.material.userData.u.uShell.value=p.cl*.14*p.fade;p.shell.visible=p.cl>.01;}
     const tr=p.fade<.985||(id===curCut&&u.uMus.value>-.5); if(m.material.transparent!==tr){m.material.transparent=tr;m.material.depthWrite=!tr;m.material.needsUpdate=true;}
     m.material.opacity=p.fade; m.castShadow=p.fade>.5;
     const want=hoverId&&!(level==='all'&&skel)&&(level==='all'?CUTS[hoverId][1]===p.group:hoverId===id)?1:0;

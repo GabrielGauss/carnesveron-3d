@@ -72,6 +72,7 @@ const v = document.querySelector('media-res-3d');
 await v.listo;                 // el modelo terminó de cargar
 v.enfocar('vacio');            // despieza hasta un corte
 v.enfocar('cuadril','tapa-cuadril'); // ...o hasta un subcorte (picaña)
+v.enfocar('bife_angosto','t-bone');     // bife angosto con lomo y hueso en T
 v.grupo('costillar');          // abre un grupo
 v.reset();                     // media res entera
 v.esqueleto(true);             // ver esqueleto

@@ -28,6 +28,29 @@ def lab_at(P):
             if len(v): best[k]=np.bincount(v).argmax()
         out[np.where(need)[0]]=best
     return out
+def remesh(m,pitch=0.003,faces=2600,thick=0):
+    """Hueso cerrado y suave: voxeliza la malla del atlas, cierra, SDF suavizado y marching cubes."""
+    from scipy import ndimage as _nd
+    from skimage import measure as _ms
+    try:
+        vg=m.voxelized(pitch); M=vg.matrix.copy()
+    except Exception: return dec(m,0.28)
+    M=np.pad(M,4); M=_nd.binary_closing(M,iterations=2); M=_nd.binary_fill_holes(M)
+    if thick: M=_nd.binary_dilation(M,iterations=thick)
+    lb,n=_nd.label(M)
+    if n>1:
+        sz=_nd.sum(M,lb,range(1,n+1)); M=np.isin(lb,1+np.nonzero(sz>=0.02*sz.max())[0])
+    sd=(_nd.distance_transform_edt(M)-_nd.distance_transform_edt(~M)).astype(np.float32)
+    F=_nd.gaussian_filter(np.clip(sd,-4,4),0.9)+0.15
+    try: v,f,_,_=_ms.marching_cubes(F,0.0)
+    except Exception: return dec(m,0.28)
+    T=vg.transform.copy(); v=(v-4)@T[:3,:3].T+T[:3,3]
+    r=trimesh.Trimesh(v,f[:,::-1],process=True)
+    trimesh.smoothing.filter_taubin(r,lamb=0.5,nu=-0.53,iterations=10)
+    if len(r.faces)>faces:
+        v2,f2=fast_simplification.simplify(r.vertices.astype(np.float32),r.faces.astype(np.int32),1-faces/len(r.faces)); r=trimesh.Trimesh(v2,f2,process=True)
+    r.fix_normals()
+    return r
 def dec(m,frac=0.3,minf=300):
     tgt=max(minf,int(len(m.faces)*frac))
     if len(m.faces)<=tgt: return m
@@ -108,7 +131,8 @@ for f in sorted(glob.glob('bones/*.ply')):
     rest=np.where(assign=='')[0]
     if len(rest):
         r=m.submesh([rest],append=True)
-        dec(r,0.28).export(f'bones_out/hueso_{bn}.ply')
+        if bn.startswith('cartilago'): continue          # los cartílagos costales se generan en cartilagos.py
+        (remesh(r) if bn.startswith(('ribs','sternum')) else remesh(r,0.0025,3200,1) if bn.startswith(('vertebrae','atlas','axis','sacrum')) else dec(r,0.28)).export(f'bones_out/hueso_{bn}.ply')
 for key,lst in percut.items():
     mm=dec(trimesh.util.concatenate(lst),0.5 if key.startswith('hc_') else 0.3,500)
     mm.export(f'bones_out/{key}.ply')

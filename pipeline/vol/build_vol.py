@@ -202,8 +202,18 @@ for _n,_o3,_o2 in (('tortuguita',2,0),('carnaza_paleta',2,0),('marucha',2,0),('c
     if _n in idx: print('clean',_n,clean_cut(L,solid,idx,idx[_n],_o3,_o2))
 from procbone import loin_template, LOIN
 print('loin',loin_template(L,solid,idx))
+from procbone import rib_template
+print('rib',rib_template(L,solid,idx))
+from procbone import LOIN2
+PART=np.zeros(L.shape,np.int8)
+for _D in (LOIN,LOIN2):
+    if 'part' in _D: PART=np.where(_D['part']>0,_D['part'],PART).astype(np.int8)
+_m=PART>0; _,_pi=ndimage.distance_transform_edt(~_m,return_indices=True); PARTN=PART[_pi[0],_pi[1],_pi[2]]; del _pi
+print('parts',np.bincount(PART.ravel(),minlength=7).tolist())
 from procbone import round_leg
 print('foreleg',round_leg(L,solid,idx,idx['brazuelo'],88))
+from procbone import forearm
+print('forearm',forearm(L,solid,idx,(xs[0]-95)*S,(520-ys[0])*S,yv[0],VOX,_W+'/vol/bones'))
 g=np.where(solid&(g<=0),VOX*2.0,g)   # el relleno hasta la columna es cuerpo: que la malla no lo recorte
 L[~solid]=-1
 L[L==idx['canilla']]=-1
@@ -277,9 +287,9 @@ MUSCLES={
  'cuadril':[('tapa_cuadril',lambda f:(f['y']-f['yout'])/0.042+np.maximum(0,212-f['py'])/6.),('corazon_cuadril',lambda f:C1(f,1.0))],
  'tortuguita':[('gastrocnemio_lat',lambda f:(1-f['sr'])*3),('gastrocnemio_med',lambda f:f['sr']*3),('flexor',lambda f:np.hypot(f['px']-100,f['py']-178)/5+.3)],
  'garron':[('extensores',lambda f:(1-f['s'])*3),('flexores',lambda f:f['s']*3)],
- 'bife_angosto':[('ojo',lambda f:np.hypot(((f['xd']-f['px'])*0.00512-0.085)/0.075,(f['y']-(f['yout']+0.06))/0.048)),('cordon',lambda f:np.where((f['xd']-f['px'])*0.00512>0.165,0.95,9.))],
- 'bife_ancho':[('tapa_bife',lambda f:np.minimum((f['y']-f['yout'])/0.026,np.where((f['xd']-f['px'])*0.00512>0.17,0.95,9.))),('ojo',lambda f:np.hypot(((f['xd']-f['px'])*0.00512-0.095)/0.065,(f['y']-(f['yout']+0.075))/0.045)),('espinal',lambda f:(f['xd']-f['px'])*0.00512/0.045+0.3)],
- 'lomo':[('psoas_menor',lambda f:np.clip(26-(f['xd']-f['gx']),0,None)/4+.2),('psoas_mayor',lambda f:C1(f,1.5))],
+ 'bife_angosto':[('ojo',lambda f:(f['part']!=1)*9.+.5),('cordon',lambda f:(f['part']!=2)*9.+.5)],
+ 'bife_ancho':[('tapa_bife',lambda f:(f['part']!=6)*9.+.5),('ojo',lambda f:(f['part']!=1)*9.+.5),('espinal',lambda f:(f['part']!=5)*9.+.5)],
+ 'lomo':[('psoas_menor',lambda f:(f['part']!=4)*9.+.5),('psoas_mayor',lambda f:(f['part']!=3)*9.+.5)],
  'asado':[('serrato',lambda f:(1-f['s'])*6),('intercostales',lambda f:C1(f,1.3))],
  'vacio':[('oblicuo_ext',lambda f:f['sr']*2),('oblicuo_int',lambda f:(1-f['sr'])*2)],
  'falda':[('pectoral_caudal',lambda f:(f['y']-f['yout'])/0.055),('recto_transverso',lambda f:C1(f,1.0))],
@@ -287,7 +297,7 @@ MUSCLES={
  'aguja':[('romboides',lambda f:(1-f['s'])*3+(f['xd']-f['gx'])/20),('longisimo',lambda f:np.abs(f['s']-.5)*3),('serrato',lambda f:f['s']*3)],
  'cogote':[('trapecio_cerv',lambda f:(1-f['sr'])*3),('esplenio',lambda f:np.abs(f['sr']-.5)*3),('largo_cuello',lambda f:f['sr']*3)],
  'pecho':[('pectoral_sup',lambda f:(1-f['sr'])*2.2+(f['py']<419)*5.),('pectoral_prof',lambda f:f['sr']*2.2)],
- 'entrana':[('entrana_fina',lambda f:(f['py']<321)*9.+.5),('entrana_gruesa',lambda f:(f['py']>=321)*9.+.5)],
+ 'entrana':[('entrana_fina',lambda f:f['pil']*9.+.5),('entrana_gruesa',lambda f:(1-f['pil'])*9.+.5)],
  'brazuelo':[('extensores',lambda f:(1-f['sr'])*3),('flexores',lambda f:f['sr']*3)],
 }
 U2=np.clip((XD-GX)/np.maximum(XD-XV,1e-3),0,1)
@@ -329,6 +339,7 @@ def mesh_mask(I,n,sigmax=2.3,gapmul=1.0,coarse=True):
     sd=(ndimage.distance_transform_edt(Ib)-ndimage.distance_transform_edt(~Ib)).astype(np.float32)
     sd=np.clip(sd-0.5,-8,8)
     F0=np.minimum(gs[z0:z1,y0:y1,x0:x1],sd)
+    if n.split('/')[0] in ('entrana','lomo'): F0=sd          # forma propia (pilares, psoas): no recortar contra el sólido del gráfico
     gu=np.clip(g[z0:z1,y0:y1,x0:x1]/VOX,-8,8); TT=np.minimum(gu,sd); th=float(np.percentile(TT[TT>0],97)) if (TT>0).any() else 1.0
     thlo=float(np.percentile(TT[TT>0],50)) if (TT>0).any() else 1.0
     sig=float(np.clip(th*0.42,0.8,sigmax)); gap=float(np.clip(0.18*sig,0.12,0.42))*gapmul
@@ -374,17 +385,32 @@ for n in present:
         I=envelope(I,3.0 if n=='tortuguita' else 2.6,0.30 if n=='tortuguita' else 0.42)
     if n=='carnaza_paleta': I=envelope(I,4.0,0.45)
     if n=='marucha': I=envelope(I,4.0,0.45)
-    if n=='bife_angosto':
-        _b=(PBB==k+1); I=envelope(I|_b,2.2,0.45)&~_b
+    if n in ('bife_angosto','bife_ancho'):
+        _b=(PBB==k+1); _I0=I.copy(); I=envelope(I|_b,2.2,0.45)
+        I=(I|(_I0&(np.arange(I.shape[1])>=119)[None,:,None]))&~_b      # cara aserrada plana, carne pegada al hueso
     if n in ('brazuelo','garron','cogote'):
         _b=(PBB==k+1); I=envelope(I|_b,3.0,0.42)&~_b
     if n=='pecho':
         _b=(PBB==k+1); I=flatten_slab(envelope(I|_b,3.0,0.40))&~_b
-    if n=='lomo': I=tube(I,6.0,14.0)      # cola fina hacia craneal, cabeza gruesa hacia caudal
-    if n=='chingolo': I=tube(I,17.0,6.0)
+    if n=='lomo': I=tube(I,6.0,14.0)
+    ENT_T=None
+    if n=='entrana':
+        from procbone import twin_lobes
+        _d2=segd(PX,PY,(116,323),(114,292)); _Fx=I&~(_d2<7.5)[:,None,:]
+        _lb,_k=ndimage.label(_Fx); _sz=ndimage.sum(_Fx,_lb,range(1,_k+1)); _big=np.argsort(_sz)[::-1][:3]+1
+        # la tira del arco costal (entraña fina) es la componente más ventral (x baja) y larga en z
+        _cands=[(np.nonzero(_lb==j)[2].mean(),j) for j in _big if _sz[j-1]>2000]
+        _strip=(_lb==min(_cands)[1]) if len(_cands)>1 else np.zeros_like(I)
+        _F=_strip; _P2=I&~_strip
+        ENT_T=twin_lobes(_P2,a=8.6,b=7.8,sep=6.0,trim=0.03,stretch=1.15)
+        ENT_T&=~ndimage.binary_dilation(_F,iterations=1)
+        I=(envelope(_F,1.6,0.45) if _F.any() else _F)|ENT_T
+        print('ENTR fina',int(_F.sum()),'pilares',int(ENT_T.sum()))
+    if n in ('nalga_adentro','nalga_afuera'): I=envelope(I,4.2,0.44)
+    if n=='chingolo': I=tube(I,17.0,6.0)      # cola fina hacia craneal, cabeza gruesa hacia caudal
     if n in MUSCLES:
         zz,yy,xx=np.nonzero(I)
-        feats={'s':s[zz,yy,xx]+nzn[zz,yy,xx]*0.4,'px':PX[zz,xx],'py':PY[zz,xx],'gx':GX[zz,xx],'xd':XD[zz,xx],'u':U2[zz,xx],'y':yv[yy],'yin':Yin[zz,xx],'yout':Yout[zz,xx],'ov':OV[zz,yy,xx]}
+        feats={'s':s[zz,yy,xx]+nzn[zz,yy,xx]*0.4,'px':PX[zz,xx],'py':PY[zz,xx],'gx':GX[zz,xx],'xd':XD[zz,xx],'u':U2[zz,xx],'y':yv[yy],'yin':Yin[zz,xx],'yout':Yout[zz,xx],'ov':OV[zz,yy,xx],'part':PARTN[zz,yy,xx],'pil':(ENT_T[zz,yy,xx].astype(np.float32) if ENT_T is not None else np.zeros(len(zz),np.float32))}
         _r=feats['s'].argsort().argsort(); feats['sr']=(_r/max(len(_r)-1,1)).astype(np.float32)
         sc=np.stack([fn(feats)+nzn[zz,yy,xx] for _,fn in MUSCLES[n]],1)
         alive=np.ones(sc.shape[1],bool)
