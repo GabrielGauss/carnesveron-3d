@@ -1,0 +1,629 @@
+{
+ "grupos": {
+  "rueda": {
+   "nombre": "Rueda",
+   "descripcion": "La pierna trasera completa: los cortes magros de la rueda más el cuadril. De acá salen las milanesas, los peceto al horno y los bifes de cuadril.",
+   "color": "#c9473a"
+  },
+  "tren_bifes": {
+   "nombre": "Tren de bifes",
+   "descripcion": "El lomo de la res a lo largo del espinazo: bife angosto, bife ancho y, por dentro, el lomo. Los cortes de parrilla más buscados.",
+   "color": "#e08a3c"
+  },
+  "costillar": {
+   "nombre": "Costillar",
+   "descripcion": "La caja torácica y el bajo: asado, vacío, matambre, falda y la entraña pegada al diafragma. El corazón del asado argentino.",
+   "color": "#d9a23a"
+  },
+  "delantero": {
+   "nombre": "Delantero",
+   "descripcion": "Cuarto delantero: paleta, aguja, cogote, pecho y brazuelo. Cortes con más colágeno, ideales para cocción lenta, guisos y horno.",
+   "color": "#a8536b"
+  }
+ },
+ "cortes": {
+  "garron": {
+   "id": "garron",
+   "nombre": "Garrón",
+   "grupo": "rueda",
+   "descripcion": "Corte de la pata trasera, con hueso y mucho colágeno.",
+   "usos": [
+    "Osobuco",
+    "Puchero",
+    "Guiso"
+   ],
+   "incluye": null,
+   "peso": "1,7 a 2,3 kg",
+   "grasa": "casi nada; tendones y colágeno",
+   "musculos": "Extensores y flexores digitales, tibial anterior, peroneos y poplíteo; terminan en tendones gruesos.",
+   "hueso": "Con hueso: tibia y tarso. En rodajas es el osobuco trasero.",
+   "subcortes": [
+    {
+     "id": "osobuco",
+     "nombre": "Osobuco trasero",
+     "musculo": "*slice",
+     "descripcion": "El garrón cortado en rodajas con el hueso al centro."
+    }
+   ],
+   "ipcva": "garron",
+   "ancla": "#garron"
+  },
+  "nalga_afuera": {
+   "id": "nalga_afuera",
+   "nombre": "Nalga de afuera",
+   "grupo": "rueda",
+   "descripcion": "Músculo grande y magro de la parte externa de la pierna.",
+   "usos": [
+    "Milanesas",
+    "Horno",
+    "Vitel toné"
+   ],
+   "incluye": "Incluye <b>cuadrada</b> y <b>peceto</b>.",
+   "peso": "6 a 7 kg (cuadrada 3 a 4; peceto 1,6 a 2)",
+   "grasa": "3 a 8 mm del lado del cuero; nervio plano en la cara interna de la cuadrada",
+   "musculos": "Bíceps femoral (la <b>cuadrada</b>) y semitendinoso (el <b>peceto</b>), unidos por una fascia gruesa.",
+   "hueso": "Se vende sin hueso.",
+   "subcortes": [
+    {
+     "id": "cuadrada",
+     "nombre": "Cuadrada",
+     "musculo": "cuadrada",
+     "descripcion": "Bíceps femoral: losa plana de fibra gruesa. Milanesas, estofado."
+    },
+    {
+     "id": "peceto",
+     "nombre": "Peceto",
+     "musculo": "peceto",
+     "descripcion": "Semitendinoso: cilindro parejo y magro, sin marmoleo. Vitel toné, peceto al horno."
+    }
+   ],
+   "ipcva": "nalga-de-afuera",
+   "ancla": "#nalga_afuera"
+  },
+  "bola_lomo": {
+   "id": "bola_lomo",
+   "nombre": "Bola de lomo",
+   "grupo": "rueda",
+   "descripcion": "Corte magro y redondo, de fibra fina.",
+   "usos": [
+    "Milanesas",
+    "Estofado",
+    "Picada especial"
+   ],
+   "incluye": null,
+   "peso": "4 a 4,6 kg",
+   "grasa": "casi sin grasa externa; nervio entre las cuatro cabezas",
+   "musculos": "Los cuatro del cuádriceps: recto femoral al centro, vasto lateral, vasto medial y vasto intermedio.",
+   "hueso": "Se vende sin hueso.",
+   "subcortes": [],
+   "ipcva": "bola-de-lomo",
+   "ancla": "#bola_lomo"
+  },
+  "cuadril": {
+   "id": "cuadril",
+   "nombre": "Cuadril",
+   "grupo": "rueda",
+   "descripcion": "Corte tierno de la cadera, entre el bife angosto y la nalga.",
+   "usos": [
+    "Parrilla",
+    "Bifes",
+    "Horno"
+   ],
+   "incluye": "Incluye <b>tapa de cuadril</b> y <b>corazón de cuadril</b>.",
+   "peso": "4,7 a 4,8 kg (picaña 1,4 a 1,6)",
+   "grasa": "la picaña lleva 10 a 20 mm, la capa más gruesa del cuarto trasero",
+   "musculos": "Glúteo medio y accesorio (<b>corazón</b>) y la porción dorsal del bíceps femoral (<b>tapa</b>, con grasa gruesa).",
+   "hueso": "Se vende sin hueso.",
+   "subcortes": [
+    {
+     "id": "tapa-cuadril",
+     "nombre": "Tapa de cuadril (picaña)",
+     "musculo": "tapa_cuadril",
+     "descripcion": "La picaña: porción del bíceps femoral en forma de triángulo, con 1 a 2 cm de grasa encima. Parrilla."
+    },
+    {
+     "id": "corazon-cuadril",
+     "nombre": "Corazón de cuadril",
+     "musculo": "corazon_cuadril",
+     "descripcion": "Glúteo medio: bloque magro y compacto. Bifes y medallones."
+    }
+   ],
+   "ipcva": "cuadril",
+   "ancla": "#cuadril"
+  },
+  "colita_cuadril": {
+   "id": "colita_cuadril",
+   "nombre": "Colita de cuadril",
+   "grupo": "rueda",
+   "descripcion": "Pieza triangular, tierna y con poca grasa.",
+   "usos": [
+    "Parrilla",
+    "Horno"
+   ],
+   "incluye": null,
+   "peso": "0,7 a 1,1 kg",
+   "grasa": "3 a 8 mm de un solo lado",
+   "musculos": "Tensor de la fascia lata, un solo músculo triangular.",
+   "hueso": "Se vende sin hueso.",
+   "subcortes": [],
+   "ipcva": "colita-de-cuadril",
+   "ancla": "#colita_cuadril"
+  },
+  "tortuguita": {
+   "id": "tortuguita",
+   "nombre": "Tortuguita",
+   "grupo": "rueda",
+   "descripcion": "Músculo de la parte interna de la pierna, sobre el garrón.",
+   "usos": [
+    "Guiso",
+    "Puchero",
+    "Estofado"
+   ],
+   "incluye": null,
+   "peso": "1,4 a 1,9 kg",
+   "grasa": "casi nada; mucho tendón y nervio",
+   "musculos": "Gastrocnemio (cabezas lateral y medial) y flexor superficial de los dedos (la <b>bananita</b>), que terminan en el tendón de Aquiles.",
+   "hueso": "Se vende sin hueso.",
+   "subcortes": [
+    {
+     "id": "bananita",
+     "nombre": "Bananita",
+     "musculo": "flexor",
+     "descripcion": "Flexor superficial de los dedos: músculo largo y fusiforme."
+    }
+   ],
+   "ipcva": "tortuguita-sin-bananita",
+   "ancla": "#tortuguita"
+  },
+  "nalga_adentro": {
+   "id": "nalga_adentro",
+   "nombre": "Nalga de adentro",
+   "grupo": "rueda",
+   "descripcion": "El corte más magro de la pierna, de fibra pareja.",
+   "usos": [
+    "Milanesas",
+    "Escalopes",
+    "Plancha"
+   ],
+   "incluye": "Incluye <b>tapa de nalga</b>.",
+   "peso": "6 a 7 kg (la tapa, 1,2 a 1,5)",
+   "grasa": "3 a 8 mm en la cara externa; aponeurosis entre la tapa y el cuerpo",
+   "musculos": "Semimembranoso, aductor y pectíneo; la <b>tapa</b> es el grácil con el sartorio.",
+   "hueso": "Se vende sin hueso.",
+   "subcortes": [
+    {
+     "id": "nalga",
+     "nombre": "Nalga",
+     "musculo": "semimembranoso",
+     "descripcion": "El centro de la nalga de adentro (semimembranoso): la parte más magra y pareja, para milanesas y bifes."
+    },
+    {
+     "id": "tapa-nalga",
+     "nombre": "Tapa de nalga",
+     "musculo": "tapa_nalga",
+     "descripcion": "Grácil y sartorio: la lámina que cubre la cara interna de la nalga."
+    }
+   ],
+   "ipcva": "nalga-de-adentro",
+   "ancla": "#nalga_adentro"
+  },
+  "bife_angosto": {
+   "id": "bife_angosto",
+   "nombre": "Bife angosto",
+   "grupo": "tren_bifes",
+   "descripcion": "El bife de chorizo: tierno, jugoso, con su cordón de grasa.",
+   "usos": [
+    "Parrilla",
+    "Plancha"
+   ],
+   "incluye": null,
+   "peso": "4 a 4,3 kg sin hueso",
+   "grasa": "5 a 10 mm en el borde, con el cordón y el nervio debajo",
+   "musculos": "Longísimo dorsal (el ojo), espinal y multífidos, con una tira de grasa y nervio en el borde.",
+   "hueso": "Con hueso: mitad de las vértebras T11 a T13 y lumbares L1 a L6, con sus apófisis transversas y el extremo alto de las costillas 11 a 13. Sin hueso es el bife de chorizo.",
+   "subcortes": [],
+   "ipcva": "bife-angosto-3-4-costillas-sin-cordon",
+   "ancla": "#bife_angosto"
+  },
+  "bife_ancho": {
+   "id": "bife_ancho",
+   "nombre": "Bife ancho",
+   "grupo": "tren_bifes",
+   "descripcion": "Bife con más grasa intramuscular, muy sabroso.",
+   "usos": [
+    "Parrilla",
+    "Plancha"
+   ],
+   "incluye": "Incluye <b>ojo de bife</b> y <b>tapa de bife</b>.",
+   "peso": "2,3 kg sin hueso; 5 a 6 con hueso",
+   "grasa": "5 a 10 mm por fuera y grasa entre el ojo y la tapita",
+   "musculos": "Longísimo dorsal (ojo), espinal (la tapita) y multífidos; la tapa externa es trapecio y gran dorsal.",
+   "hueso": "Con hueso: vértebras T4 a T10 y el extremo alto de las costillas 4 a 10. Sin hueso es el ojo de bife con su tapa.",
+   "subcortes": [
+    {
+     "id": "ojo-bife-ancho",
+     "nombre": "Ojo de bife ancho",
+     "musculo": "ojo",
+     "descripcion": "Longísimo dorsal con el espinal: el centro del bife ancho, el más marmoleado."
+    },
+    {
+     "id": "tapa-bife-ancho",
+     "nombre": "Tapa de bife ancho",
+     "musculo": "tapa_bife",
+     "descripcion": "Trapecio y gran dorsal: la lámina externa. Parrilla lenta, horno."
+    }
+   ],
+   "ipcva": "bife-ancho-con-tapa-de-7-costillas",
+   "ancla": "#bife_ancho"
+  },
+  "lomo": {
+   "id": "lomo",
+   "nombre": "Lomo",
+   "grupo": "tren_bifes",
+   "descripcion": "El corte más tierno de la res. Corre por dentro, pegado al espinazo.",
+   "usos": [
+    "Parrilla",
+    "Medallones",
+    "Horno"
+   ],
+   "incluye": null,
+   "peso": "1,6 a 2 kg",
+   "grasa": "grasa de riñonada pegada si no se pela; cordón lateral",
+   "musculos": "Psoas mayor, psoas menor (el <b>cordón</b>) e ilíaco.",
+   "hueso": "Se vende sin hueso.",
+   "subcortes": [
+    {
+     "id": "cordon",
+     "nombre": "Cordón",
+     "musculo": "psoas_menor",
+     "descripcion": "Psoas menor: la tira lateral pegada al lomo."
+    }
+   ],
+   "ipcva": "lomo",
+   "ancla": "#lomo"
+  },
+  "asado": {
+   "id": "asado",
+   "nombre": "Asado",
+   "grupo": "costillar",
+   "descripcion": "Tira de costillas con carne y grasa: el clásico de la parrilla.",
+   "usos": [
+    "Parrilla",
+    "Horno"
+   ],
+   "incluye": null,
+   "peso": "9,5 a 10 kg con hueso",
+   "grasa": "3 a 8 mm por fuera y capas entre costillas",
+   "musculos": "Intercostales entre las costillas, con serrato ventral y gran dorsal encima.",
+   "hueso": "Tercio medio de las 13 costillas, serrado en tiras.",
+   "subcortes": [],
+   "ipcva": "asado-de-10-costillas",
+   "ancla": "#asado"
+  },
+  "vacio": {
+   "id": "vacio",
+   "nombre": "Vacío",
+   "grupo": "costillar",
+   "descripcion": "Corte del flanco con una capa de grasa que lo protege al asarlo.",
+   "usos": [
+    "Parrilla",
+    "Horno"
+   ],
+   "incluye": null,
+   "peso": "unos 3,2 kg",
+   "grasa": "5 a 15 mm y membrana del lado externo",
+   "musculos": "Oblicuo externo, oblicuo interno y transverso del abdomen, en capas de fibras cruzadas.",
+   "hueso": "Se vende sin hueso.",
+   "subcortes": [],
+   "ipcva": "vacio",
+   "ancla": "#vacio"
+  },
+  "matambre": {
+   "id": "matambre",
+   "nombre": "Matambre",
+   "grupo": "costillar",
+   "descripcion": "Capa muscular fina que cubre el costado entre el cuero y las costillas.",
+   "usos": [
+    "Arrollado",
+    "A la pizza",
+    "Parrilla"
+   ],
+   "incluye": null,
+   "peso": "unos 1,5 kg",
+   "grasa": "2 a 10 mm de grasa subcutánea",
+   "musculos": "Músculo cutáneo del tronco: una sola lámina sin hueso.",
+   "hueso": "Se vende sin hueso.",
+   "subcortes": [],
+   "ipcva": "matambre",
+   "ancla": "#matambre"
+  },
+  "entrana": {
+   "id": "entrana",
+   "nombre": "Entraña",
+   "grupo": "costillar",
+   "descripcion": "El diafragma, pegado por dentro al arco de las costillas. La fina es una cinta larga de fibra cruzada entre dos membranas; la gruesa son los pilares, junto al lomo.",
+   "usos": [
+    "Parrilla",
+    "Plancha"
+   ],
+   "incluye": "Incluye <b>entraña fina</b> y <b>entraña gruesa</b>.",
+   "peso": "0,5 a 1 kg",
+   "grasa": "membrana en una cara, que se pela",
+   "musculos": "Diafragma: la porción costal (<b>entraña fina</b>) y los pilares (<b>entraña gruesa</b>).",
+   "hueso": "Se vende sin hueso.",
+   "subcortes": [
+    {
+     "id": "entrana-fina",
+     "nombre": "Entraña fina",
+     "musculo": "entrana_fina",
+     "descripcion": "Porción costal del diafragma: cinta larga y fina."
+    },
+    {
+     "id": "entrana-gruesa",
+     "nombre": "Entraña gruesa",
+     "musculo": "entrana_gruesa",
+     "descripcion": "Pilares del diafragma: más gruesa y corta."
+    }
+   ],
+   "ipcva": "entrana-fina",
+   "ancla": "#entrana"
+  },
+  "aranita": {
+   "id": "aranita",
+   "nombre": "Arañita",
+   "grupo": "rueda",
+   "descripcion": "Músculo chico escondido en la cavidad de la pelvis, sobre la cara interna del hueso de la cadera. También le dicen churrasquito escondido: muy tierno y jugoso.",
+   "usos": [
+    "Parrilla",
+    "Plancha"
+   ],
+   "incluye": null,
+   "peso": "0,2 a 0,4 kg (estimado)",
+   "grasa": "casi nada; fibras separadas por tejido conectivo, como una red",
+   "musculos": "Un músculo de la cavidad pélvica, en la cara interna del coxal, con fibras en abanico y bastante grasa intramuscular.",
+   "hueso": "Se vende sin hueso.",
+   "subcortes": [],
+   "ipcva": null,
+   "ancla": "#aranita"
+  },
+  "falda": {
+   "id": "falda",
+   "nombre": "Falda",
+   "grupo": "costillar",
+   "descripcion": "Corte del bajo, con hueso, grasa y colágeno.",
+   "usos": [
+    "Puchero",
+    "Guiso",
+    "Parrilla"
+   ],
+   "incluye": "Incluye el <b>asado de falda</b>.",
+   "peso": "unos 3,5 kg",
+   "grasa": "5 a 15 mm y mucha grasa entre capas",
+   "musculos": "Porciones caudales de los pectorales, transverso del tórax y comienzo de los abdominales.",
+   "hueso": "Con hueso y cartílago: extremos ventrales de las costillas 7 a 13, sus cartílagos costales (el arco costal) y la mitad caudal del esternón. La tapa de asado va sin hueso.",
+   "subcortes": [
+    {
+     "id": "asado-falda",
+     "nombre": "Asado de falda",
+     "musculo": "recto_transverso",
+     "descripcion": "La capa interna, con las puntas de costilla y el cartílago: se corta en tiras como el asado."
+    }
+   ],
+   "ipcva": "falda",
+   "ancla": "#falda"
+  },
+  "cogote": {
+   "id": "cogote",
+   "nombre": "Cogote",
+   "grupo": "delantero",
+   "descripcion": "Cuello de la res, muy trabajado y gelatinoso.",
+   "usos": [
+    "Guiso",
+    "Estofado",
+    "Picada"
+   ],
+   "incluye": null,
+   "peso": "unos 5,6 kg",
+   "grasa": "2 a 5 mm y mucho tejido conectivo",
+   "musculos": "Esplenio, complexo, trapecio cervical, largo del cuello, romboides y braquiocefálico, entre otros.",
+   "hueso": "Con hueso: vértebras cervicales.",
+   "subcortes": [],
+   "ipcva": "cogote",
+   "ancla": "#cogote"
+  },
+  "aguja": {
+   "id": "aguja",
+   "nombre": "Aguja",
+   "grupo": "delantero",
+   "descripcion": "Zona dorsal del delantero, continuación del bife ancho.",
+   "usos": [
+    "Parrilla",
+    "Horno",
+    "Guiso"
+   ],
+   "incluye": "De acá sale la <b>tapa de aguja</b>.",
+   "peso": "unos 4 kg",
+   "grasa": "3 a 8 mm y mucha grasa entre músculos",
+   "musculos": "Romboides, complexo, esplenio, longísimo, espinal, multífidos y serrato dorsal craneal.",
+   "hueso": "Con hueso: vértebras T1 a T3 y el extremo alto de las costillas 1 a 3.",
+   "subcortes": [],
+   "ipcva": "aguja",
+   "ancla": "#aguja"
+  },
+  "carnaza_paleta": {
+   "id": "carnaza_paleta",
+   "nombre": "Carnaza de paleta",
+   "grupo": "delantero",
+   "descripcion": "La paleta: corte grande del hombro, magro y versátil.",
+   "usos": [
+    "Horno",
+    "Estofado",
+    "Milanesas"
+   ],
+   "incluye": null,
+   "peso": "2,5 a 4 kg",
+   "grasa": "unos 2 mm y septos de nervio",
+   "musculos": "Tríceps braquial (cabezas larga, lateral y medial), deltoides, trapecio y redondo mayor.",
+   "hueso": "Se vende sin hueso.",
+   "subcortes": [
+    {
+     "id": "paleta",
+     "nombre": "Paleta",
+     "musculo": "triceps_largo",
+     "descripcion": "La cabeza larga del tríceps: la masa principal de la carnaza. Horno, milanesas."
+    }
+   ],
+   "ipcva": "carnaza-de-paleta",
+   "ancla": "#carnaza_paleta"
+  },
+  "chingolo": {
+   "id": "chingolo",
+   "nombre": "Palomita o chingolo",
+   "grupo": "delantero",
+   "descripcion": "También llamado palomita. Músculo pequeño escondido en la paleta.",
+   "usos": [
+    "Estofado",
+    "Carne mechada"
+   ],
+   "incluye": null,
+   "peso": "unos 1 kg",
+   "grasa": "casi nada; nervio central",
+   "musculos": "Supraespinoso, un solo músculo cónico.",
+   "hueso": "Se vende sin hueso.",
+   "subcortes": [],
+   "ipcva": "chingolo",
+   "ancla": "#chingolo"
+  },
+  "marucha": {
+   "id": "marucha",
+   "nombre": "Marucha",
+   "grupo": "delantero",
+   "descripcion": "Corte del hombro, sobre la paleta. Tierno y sabroso.",
+   "usos": [
+    "Parrilla",
+    "Horno"
+   ],
+   "incluye": null,
+   "peso": "1,3 a 1,7 kg",
+   "grasa": "2 a 5 mm y un nervio central a lo largo",
+   "musculos": "Infraespinoso, con una placa de tejido conectivo a lo largo del centro.",
+   "hueso": "Se vende sin hueso.",
+   "subcortes": [],
+   "ipcva": "marucha",
+   "ancla": "#marucha"
+  },
+  "brazuelo": {
+   "id": "brazuelo",
+   "nombre": "Brazuelo",
+   "grupo": "delantero",
+   "descripcion": "La pata delantera con hueso. De acá sale el osobuco.",
+   "usos": [
+    "Osobuco",
+    "Puchero",
+    "Guiso"
+   ],
+   "incluye": null,
+   "peso": "3 a 3,4 kg",
+   "grasa": "casi nada; tendones",
+   "musculos": "Extensores y flexores del carpo y los dedos, bíceps braquial y braquial.",
+   "hueso": "Con hueso: húmero, radio y cúbito. En rodajas es el osobuco.",
+   "subcortes": [
+    {
+     "id": "osobuco-del",
+     "nombre": "Osobuco delantero",
+     "musculo": "*slice",
+     "descripcion": "El brazuelo cortado en rodajas con el hueso al centro."
+    }
+   ],
+   "ipcva": "brazuelo",
+   "ancla": "#brazuelo"
+  },
+  "pecho": {
+   "id": "pecho",
+   "nombre": "Pecho",
+   "grupo": "delantero",
+   "descripcion": "Corte del pecho con capas de grasa, ideal para cocción larga.",
+   "usos": [
+    "Puchero",
+    "Horno lento",
+    "Ahumado"
+   ],
+   "incluye": "Incluye la <b>tapa de asado</b> (flat) y el <b>grano de pecho</b> (point).",
+   "peso": "3,4 a 4,1 kg",
+   "grasa": "10 a 20 mm, el grano de pecho",
+   "musculos": "Pectoral superficial y pectoral profundo, separados por grasa; además recto del tórax e intercostales.",
+   "hueso": "Se vende sin hueso: al separarlo del asado se descartan el esternón, los extremos de las costillas y sus cartílagos.",
+   "subcortes": [
+    {
+     "id": "tapa-asado",
+     "nombre": "Tapa de asado (flat)",
+     "musculo": "pectoral_prof",
+     "descripcion": "La parte plana del pecho (pectoral profundo), que recubre la parte delantera y alta del costillar. Horno, ahumado, olla."
+    },
+    {
+     "id": "grano-pecho",
+     "nombre": "Grano de pecho (point)",
+     "musculo": "pectoral_sup",
+     "descripcion": "La otra mitad del pecho (pectoral superficial), más grasa; se vende como grano de pecho o dentro del pecho."
+    }
+   ],
+   "ipcva": "pecho-a-6-costillas",
+   "ancla": "#pecho"
+  },
+  "azotillo": {
+   "id": "azotillo",
+   "nombre": "Azotillo",
+   "grupo": "delantero",
+   "descripcion": "Corte del delantero, cerca del pecho y el brazuelo.",
+   "usos": [
+    "Guiso",
+    "Picada"
+   ],
+   "incluye": null,
+   "peso": "0,8 a 1,5 kg (estimado)",
+   "grasa": "2 a 5 mm y mucha aponeurosis",
+   "musculos": "Cutáneo del cuello y porción cervical del trapecio.",
+   "hueso": "Se vende sin hueso.",
+   "subcortes": [],
+   "ipcva": null,
+   "ancla": "#azotillo"
+  },
+  "roast_beef": {
+   "id": "roast_beef",
+   "nombre": "Roast beef",
+   "grupo": "delantero",
+   "descripcion": "Corte del delantero sobre las primeras costillas, debajo de la aguja. Tiene varios músculos con mucho nervio entre ellos, por eso va al horno o a la olla.",
+   "usos": [
+    "Horno",
+    "Estofado"
+   ],
+   "incluye": null,
+   "peso": "unos 2,6 kg",
+   "grasa": "3 a 8 mm y capas de nervio",
+   "musculos": "Serrato ventral sobre una capa de intercostales, con nervio entre capas.",
+   "hueso": "Se vende sin hueso.",
+   "subcortes": [],
+   "ipcva": null,
+   "ancla": "#roast_beef"
+  },
+  "espinazo": {
+   "id": "espinazo",
+   "nombre": "Espinazo",
+   "grupo": "delantero",
+   "descripcion": "Vértebras del cuello con carne adherida.",
+   "usos": [
+    "Caldos",
+    "Puchero",
+    "Sopas"
+   ],
+   "incluye": null,
+   "peso": null,
+   "grasa": null,
+   "musculos": "Restos de multífidos y longísimo sobre las vértebras.",
+   "hueso": "Vértebras cervicales con su carne.",
+   "subcortes": [],
+   "ipcva": null,
+   "ancla": "#espinazo"
+  }
+ }
+}

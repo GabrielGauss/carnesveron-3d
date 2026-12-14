@@ -1,0 +1,2906 @@
+{
+ "meta": {
+  "fuente": "https://carneargentina.org.ar/nomenclador-de-cortes",
+  "descargado": "2026-12-13T20:46:11.278Z",
+  "total_cortes": 89,
+  "total_imagenes": 267
+ },
+ "cortes": [
+  {
+   "id": 69,
+   "slug": "media-res-cara-externa",
+   "nombre": "Media Res cara externa",
+   "codigo": "1000",
+   "tipo": "Con hueso",
+   "cuarto": "",
+   "descripcion": "Se entiende por media res a cada una de las dos partes en que es dividida la res mediante un corte longitudinal al eje del raquis que pasa por el plano mediano del mismo.",
+   "preparacion": "SE SEPARA LA CABEZA POR MEDIO DE UN CORTE TRANSVERSAL AL EJE DEL RAQUIS A NIVEL DE LA ARTICULACIÓN ATLANTO-OCCIPITAL. SE SECCIONAN LAS EXTREMIDADES DELANTERAS A DISTAL DE LA ARTICULACIÓN CARPO-METACARPIANA Y LAS EXTREMIDADES TRASERAS A DISTAL DE LA ARTICULACIÓN TARSO-METATARSIANA, Y FINALMENTE EL RABO ENTRE LA ARTICULACIÓN DE LAS 2º Y 3º VÉRTEBRAS COCCÍGEAS. DEBE HALLARSE DESPROVISTA DE RIÑÓN, GRASAS PELVIANAS Y PERIRRENALES, COMO ASIMISMO DEL TIMO Y DE LAS GRASAS DE CORAZÓN. EL DIAFRAGMA DEBE SER SEPARADO, CON EXCEPCIÓN DE SU PORCIÓN COSTAL, LA QUE PERMANECERÁ ADHERIDA A SU INSERCIÓN COSTAL, DEBIENDO RECORTARSE SU MEMBRANA EN LAS PROXIMIDADES DE LA PORCIÓN CARNOSA. DEBEN EXTRAERSE PENE, TESTÍCULOS Y GRASA PRECRURAL EN LOS MACHOS, Y MAMARIA EN LAS HEMBRAS. SE ELIMINAN HEMATOMAS Y COÁGULOS QUE AFECTEN SU PRESENTACIÓN. Media Res cara interna Beef Side internal view",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/media-res-cara-externa/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/media-res-cara-externa/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/media-res-cara-externa/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/media-res-cara-externa"
+  },
+  {
+   "id": 68,
+   "slug": "media-res-cara-interna",
+   "nombre": "Media Res cara interna",
+   "codigo": "1000",
+   "tipo": "Con hueso",
+   "cuarto": "",
+   "descripcion": "Se entiende por media res a cada una de las dos partes en que es dividida la res mediante un corte longitudinal al eje del raquis que pasa por el plano mediano del mismo.",
+   "preparacion": "SE SEPARA LA CABEZA POR MEDIO DE UN CORTE TRANSVERSAL AL EJE DEL RAQUIS A NIVEL DE LA ARTICULACIÓN ATLANTO-OCCIPITAL. SE SECCIONAN LAS EXTREMIDADES DELANTERAS A DISTAL DE LA ARTICULACIÓN CARPO-METACARPIANA Y LAS EXTREMIDADES TRASERAS A DISTAL DE LA ARTICULACIÓN TARSO-METATARSIANA, Y FINALMENTE EL RABO ENTRE LA ARTICULACIÓN DE LAS 2º Y 3º VÉRTEBRAS COCCÍGEAS. DEBE HALLARSE DESPROVISTA DE RIÑÓN, GRASAS PELVIANAS Y PERIRRENALES, COMO ASIMISMO DEL TIMO Y DE LAS GRASAS DE CORAZÓN. EL DIAFRAGMA DEBE SER SEPARADO, CON EXCEPCIÓN DE SU PORCIÓN COSTAL, LA QUE PERMANECERÁ ADHERIDA A SU INSERCIÓN COSTAL, DEBIENDO RECORTARSE SU MEMBRANA EN LAS PROXIMIDADES DE LA PORCIÓN CARNOSA. DEBEN EXTRAERSE PENE, TESTÍCULOS Y GRASA PRECRURAL EN LOS MACHOS, Y MAMARIA EN LAS HEMBRAS. SE ELIMINAN HEMATOMAS Y COÁGULOS QUE AFECTEN SU PRESENTACIÓN. Media Res cara interna Beef Side internal view",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/media-res-cara-interna/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/media-res-cara-interna/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/media-res-cara-interna/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/media-res-cara-interna"
+  },
+  {
+   "id": 70,
+   "slug": "media-res-sin-delantero-3-costillas-magron",
+   "nombre": "Media Res sin Delantero 3 Costillas (Magrón)",
+   "codigo": "1001",
+   "tipo": "Con hueso",
+   "cuarto": "",
+   "descripcion": "Esta pieza comprende la totalidad del cuarto trasero y 7 últimas costillas correspondientes al cuarto delantero. Abarca todas las regiones anatómicas de la media res, con excepción de las cervical escapular, braquial, pectoral y 3 costillas de la torácica. Está integrada por los mismos cortes de la media res con excepción de cogote, pecho, brazuelo, aguja, carnaza de paleta, chingolo y marucha.",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/media-res-sin-delantero-3-costillas-magron/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/media-res-sin-delantero-3-costillas-magron/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/media-res-sin-delantero-3-costillas-magron/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/media-res-sin-delantero-3-costillas-magron"
+  },
+  {
+   "id": 84,
+   "slug": "asado-con-vacio",
+   "nombre": "Asado con vacio",
+   "codigo": "1012",
+   "tipo": "Con hueso",
+   "cuarto": "Cuarto delantero",
+   "descripcion": "Abarca toda la parrilla costal. Sus límites son: hacia ventral la zona esternal donde están ubicados el pecho y la falda, hacia craneal limita con el brazuelo y la región cervical donde se halla el cogote, hacia dorsal con aguja, bife ancho y bife angosto, y hacia caudal con la región abdominal donde se encuentra el vacío.",
+   "preparacion": "Previamente, se extrae la escápula, el húmero y la masa muscular correspondiente a la carnaza de paleta, luego se corta a cuchillo siguiendo el borde posterior de la última costilla, separando de esta manera el vacío. Se procede luego a serrar longitudinalmente el borde dorsal del costillar a una distancia variable (25 a 75mm) del ojo del bife. A continuación, se sierra a lo largo de los extremos esternales de las costillas, removiendo la falda y el pecho.",
+   "composicion": "CUERPO DE LAS 13 COSTILLAS.",
+   "info_adicional": "",
+   "relacionados": [],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/asado-con-vacio/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/asado-con-vacio/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/asado-con-vacio/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "asado",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/asado-con-vacio"
+  },
+  {
+   "id": 11,
+   "slug": "asado-de-10-costillas",
+   "nombre": "Asado de 10 costillas",
+   "codigo": "1012A  1694",
+   "tipo": "Con hueso",
+   "cuarto": "Cuarto delantero",
+   "descripcion": "Tiene los mismos componentes que el ítem 1012, con excepción de las tres últimas costillas y el vacío.",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [
+    "bife-ancho-con-hueso-de-4-costillas",
+    "aguja-con-cogote",
+    "aguja",
+    "bananita"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/asado-de-10-costillas/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/asado-de-10-costillas/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/asado-de-10-costillas/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "asado",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/asado-de-10-costillas"
+  },
+  {
+   "id": 13,
+   "slug": "bife-ancho-con-hueso-de-4-costillas",
+   "nombre": "Bife ancho con hueso de 4 costillas",
+   "codigo": "1010 1604",
+   "tipo": "Con hueso",
+   "cuarto": "Cuarto delantero",
+   "descripcion": "Corte ubicado anatómicamente en la región dorsal. Hacia caudal limita con el bife angosto, hacia craneal con la aguja y hacia ventral con el asado.",
+   "preparacion": "Se obtiene seccionando el raquis a la altura de la articulación entre las 5º y 6º vértebras dorsales y otro corte entre las 9º y 10º vértebras dorsales. Se efectúa asimismo un corte longitudinal a través del borde externo de las costillas, a una distancia del borde lateral del ojo del bife, que puede ser de 25, 50 ó 75mm, según requerimientos comerciales.",
+   "composicion": "Mitad de las 6º, 7º, 8º y 9º vértebras torácicas y el extremo espinal de las correspondientes costillas.\nen un plano superficial encontramos los músculos trapecio y dorsal ancho. Más profundamente se hallan los músculos dorsal largo, costal largo, multífido dorsal, semiespinal dorsal, intercostales y elevadores de las costillas.",
+   "info_adicional": "",
+   "relacionados": [
+    "asado-de-10-costillas",
+    "bife-angosto-3-4-costillas-sin-cordon",
+    "tapa-de-nalga",
+    "bife-ancho-con-tapa-de-7-costillas"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/bife-ancho-con-hueso-de-4-costillas/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/bife-ancho-con-hueso-de-4-costillas/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/bife-ancho-con-hueso-de-4-costillas/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "bife_ancho",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/bife-ancho-con-hueso-de-4-costillas"
+  },
+  {
+   "id": 71,
+   "slug": "cuarto-delantero-a-10-costillas",
+   "nombre": "Cuarto Delantero a 10 Costillas",
+   "codigo": "1002",
+   "tipo": "Con hueso",
+   "cuarto": "Cuarto delantero",
+   "descripcion": "Esta pieza comprende la totalidad del cuarto trasero y 7 últimas costillas correspondientes al cuarto delantero. Abarca todas las regiones anatómicas de la media res, con excepción de las cervical escapular, braquial, pectoral y 3 costillas de la torácica. Está integrada por los mismos cortes de la media res con excepción de cogote, pecho, brazuelo, aguja, carnaza de paleta, chingolo y marucha.",
+   "preparacion": "",
+   "composicion": "Mitad de las 7 vértebras cervicales y de la 1º a la 10º torácicas, la 1º a la 10º costillas con sus correspondientes cartílagos, esternón, la escápula con su cartílago complementario, húmero, radio, cúbito y huesos del tarso.",
+   "info_adicional": "",
+   "relacionados": [],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/cuarto-delantero-a-10-costillas/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/cuarto-delantero-a-10-costillas/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/cuarto-delantero-a-10-costillas/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/cuarto-delantero-a-10-costillas"
+  },
+  {
+   "id": 72,
+   "slug": "cuarto-delantero-a-3-costillas",
+   "nombre": "Cuarto Delantero a 3 Costillas",
+   "codigo": "1002A",
+   "tipo": "Con hueso",
+   "cuarto": "Cuarto delantero",
+   "descripcion": "Se obtiene a partir de una media res, seccionando transversalmente el raquis entre las 10º y 11º vértebras dorsales. Abarca las regiones cervical, dorsal, torácica, escapular, pectoral y braquial. Está integrado por los siguientes cortes: cogote, aguja, bife ancho, carnaza de paleta, chingolo, marucha, brazuelo, asado, pecho y falda.",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/cuarto-delantero-a-3-costillas/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/cuarto-delantero-a-3-costillas/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/cuarto-delantero-a-3-costillas/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/cuarto-delantero-a-3-costillas"
+  },
+  {
+   "id": 73,
+   "slug": "cuarto-delantero-a-5-costillas",
+   "nombre": "Cuarto Delantero a 5 Costillas",
+   "codigo": "1002B",
+   "tipo": "Con hueso",
+   "cuarto": "Cuarto delantero",
+   "descripcion": "Se obtiene a partir de una media res, seccionando transversalmente el raquis entre las 10º y 11º vértebras dorsales. Abarca las regiones cervical, dorsal, torácica, escapular, pectoral y braquial. Está integrado por los siguientes cortes: cogote, aguja, bife ancho, carnaza de paleta, chingolo, marucha, brazuelo, asado, pecho y falda.",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/cuarto-delantero-a-5-costillas/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/cuarto-delantero-a-5-costillas/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/cuarto-delantero-a-5-costillas/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/cuarto-delantero-a-5-costillas"
+  },
+  {
+   "id": 74,
+   "slug": "cuarto-delantero-a-9-costillas",
+   "nombre": "Cuarto Delantero a 9 Costillas",
+   "codigo": "1002C",
+   "tipo": "Con hueso",
+   "cuarto": "Cuarto delantero",
+   "descripcion": "Se obtiene a partir de una media res, seccionando transversalmente el raquis entre las 10º y 11º vértebras dorsales. Abarca las regiones cervical, dorsal, torácica, escapular, pectoral y braquial. Está integrado por los siguientes cortes: cogote, aguja, bife ancho, carnaza de paleta, chingolo, marucha, brazuelo, asado, pecho y falda.",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/cuarto-delantero-a-9-costillas/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/cuarto-delantero-a-9-costillas/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/cuarto-delantero-a-9-costillas/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/cuarto-delantero-a-9-costillas"
+  },
+  {
+   "id": 38,
+   "slug": "garron-brazuelo",
+   "nombre": "Garrón/Brazuelo",
+   "codigo": "1013 1680",
+   "tipo": "Con hueso",
+   "cuarto": "Cuarto delantero",
+   "descripcion": "Se trata indistintamente de tibia, húmero o radio, con sus correspondientes músculos adheridos, los que pueden ser aserrados en trozos de una longitud que no exceda los 200 mm.",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [
+    "cuadril-con-colita-de-cuadril",
+    "cuadril",
+    "cuadril-d",
+    "corazon-de-cuadril"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/garron-brazuelo/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/garron-brazuelo/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/garron-brazuelo/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "garron",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/garron-brazuelo"
+  },
+  {
+   "id": 20,
+   "slug": "bife-angosto-con-lomo-a-4-costillas",
+   "nombre": "Bife Angosto con Lomo a 4 Costillas",
+   "codigo": "1011 1550",
+   "tipo": "Con hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "Corte ubicado en la región dorso lumbar, integrado por el bife angosto y el lomo. Limita hacia craneal con el bife ancho, hacia caudal con el cuadril y hacia ventral con el vacío y parte del asado.",
+   "preparacion": "Se sierra el raquis a nivel de la articulación lumbo sacra, como asimismo entre las 9º y 10º vértebras dorsales. Se corta longitudinalmente en forma paralela al eje del raquis y a una distancia variable (25, 50 ó 75mm) del borde lateral del ojo del bife (músculo longissimus dorsi)",
+   "composicion": "Mitad de las 6 vértebras lumbares y 4 últimas dorsales y extremidad espinal de las últimas 4 costillas.\ncomprende los músculos dorsal largo, espinal dorsal, multífido dorsal, costal largo, pequeño serrato caudal, intercostales, psoas mayor, psoas menor e ilíaco.",
+   "info_adicional": "",
+   "relacionados": [
+    "asado-de-10-costillas",
+    "aguja-con-cogote",
+    "aguja",
+    "bananita"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/bife-angosto-con-lomo-a-4-costillas/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/bife-angosto-con-lomo-a-4-costillas/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/bife-angosto-con-lomo-a-4-costillas/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "bife_angosto",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/bife-angosto-con-lomo-a-4-costillas"
+  },
+  {
+   "id": 23,
+   "slug": "bifes-angosto-y-anchos-a-8-costillas-con-lomo",
+   "nombre": "Bifes Angosto y Anchos a 8 Costillas con Lomo",
+   "codigo": "1009",
+   "tipo": "Con hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "ado en la región dorso lumbar. Limita hacia caudal con el cuadril, hacia ventral con el asado y el vacío, y hacia craneal con la aguja. Está integrado por el bife angosto, el bife ancho y el lomo.",
+   "preparacion": "Se sierra el raquis a nivel de la articulación lumbo-sacra y asimismo entre las 5º y 6º vértebras dorsales. Por medio de un corte longitudinal al eje del raquis, se lo separa del asado y vacío. Dicho corte se puede ejecutar a una distancia del borde lateral del ojo del bife (músculo longissimus dorsi) que puede ser de 25, 50 ó 75mm, según exigencias comerciales.",
+   "composicion": "Mitad de las vértebras lumbares, mitad de las 6º a 13º vértebras torácicas y los extremos vertebrales de las costillas correspondientes.",
+   "info_adicional": "",
+   "relacionados": [
+    "bife-ancho-con-hueso-de-4-costillas",
+    "bife-ancho-sin-tapa-a-4-costillas",
+    "bife-ancho-con-tapa-de-7-costillas",
+    "bananita"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/bifes-angosto-y-anchos-a-8-costillas-con-lomo/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/bifes-angosto-y-anchos-a-8-costillas-con-lomo/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/bifes-angosto-y-anchos-a-8-costillas-con-lomo/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/bifes-angosto-y-anchos-a-8-costillas-con-lomo"
+  },
+  {
+   "id": 75,
+   "slug": "cuarto-trasero-a-3-costillas",
+   "nombre": "Cuarto Trasero a 3 Costillas",
+   "codigo": "Code 1003",
+   "tipo": "Con hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "Se obtiene a partir de la media res seccionando transversalmente el raquis entre las 10º y 11º vértebras dorsales. Abarca las regiones abdominal, lumbar, sacro coxal, femoral, tibio/tarsal y el área caudal de la región dorsal. Está constituido por los siguientes cortes: bife angosto, lomo, cuadril, colita de cuadril, vacío, peceto, carnaza de cola, bola de lomo, nalga de adentro, tortuguita y garrón.",
+   "preparacion": "",
+   "composicion": "Mitades de las últimas 3 vértebras dorsales y cuerpo de las costillas correspondientes, de las 6 vértebras lumbares, sacro, las 1º y 2º vértebras coccígeas, coxal, fémur, tibia y huesos del tarso.",
+   "info_adicional": "",
+   "relacionados": [],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/cuarto-trasero-a-3-costillas/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/cuarto-trasero-a-3-costillas/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/cuarto-trasero-a-3-costillas/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/cuarto-trasero-a-3-costillas"
+  },
+  {
+   "id": 81,
+   "slug": "pierna-mocha-mocho",
+   "nombre": "Pierna Mocha / Mocho",
+   "codigo": "1006",
+   "tipo": "Con hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "Corte compuesto que abarca las regiones sacro coxal, femoral y tarso tibial. Está constituido por los siguientes cortes: cuadril, colita de cuadril, bola de lomo, nalga de adentro, cuadrada, peceto, tortuguita y garrón.",
+   "preparacion": "A partir de un cuarto trasero, se sierra el raquis a nivel de la articulación lumbo sacra. Se separa el vacío seccionando desde el ganglio precrural hasta la espina dorsal. Alternativamente puede prepararse sin garrón.",
+   "composicion": "Coxal, sacro, 1º vértebra coccígea, fémur, rótula, tibia, peroné y tarso.",
+   "info_adicional": "",
+   "relacionados": [],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/pierna-mocha-mocho/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/pierna-mocha-mocho/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/pierna-mocha-mocho/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/pierna-mocha-mocho"
+  },
+  {
+   "id": 78,
+   "slug": "pistola-10-costillas",
+   "nombre": "Pistola 10 Costillas",
+   "codigo": "1004B",
+   "tipo": "Con hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "Abarca las regiones dorso lumbar, sacro coxal, femoral y tarso tibial. Está integrada por los siguientes cortes: bife angosto, lomo, cuadril, bola de lomo, nalga de adentro, carnaza cuadrada, peceto, tortuguita y garrón.",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/pistola-10-costillas/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/pistola-10-costillas/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/pistola-10-costillas/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/pistola-10-costillas"
+  },
+  {
+   "id": 76,
+   "slug": "pistola-4-costillas",
+   "nombre": "Pistola 4 Costillas",
+   "codigo": "1004",
+   "tipo": "Con hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "Abarca las regiones dorso lumbar, sacro coxal, femoral y tarso tibial. Está integrada por los siguientes cortes: bife angosto, lomo, cuadril, bola de lomo, nalga de adentro, carnaza cuadrada, peceto, tortuguita y garrón.",
+   "preparacion": "A partir de una media res, se comienza efectuando un corte a partir del ganglio precrural, separando el vacío del borde anterior del muslo en dirección a las últimas vértebras lumbares, y continuando hacia craneal siguiendo una línea paralela al raquis por el borde lateral de los bifes angostos. Las 4 últimas costillas son seccionadas mediante un corte longitudinal al eje del raquis a una distancia variable (25, 50 ó 75mm) del borde lateral del músculo dorsal largo. La sección del raquis se efectúa por medio de un corte transversal a su eje, a nivel de la articulación entre las 9º y 10º vértebras dorsales.",
+   "composicion": "Mitad de las 4 últimas vértebras dorsales y porción vertebral de las costillas correspondientes, las 6 vértebras lumbares, sacro, 2 primeras vértebras coccígeas, coxal, fémur, tibia y huesos del tarso.",
+   "info_adicional": "",
+   "relacionados": [],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/pistola-4-costillas/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/pistola-4-costillas/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/pistola-4-costillas/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/pistola-4-costillas"
+  },
+  {
+   "id": 77,
+   "slug": "pistola-8-costillas",
+   "nombre": "Pistola 8 Costillas",
+   "codigo": "1004A",
+   "tipo": "Con hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "Abarca las regiones dorso lumbar, sacro coxal, femoral y tarso tibial. Está integrada por los siguientes cortes: bife angosto, lomo, cuadril, bola de lomo, nalga de adentro, carnaza cuadrada, peceto, tortuguita y garrón.",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/pistola-8-costillas/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/pistola-8-costillas/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/pistola-8-costillas/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/pistola-8-costillas"
+  },
+  {
+   "id": 82,
+   "slug": "rueda",
+   "nombre": "Rueda",
+   "codigo": "1007",
+   "tipo": "Con hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "Corte compuesto que abarca la región femoral y tarso tibial. Está integrada por los siguientes cortes: bola de lomo, nalga de adentro, cuadrada, peceto, tortuguita y garrón.",
+   "preparacion": "A partir de un cuarto trasero o una pistola, se efectúa un corte con sierra desde la 1º ó 2º vértebra dorsal hasta la cabeza del fémur, separándola de este modo del cuadril.",
+   "composicion": "Isquión, pubis, fémur, rótula, tibia y huesos del tarso.",
+   "info_adicional": "",
+   "relacionados": [],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/rueda/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/rueda/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/rueda/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/rueda"
+  },
+  {
+   "id": 83,
+   "slug": "rueda-sin-garron",
+   "nombre": "Rueda sin garrón",
+   "codigo": "1008",
+   "tipo": "Con hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "A partir de una rueda se desarticula la tibia y se procede a extraer los músculos extensores y flexores de la pierna y el pie.",
+   "preparacion": "",
+   "composicion": "ISQUIÓN, PUBIS, FÉMUR Y RÓTULA.",
+   "info_adicional": "",
+   "relacionados": [],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/rueda-sin-garron/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/rueda-sin-garron/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/rueda-sin-garron/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/rueda-sin-garron"
+  },
+  {
+   "id": 79,
+   "slug": "rump-and-loin-4-costillas-r-l",
+   "nombre": "Rump and Loin 4 Costillas (R & L)",
+   "codigo": "1005",
+   "tipo": "Con hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "Corte compuesto proveniente del cuarto trasero, integrado por los bifes angostos, el lomo y el cuadril. Limita en su parte anterior con el bife ancho, hacia atrás y abajo con la rueda y ventralmente con el vacío, la colita de cuadril y la porción de asado correspondiente a las últimas 4 costillas.",
+   "preparacion": "Se sierra el raquis mediante un corte transversal a su eje, a nivel de la articulación entre las 9º y 10º vértebras dorsales y luego se efectúa un corte longitudinal a lo largo del borde lateral de las 4 últimas costillas, a una distancia variable (25 a 75mm) del borde lateral del ojo del bife (músculo longissimus dorsi). Se realiza otro corte, dirigido hacia adelante y abajo, desde la 1º ó 2º vértebra coccígea hasta la cabeza del fémur, mediante el cual se lo separa de la rueda.",
+   "composicion": "Mitad de las 4 últimas vértebras torácicas, de las 6 vértebras lumbares, sacro, coxal y primera vértebra coccígea.",
+   "info_adicional": "",
+   "relacionados": [],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/rump-and-loin-4-costillas-r-l/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/rump-and-loin-4-costillas-r-l/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/rump-and-loin-4-costillas-r-l/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/rump-and-loin-4-costillas-r-l"
+  },
+  {
+   "id": 80,
+   "slug": "rump-and-loin-8-costillas-r-l",
+   "nombre": "Rump and Loin 8 Costillas (R & L)",
+   "codigo": "1005A",
+   "tipo": "Con hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "Corte compuesto proveniente del cuarto trasero, integrado por los bifes angostos, el lomo y el cuadril. Limita en su parte anterior con el bife ancho, hacia atrás y abajo con la rueda y ventralmente con el vacío, la colita de cuadril y la porción de asado correspondiente a las últimas 8 costillas.",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/rump-and-loin-8-costillas-r-l/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/rump-and-loin-8-costillas-r-l/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/rump-and-loin-8-costillas-r-l/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/rump-and-loin-8-costillas-r-l"
+  },
+  {
+   "id": 64,
+   "slug": "aorta",
+   "nombre": "Aorta",
+   "codigo": "614",
+   "tipo": "Menudencias",
+   "cuarto": "",
+   "descripcion": "Consiste en la primera porción de la arteria aorta torácica, después de su salida del ventrículo izquierdo del corazón. Previo desgrase se envasa en polietileno, es acondicionada en cajas de cartón y congelada.",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/aorta/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/aorta/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/aorta/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/aorta"
+  },
+  {
+   "id": 63,
+   "slug": "bazo",
+   "nombre": "Bazo",
+   "codigo": "613",
+   "tipo": "Menudencias",
+   "cuarto": "",
+   "descripcion": "Después de su extracción se eliminan los restos de tejido conjuntivo circundante y los vasos sanguíneos esplénicos.",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/bazo/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/bazo/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/bazo/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/bazo"
+  },
+  {
+   "id": 60,
+   "slug": "bonete-redecilla",
+   "nombre": "Bonete/Redecilla",
+   "codigo": "610",
+   "tipo": "Menudencias",
+   "cuarto": "",
+   "descripcion": "Al igual que el rumen, integra los pre-estómagos de los rumiantes, siendo no obstante de un tamaño mucho menor. Para su preparación como menudencia individual, debe separarse del mondongo del cual forma parte. Su cara interna presenta pliegues en forma de celdillas, característica que origina su nombre de retículo o redecilla.",
+   "preparacion": "Puede prepararse en cualquiera de las maneras descriptas para el mondongo (ítem 609).",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/bonete-redecilla/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/bonete-redecilla/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/bonete-redecilla/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/bonete-redecilla"
+  },
+  {
+   "id": 67,
+   "slug": "chinchulines",
+   "nombre": "Chinchulines",
+   "codigo": "617",
+   "tipo": "Menudencias",
+   "cuarto": "",
+   "descripcion": "Comprende la porción inicial del intestino delgado, es decir, el duodeno. Debe estar libre de restos de epiplón y grasa mesentérica.",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/chinchulines/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/chinchulines/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/chinchulines/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/chinchulines"
+  },
+  {
+   "id": 93,
+   "slug": "corazon",
+   "nombre": "Corazón",
+   "codigo": "603",
+   "tipo": "Menudencias",
+   "cuarto": "",
+   "descripcion": "Se prepara removiendo la grasa decorazón, se recorta el pericardio yse eliminan arterias, venas yválvulas auriculares. Puede prepararse completo o bienseccionado al medio.",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [
+    "rabo",
+    "entrana-gruesa",
+    "mondongo",
+    "cuajo",
+    "aorta",
+    "membrana-del-diafragma"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/corazon/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/corazon/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/corazon/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/corazon"
+  },
+  {
+   "id": 62,
+   "slug": "cuajo",
+   "nombre": "Cuajo",
+   "codigo": "612",
+   "tipo": "Menudencias",
+   "cuarto": "",
+   "descripcion": "Constituido por el cuajar o estómago glandular de los rumiantes. Puede comercializarse con destino a consumo o para uso industrial. La porción pilórica puede derivarse a consumo, sometida a los mismos tratamientos especificados en ítem 609. La región glandular es comercializada con destino a laboratorios para la obtención de fermento lab, en cuyo caso el producto se prepara desecado o congelado.",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/cuajo/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/cuajo/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/cuajo/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/cuajo"
+  },
+  {
+   "id": 91,
+   "slug": "entrana-gruesa",
+   "nombre": "Entraña Gruesa",
+   "codigo": "601",
+   "tipo": "Menudencias",
+   "cuarto": "",
+   "descripcion": "Esta menudencia está constituidapor los pilares del diafragma, los que constituyen la porcióncarnosa de dicho músculo.",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [
+    "rabo",
+    "mondongo",
+    "bonete-redecilla",
+    "librillo",
+    "membrana-del-diafragma"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/entrana-gruesa/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/entrana-gruesa/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/entrana-gruesa/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "entrana",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/entrana-gruesa"
+  },
+  {
+   "id": 95,
+   "slug": "higado",
+   "nombre": "Higado",
+   "codigo": "605",
+   "tipo": "Menudencias",
+   "cuarto": "",
+   "descripcion": "Para su preparación se separa la vesícula biliar, restos de vasos sanguíneos hepáticos, ganglios linfáticos y la grasa adyacente al hilio.Se pueden clasificar por color (privilegiando a los rojos oscuros) opor rango de peso: 5 a 8 libras (2,270a3,632 Kg) y de más de 8 libras (más de 3,632 Kg).",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [
+    "rabo",
+    "entrana-gruesa",
+    "sesos",
+    "corazon",
+    "lengua",
+    "librillo",
+    "tendones"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/higado/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/higado/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/higado/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/higado"
+  },
+  {
+   "id": 94,
+   "slug": "lengua",
+   "nombre": "Lengua",
+   "codigo": "604",
+   "tipo": "Menudencias",
+   "cuarto": "",
+   "descripcion": "Se prepara eliminando el huesohioides mientras que el epitelio lingual debe permanecer intacto. Se clasifica usualmente por peso ycolor (blanca, onegra y manchada).",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [
+    "rabo",
+    "entrana-gruesa",
+    "sesos",
+    "corazon",
+    "mondongo",
+    "librillo",
+    "cuajo",
+    "membrana-del-diafragma"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/lengua/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/lengua/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/lengua/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/lengua"
+  },
+  {
+   "id": 61,
+   "slug": "librillo",
+   "nombre": "Librillo",
+   "codigo": "611",
+   "tipo": "Menudencias",
+   "cuarto": "",
+   "descripcion": "Conjuntamente con el rumen y la redecilla constituye los tres pre-estómagos de los rumiantes. En su superficie interior presenta pliegues en forma laminar que lo asemejan a un libro.",
+   "preparacion": "Se prepara de manera similar al ítem 609.",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/librillo/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/librillo/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/librillo/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/librillo"
+  },
+  {
+   "id": 65,
+   "slug": "membrana-del-diafragma",
+   "nombre": "Membrana del Diafragma",
+   "codigo": "615",
+   "tipo": "Menudencias",
+   "cuarto": "",
+   "descripcion": "Consiste en la membrana diafragmática con su cobertura de pleura y peritoneo. Debe estar libre de la porción carnosa del diafragma.",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/membrana-del-diafragma/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/membrana-del-diafragma/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/membrana-del-diafragma/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/membrana-del-diafragma"
+  },
+  {
+   "id": 97,
+   "slug": "molleja",
+   "nombre": "Molleja",
+   "codigo": "607",
+   "tipo": "Menudencias",
+   "cuarto": "",
+   "descripcion": "Esta constituida por el timo, glándula integrada por una porción cervical y una porción torácica,la que se ubica a amboslados de la tráquea, lobulada yde color amarillento pálido. Esta glándula tiene su mayor desarrolloen los terneros, atrofiándoseen los animales adultos. Debe prepararse con su superficietotalmente librede grasa.",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [
+    "rabo",
+    "entrana-gruesa",
+    "sesos",
+    "corazon",
+    "rinon",
+    "mondongo",
+    "bonete-redecilla",
+    "cuajo",
+    "aorta",
+    "tendones",
+    "membrana-del-diafragma"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/molleja/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/molleja/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/molleja/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/molleja"
+  },
+  {
+   "id": 59,
+   "slug": "mondongo",
+   "nombre": "Mondongo",
+   "codigo": "609",
+   "tipo": "Menudencias",
+   "cuarto": "",
+   "descripcion": "Está compuesto por el rumen y el retículo o bonete. Puede prepararse de las siguientes maneras: -Mondongo crudo: su único tratamiento es un lavado con agua clorinada para eliminar los restos de ingesta.",
+   "preparacion": "Mondongo semicocido: se somete a cocción en agua a temperatura de ebullición durante 40 a 45 minutos. Esta preparación tiene una variante que es el blanqueado mediante el uso de agua oxigenada. -Mondongo cocido blanqueado: se somete a cocción en agua a temperatura de ebullición durante 50 a 55 minutos, y se blanquea utilizando agua oxigenada.",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/mondongo/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/mondongo/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/mondongo/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/mondongo"
+  },
+  {
+   "id": 98,
+   "slug": "nuez-de-quijada",
+   "nombre": "Nuez de Quijada",
+   "codigo": "608",
+   "tipo": "Menudencias",
+   "cuarto": "",
+   "descripcion": "Está constituida por los músculosmaseteros. Los músculos subyacentesal maxilar inferior deben ser excluidos.",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [
+    "rabo",
+    "entrana-gruesa",
+    "lengua",
+    "higado",
+    "rinon",
+    "molleja",
+    "mondongo",
+    "bonete-redecilla",
+    "librillo",
+    "tendones",
+    "membrana-del-diafragma"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/nuez-de-quijada/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/nuez-de-quijada/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/nuez-de-quijada/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/nuez-de-quijada"
+  },
+  {
+   "id": 90,
+   "slug": "rabo",
+   "nombre": "Rabo",
+   "codigo": "600",
+   "tipo": "Menudencias",
+   "cuarto": "",
+   "descripcion": "Está constituido por la cola del bovino,conteniendo la totalidad de las vértebras y músculos coccígeos, aexcepción de las 2 primeras vértebras que permanecen en la media res y las 3 ó 4 últimas que son removidas. Para facilitar su empaque se pueden seccionar en dos partes.",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [
+    "mondongo",
+    "librillo",
+    "membrana-del-diafragma"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/rabo/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/rabo/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/rabo/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/rabo"
+  },
+  {
+   "id": 96,
+   "slug": "rinon",
+   "nombre": "Riñón",
+   "codigo": "606",
+   "tipo": "Menudencias",
+   "cuarto": "",
+   "descripcion": "Se prepara removiendo la cápsula yla grasa perirrenal.Se extrae el uréter y el tejido grasoadyacente.",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [
+    "sesos",
+    "corazon",
+    "lengua",
+    "higado",
+    "bonete-redecilla",
+    "aorta",
+    "tendones"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/rinon/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/rinon/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/rinon/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/rinon"
+  },
+  {
+   "id": 92,
+   "slug": "sesos",
+   "nombre": "Sesos",
+   "codigo": "602",
+   "tipo": "Menudencias",
+   "cuarto": "",
+   "descripcion": "Constituido por el cerebro, el cerebelo yel bulbo raquídeo, está recubierto portres membranas delgadas (meninges).Deben eliminarse los coágulos.Alternativamente, puede prepararsesin membranas.",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [
+    "rabo",
+    "entrana-gruesa",
+    "mondongo",
+    "aorta",
+    "chinchulines"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/sesos/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/sesos/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/sesos/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/sesos"
+  },
+  {
+   "id": 66,
+   "slug": "tendones",
+   "nombre": "Tendones",
+   "codigo": "616",
+   "tipo": "Menudencias",
+   "cuarto": "",
+   "descripcion": "Se utilizan los tendones de los músculos flexores de las extremidades distales de ambos miembros y el tejido fibroso circundante.",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/tendones/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/tendones/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/tendones/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": null,
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/tendones"
+  },
+  {
+   "id": 4,
+   "slug": "aguja",
+   "nombre": "Aguja",
+   "codigo": "2305 2275",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto delantero",
+   "descripcion": "Este corte está ubicado en la parte anterior de la región dorsal, limitando hacia craneal con el cogote, hacia caudal con los bifes anchos y hacia ventral con la porción correspondiente de asado",
+   "preparacion": "Se sierra el raquis entre la articulación entre 3ra y 4ta vértebras dorsales, efectuando luego un corte entre la 7ma vértebra cervical y la 1ra dorsal, separando de esta manera el cogote. Se retira el brazuelo y la escápula y se sierra longitudinalmente desde el borde posterior de la 3ra costilla hasta el borde anterior de la 1ra. Para la realización de este corte se toma como medida de referencia una distancia de 50 a 75 mm desde el borde lateral del ojo del bife. Obtenido el corte con hueso, se procede a extraer los componentes óseos y quitar las porciones de músculos intertrasversos dorsales y elevadores de las costillas. El músculo subescapular puede integrar el corte, o bien ser removido.",
+   "composicion": "Mitad de las primeras 3 vértebras dorsales y la extremidad vertebral de las costillas correspondientes, escápula y su cartílago complementario.\nmúsculos romboides, complexo, esplenio, dorsal largo, espinal dorsal, multífido dorsal, costal largo, serrato dorsal anterior y subescapular.",
+   "info_adicional": "",
+   "relacionados": [
+    "asado-de-10-costillas",
+    "carnaza-de-paleta-con-marucha",
+    "brazuelo",
+    "tapa-de-nalga"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/aguja/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/aguja/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/aguja/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "aguja",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/aguja"
+  },
+  {
+   "id": 10,
+   "slug": "aguja-con-cogote",
+   "nombre": "Aguja con Cogote",
+   "codigo": "2302   2268/80",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto delantero",
+   "descripcion": "Proveniente de la preparación de (ítem 2301). Corte compuesto, ubicado en la región dorsal cervical. Limita hacia caudal con los bifes anchos y hacia ventral con la regiones escapular y braquial. Participan en su constitución dos cortes incluidos en este producto: aguja y cogote (este último con un menor porcentaje de volumen muscular que para la preparación de consumo).",
+   "preparacion": "",
+   "composicion": "Mitad de las vértebras cervicales y de las tres primeras dorsales con la extremidad vertebral de las correspondientes costillas.\nmúsculos romboides, complexo, esplenio, dorsal largo, espinal dorsal, multífido dorsal, costal largo, serrato dorsal anterior, trapecio y dorsal ancho.",
+   "info_adicional": "",
+   "relacionados": [
+    "aguja",
+    "vacio",
+    "garron",
+    "bananita"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/aguja-con-cogote/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/aguja-con-cogote/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/aguja-con-cogote/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "aguja",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/aguja-con-cogote"
+  },
+  {
+   "id": 87,
+   "slug": "aguja-con-cogote-87",
+   "nombre": "Aguja con Cogote",
+   "codigo": "2302",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto delantero",
+   "descripcion": "",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/aguja-con-cogote-87/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/aguja-con-cogote-87/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/aguja-con-cogote-87/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "aguja",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/aguja-con-cogote-87"
+  },
+  {
+   "id": 16,
+   "slug": "bife-ancho-sin-tapa-a-4-costillas",
+   "nombre": "Bife Ancho sin Tapa a 4 costillas",
+   "codigo": "2304A 2241",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto delantero",
+   "descripcion": "Está ubicado en la región dorsal, teniendo los mismos límites y base ósea que el bife ancho a 7 costillas (ítem2301).",
+   "preparacion": "Los procedimientos básicos de preparación son los mismos que los empleados para obtener el ítem 2303, a los que deben añadirse las maniobras de remoción de los músculos superficiales, tales como el dorsal ancho y el trapecio torácico, como así también la separación de los músculos intercostales y elevadores de las costillas. El músculo costal largo puede integrar el corte o ser descartado según especificaciones.",
+   "composicion": "Músculos dorsal largo, multífido dorsal, espinal dorsal y costal largo.",
+   "info_adicional": "",
+   "relacionados": [
+    "bife-ancho-sin-tapa-a-4-7-costillas",
+    "carnaza-de-paleta-con-marucha",
+    "peceto",
+    "bife-ancho-con-tapa-de-7-costillas"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/bife-ancho-sin-tapa-a-4-costillas/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/bife-ancho-sin-tapa-a-4-costillas/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/bife-ancho-sin-tapa-a-4-costillas/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "bife_ancho",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/bife-ancho-sin-tapa-a-4-costillas"
+  },
+  {
+   "id": 15,
+   "slug": "bife-ancho-sin-tapa-a-4-7-costillas",
+   "nombre": "Bife Ancho sin Tapa a 4/7 costillas",
+   "codigo": "2304",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto delantero",
+   "descripcion": "Está ubicado en la región dorsal, teniendo los mismos límites y base ósea que el bife ancho a 7 costillas (ítem2301).",
+   "preparacion": "Los procedimientos básicos de preparación son los mismos que los empleados para obtener el ítem 2303, a los que deben añadirse las maniobras de remoción de los músculos superficiales, tales como el dorsal ancho y el trapecio torácico, como así también la separación de los músculos intercostales y elevadores de las costillas. El músculo costal largo puede integrar el corte o ser descartado según especificaciones.",
+   "composicion": "Músculos dorsal largo, multífido dorsal, espinal dorsal y costal largo.",
+   "info_adicional": "",
+   "relacionados": [
+    "bife-ancho-sin-tapa-a-7-costillas",
+    "carnaza-de-paleta-con-marucha",
+    "bife-ancho-sin-tapa-a-6-costillas",
+    "bife-ancho-con-tapa-de-7-costillas"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/bife-ancho-sin-tapa-a-4-7-costillas/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/bife-ancho-sin-tapa-a-4-7-costillas/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/bife-ancho-sin-tapa-a-4-7-costillas/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "bife_ancho",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/bife-ancho-sin-tapa-a-4-7-costillas"
+  },
+  {
+   "id": 17,
+   "slug": "bife-ancho-sin-tapa-a-5-costillas",
+   "nombre": "Bife Ancho sin Tapa a 5 costillas",
+   "codigo": "2304B 2240",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto delantero",
+   "descripcion": "Está ubicado en la región dorsal, teniendo los mismos límites y base ósea que el bife ancho a 7 costillas (ítem2301).",
+   "preparacion": "Los procedimientos básicos de preparación son los mismos que los empleados para obtener el ítem 2303, a los que deben añadirse las maniobras de remoción de los músculos superficiales, tales como el dorsal ancho y el trapecio torácico, como así también la separación de los músculos intercostales y elevadores de las costillas. El músculo costal largo puede integrar el corte o ser descartado según especificaciones.",
+   "composicion": "Músculos dorsal largo, multífido dorsal, espinal dorsal y costal largo.",
+   "info_adicional": "",
+   "relacionados": [
+    "aguja",
+    "carnaza-de-paleta-con-marucha",
+    "bife-ancho-sin-tapa-a-4-costillas",
+    "bife-ancho-con-tapa-de-7-costillas"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/bife-ancho-sin-tapa-a-5-costillas/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/bife-ancho-sin-tapa-a-5-costillas/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/bife-ancho-sin-tapa-a-5-costillas/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "bife_ancho",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/bife-ancho-sin-tapa-a-5-costillas"
+  },
+  {
+   "id": 18,
+   "slug": "bife-ancho-sin-tapa-a-6-costillas",
+   "nombre": "Bife Ancho sin Tapa a 6 costillas",
+   "codigo": "2304C 2242",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto delantero",
+   "descripcion": "Está ubicado en la región dorsal, teniendo los mismos límites y base ósea que el bife ancho a 7 costillas (ítem2301).",
+   "preparacion": "Los procedimientos básicos de preparación son los mismos que los empleados para obtener el ítem 2303, a los que deben añadirse las maniobras de remoción de los músculos superficiales, tales como el dorsal ancho y el trapecio torácico, como así también la separación de los músculos intercostales y elevadores de las costillas. El músculo costal largo puede integrar el corte o ser descartado según especificaciones.",
+   "composicion": "Músculos dorsal largo, multífido dorsal, espinal dorsal y costal largo.",
+   "info_adicional": "",
+   "relacionados": [
+    "bife-ancho-sin-tapa-a-4-7-costillas",
+    "bife-ancho-sin-tapa-a-4-costillas",
+    "bife-ancho-con-tapa-de-7-costillas",
+    "bananita"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/bife-ancho-sin-tapa-a-6-costillas/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/bife-ancho-sin-tapa-a-6-costillas/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/bife-ancho-sin-tapa-a-6-costillas/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "bife_ancho",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/bife-ancho-sin-tapa-a-6-costillas"
+  },
+  {
+   "id": 19,
+   "slug": "bife-ancho-sin-tapa-a-7-costillas",
+   "nombre": "Bife Ancho sin Tapa a 7 costillas",
+   "codigo": "2304D 2243",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto delantero",
+   "descripcion": "Está ubicado en la región dorsal, teniendo los mismos límites y base ósea que el bife ancho a 7 costillas (ítem2301).",
+   "preparacion": "Los procedimientos básicos de preparación son los mismos que los empleados para obtener el ítem 2303, a los que deben añadirse las maniobras de remoción de los músculos superficiales, tales como el dorsal ancho y el trapecio torácico, como así también la separación de los músculos intercostales y elevadores de las costillas. El músculo costal largo puede integrar el corte o ser descartado según especificaciones.",
+   "composicion": "Músculos dorsal largo, multífido dorsal, espinal dorsal y costal largo.",
+   "info_adicional": "",
+   "relacionados": [
+    "bife-ancho-con-hueso-de-4-costillas",
+    "bife-ancho-sin-tapa-a-4-costillas",
+    "bife-ancho-con-tapa-de-7-costillas",
+    "bananita"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/bife-ancho-sin-tapa-a-7-costillas/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/bife-ancho-sin-tapa-a-7-costillas/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/bife-ancho-sin-tapa-a-7-costillas/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "bife_ancho",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/bife-ancho-sin-tapa-a-7-costillas"
+  },
+  {
+   "id": 14,
+   "slug": "bife-ancho-con-tapa-de-7-costillas",
+   "nombre": "Bife ancho con tapa de 7 costillas",
+   "codigo": "2303 2232",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto delantero",
+   "descripcion": "Este corte está ubicado en la región dorsal. Limita hacia craneal con la aguja, hacia caudal con los bifes angostos y hacia ventral con la porción correspondiente al asado.",
+   "preparacion": "Se obtiene a partir de un cuarto delantero a 10 costillas seccionando el raquis a nivel de la articulación entre 3º y 4º vértebra dorsal. Luego se debe aserrar longitudinalmente a lo largo del borde externo de las costillas a una distancia de 25, 50 ó 75 mm del ojo del bife, según especificaciones. Finalmente se extraen las mitades de las vértebras dorsales junto con la porción de costillas correspondientes a las mismas, realizando a continuación las tareas de desgrase y prolijamiento.",
+   "composicion": "Mitades de la 4º a 10º vértebras dorsales y el extremo vertebral de las costillas correspondientes.\nen un plano superficial se observan los músculos trapecio y dorsal ancho, mientras que más profundamente se ubican los músculos dorsal largo, espinal dorsal, multífido dorsal, costal largo, intercostales y elevadores de las costillas.",
+   "info_adicional": "",
+   "relacionados": [
+    "bife-ancho-sin-tapa-a-4-7-costillas",
+    "tapa-de-aguja",
+    "bife-ancho-sin-tapa-a-4-costillas",
+    "bananita"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/bife-ancho-con-tapa-de-7-costillas/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/bife-ancho-con-tapa-de-7-costillas/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/bife-ancho-con-tapa-de-7-costillas/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "bife_ancho",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/bife-ancho-con-tapa-de-7-costillas"
+  },
+  {
+   "id": 26,
+   "slug": "brazuelo",
+   "nombre": "Brazuelo",
+   "codigo": "2311 2360",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto delantero",
+   "descripcion": "Corte ubicado en la región braquial y antebraquial. Limita hacia atrás con la carnaza de paleta, internamente con el pecho y hacia delante y arriba con el cogote.",
+   "preparacion": "Se procede a separarlo de la carnaza de paleta, pecho y cogote mediante un corte transversal a través de la articulación escápulo-humeral. Se completa mediante corte a cuchillo el proceso de desinserción de los músculos, extrayéndole la base ósea. Finalmente se recortan tendones y excedente de tejido conjuntivo.",
+   "composicion": "Húmero, radio, ulna y huesos proximales del carpo.\nextensor carpo-radial, extensor digital común, extensor digital lateral, extensor oblícuo del carpo, flexor carpo-radial, flexor carpocubital, cubital lateral, flexor digital superficial, flexor digital profundo, bíceps braquial y braquial.",
+   "info_adicional": "",
+   "relacionados": [
+    "bife-ancho-con-hueso-de-4-costillas",
+    "asado-de-10-costillas",
+    "aguja-con-cogote",
+    "bananita"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/brazuelo/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/brazuelo/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/brazuelo/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "brazuelo",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/brazuelo"
+  },
+  {
+   "id": 85,
+   "slug": "carnaza-de-paleta",
+   "nombre": "Carnaza de Paleta",
+   "codigo": "2307A",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto delantero",
+   "descripcion": "A partir de la carnaza de paleta con marucha (ítem 2307), ubicado en la misma región anatómica y compartiendo límites similares y base ósea. Difiriendo en su composición muscular al no participar de esta preparación el m. infraespinoso (marucha).",
+   "preparacion": "",
+   "composicion": "Escápula y cartílago complementario, húmero, ulna y epífisis proximal del radio.\nmúsculos trapecio, deltoides, dorsal ancho, tríceps braquial (cabezas larga, lateral y medial), ancóneo interno, ancóneo externo, redondo mayor y tensor de la fascia antebraquial.",
+   "info_adicional": "",
+   "relacionados": [],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/carnaza-de-paleta/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/carnaza-de-paleta/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/carnaza-de-paleta/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "carnaza_paleta",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/carnaza-de-paleta"
+  },
+  {
+   "id": 3,
+   "slug": "carnaza-de-paleta-con-marucha",
+   "nombre": "Carnaza de Paleta con Marucha",
+   "codigo": "2307   2300/02/03/10",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto delantero",
+   "descripcion": "Corte que abarca las regiones escapular y braquial, hacia dorsal limita con la aguja, hacia ventral con el brazuelo y el pecho, hacia craneal con el cogote y caudalmente con las primeras costillas del asado. Es una masa muscular que se ubica craneal y posteriormente a la articulación del codo, a caudal y ventral con la espina de la escápula y finalmente a craneal de la sexta costilla del delantero.",
+   "preparacion": "",
+   "composicion": "Escápula y cartílago complementario, húmero, ulna y epífisis proximal del radio.\nmúsculos trapecio, deltoides, dorsal ancho, infraespinoso, tríceps braquial (cabezas larga, lateral y medial), anconeo interno, anconeo externo, redondo mayor y tensor de la fascia antebraquial.",
+   "info_adicional": "",
+   "relacionados": [
+    "asado-de-10-costillas",
+    "tapa-de-aguja",
+    "tapa-de-nalga",
+    "bananita"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/carnaza-de-paleta-con-marucha/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/carnaza-de-paleta-con-marucha/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/carnaza-de-paleta-con-marucha/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "carnaza_paleta",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/carnaza-de-paleta-con-marucha"
+  },
+  {
+   "id": 88,
+   "slug": "centro-de-carnaza-de-paleta",
+   "nombre": "Centro de Carnaza de Paleta",
+   "codigo": "2307B",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto delantero",
+   "descripcion": "",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/centro-de-carnaza-de-paleta/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/centro-de-carnaza-de-paleta/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/centro-de-carnaza-de-paleta/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "carnaza_paleta",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/centro-de-carnaza-de-paleta"
+  },
+  {
+   "id": 28,
+   "slug": "chingolo",
+   "nombre": "Chingolo",
+   "codigo": "2308 2310",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto delantero",
+   "descripcion": "Corte ubicado en la región escapular. Ocupa la fosa supraespinosa en la región anterior de la escápula, por delante de la espina de dicho hueso.",
+   "preparacion": "Se separa de los músculos superficiales de la región escapular y se remueve, mediante un corte a cuchillo, de su inserción en la fosa supraespinosa, espina escapular y cartílago escapular. Puede prepararse sin el tejido conjuntivo de cobertura.",
+   "composicion": "Escápula con su cartílago complementario y epífisis proximal del húmero.\nmúsculo supraespinoso.",
+   "info_adicional": "",
+   "relacionados": [
+    "carnaza-de-paleta-con-marucha",
+    "brazuelo",
+    "bola-de-lomo",
+    "carnaza-de-cola-o-cuadrada"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/chingolo/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/chingolo/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/chingolo/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "chingolo",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/chingolo"
+  },
+  {
+   "id": 29,
+   "slug": "cogote",
+   "nombre": "Cogote",
+   "codigo": "2306 2280",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto delantero",
+   "descripcion": "Corte ubicado en la región cervical, limitando hacia caudal con la aguja y hacia abajo con el brazuelo.",
+   "preparacion": "Se sierra a nivel de la articulación entre la séptima vértebra cervical y la primera toráxica y luego se continúa seccionando a cuchillo bordeando por delante de la articulación escápula humeral, terminando el corte a la altura del extremo superior del húmero, efectuando de esta manera la separación del brazuelo. Se extrae la base ósea y se realizan los trabajos de prolijamiento. Como alternativa, este corte puede prepararse sin la porción cervical del trapecio.",
+   "composicion": "Mitad de las vértebras cervicales.\ntrapecio cervical, escaleno, recto de la cabeza y del cuello, omohioideo, largo del cuello, serrato cervical, esplenio, romboides, complexo, braquiocefálico, esternocefálico y omotransversal.",
+   "info_adicional": "",
+   "relacionados": [
+    "cogote",
+    "chingolo",
+    "colita-de-cuadril",
+    "corazon-de-cuadril"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/cogote/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/cogote/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/cogote/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "cogote",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/cogote"
+  },
+  {
+   "id": 86,
+   "slug": "cogote-aguja-y-paleta",
+   "nombre": "Cogote, Aguja y Paleta",
+   "codigo": "2301",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto delantero",
+   "descripcion": "",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/cogote-aguja-y-paleta/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/cogote-aguja-y-paleta/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/cogote-aguja-y-paleta/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "cogote",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/cogote-aguja-y-paleta"
+  },
+  {
+   "id": 37,
+   "slug": "falda",
+   "nombre": "Falda",
+   "codigo": "2316 2473",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto delantero",
+   "descripcion": "Está ubicado en el área ínfero caudal de la región torácica.",
+   "preparacion": "Su componente muscular lo constituyen las porciones caudales de los músculos pectorales y fragmentos craneales de músculos abdominales. Se puede obtener a partir de un pecho a 10 costillas, seccionando entre la 6ta. Y 7ma. Costilla.",
+   "composicion": "Está representada por la última esternebra y las porciones distales y cartílagos correspondientes de las 7ma, 8va, 9na y 10ma costillas.",
+   "info_adicional": "",
+   "relacionados": [
+    "cuadril-con-colita-de-cuadril",
+    "cuadril",
+    "colita-de-cuadril",
+    "corazon-de-cuadril"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/falda/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/falda/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/falda/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "falda",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/falda"
+  },
+  {
+   "id": 41,
+   "slug": "marucha",
+   "nombre": "Marucha",
+   "codigo": "2309 2303",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto delantero",
+   "descripcion": "Corte ubicado en la región escapular, ocupa la fosa infraespinosa en el área posterior de la escápula por detrás de la espina de dicho hueso.",
+   "preparacion": "Una vez separando el brazuelo y la carnaza de paleta, se extrae la escápula y efectuando un corte a cuchillo se separa el músculo de su inserción en la fosa infraespinosa y cartílago escapular. Puede prepararse con o sin tejido conjuntivo de cobertura y restos de periostio.",
+   "composicion": "Epífisis proximal del húmero, escápula y su cartílago complementario.\nmúsculo infraespinoso.",
+   "info_adicional": "",
+   "relacionados": [
+    "falda",
+    "cuadril-d",
+    "entrana-fina",
+    "cuadril-sin-tapa"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/marucha/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/marucha/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/marucha/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "marucha",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/marucha"
+  },
+  {
+   "id": 42,
+   "slug": "matambre",
+   "nombre": "Matambre",
+   "codigo": "2317 2196",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto delantero",
+   "descripcion": "Está ubicado a lo largo de la parte ventral de la media res, desde la paleta hasta la región inguinal y debe ser considerado un corte de toda la media res, dado su emplazamiento en ambos cuartos.",
+   "preparacion": "El m.cutáneo, queda firmemente adherido a la superficie de la cara externa de la media res por lo que debe ser extraído mediante operación manual a cuchillo.",
+   "composicion": "Su único componente es el músculo cutáneo, músculo plano, no esquelético, subyacente a la dermis. Se halla en la parte lateral del tronco sobre los arcos costales desde la región de la paleta a la inguinal cubriendo la mayor parte de la superficie externa del asado.",
+   "info_adicional": "",
+   "relacionados": [
+    "cuadril-con-colita-de-cuadril",
+    "cuadril",
+    "colita-de-cuadril",
+    "corazon-de-cuadril"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/matambre/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/matambre/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/matambre/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "matambre",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/matambre"
+  },
+  {
+   "id": 53,
+   "slug": "pecho-10-costillas",
+   "nombre": "Pecho 10 Costillas",
+   "codigo": "2312 2323",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto delantero",
+   "descripcion": "Corte ubicado en la región esternal, limita en su parte anterior con el brazuelo, teniendo como límite superior el asado.",
+   "preparacion": "A partir de un cuarto delantero (ítem 1002), se efectúa un corte longitudinal con sierra, paralelo al borde dorsal del esternón, desde la 1ra a 10ma costilla. Dicho corte debe practicarse a una distancia de 75 mm del extremo esternal de las costillas, separando de esta manera el pecho del asado. Se separa la parte muscular, descartando el esternón, extremos esternales de las costillas y sus cartílagos.",
+   "composicion": "Extremidad esternal de las 10 primeras costillas y cartílagos esternales correlativos.\nla porción correspondiente de los músculos pectoral superficial, pectoral profundo, recto toráxico, transverso toráxico, intercostales y serrato torácico ventral.",
+   "info_adicional": "",
+   "relacionados": [
+    "garron-brazuelo",
+    "falda",
+    "garron",
+    "entrana-fina"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/pecho-10-costillas/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/pecho-10-costillas/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/pecho-10-costillas/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "pecho",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/pecho-10-costillas"
+  },
+  {
+   "id": 52,
+   "slug": "pecho-a-10-costillas-sin-tapa",
+   "nombre": "Pecho a 10 Costillas sin Tapa",
+   "codigo": "2313 2355",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto delantero",
+   "descripcion": "A partir de un pecho a 10 costillas (ítem 2312) se separan los músculos intercostales, serrato torácico ventral y pectoral superficial. Los depósitos grasos subyacentes a dichos músculos son eliminados, hasta que aparezca la superficie del m. pectoral profundo libre de grasa.",
+   "preparacion": "A partir de un cuarto delantero (ítem 1002), se efectúa un corte longitudinal con sierra, paralelo al borde dorsal del esternón, desde la 1ra a 10ma costilla. Dicho corte debe practicarse a una distancia de 75 mm del extremo esternal de las costillas, separando de esta manera el pecho del asado. Se separa la parte muscular, descartando el esternón, extremos esternales de las costillas y sus cartílagos.",
+   "composicion": "Extremidad esternal de las 10 primeras costillas y cartílagos esternales correlativos.\nla porción correspondiente de los músculos pectoral superficial, pectoral profundo, recto toráxico, transverso toráxico, intercostales y serrato torácico ventral.",
+   "info_adicional": "",
+   "relacionados": [
+    "bifes-angosto-y-anchos-a-8-costillas-con-lomo",
+    "brazuelo",
+    "bola-de-lomo",
+    "carnaza-de-cola-o-cuadrada"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/pecho-a-10-costillas-sin-tapa/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/pecho-a-10-costillas-sin-tapa/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/pecho-a-10-costillas-sin-tapa/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "pecho",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/pecho-a-10-costillas-sin-tapa"
+  },
+  {
+   "id": 51,
+   "slug": "pecho-a-6-costillas",
+   "nombre": "Pecho a 6 Costillas",
+   "codigo": "2314",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto delantero",
+   "descripcion": "A partir de un pecho a 10 costillas (ítem 2312) se eliminan las costillas 7ma a 10ma, quedando el corte integrado por los mismos músculos, disminuidos en su volumen de manera proporcional al menor número de costillas que lo integran.",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [
+    "bifes-angosto-y-anchos-a-8-costillas-con-lomo",
+    "bola-de-lomo",
+    "carnaza-de-cola-o-cuadrada",
+    "bife-de-vacio"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/pecho-a-6-costillas/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/pecho-a-6-costillas/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/pecho-a-6-costillas/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "pecho",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/pecho-a-6-costillas"
+  },
+  {
+   "id": 50,
+   "slug": "pecho-a-6-costillas-sin-tapa",
+   "nombre": "Pecho a 6 Costillas sin Tapa",
+   "codigo": "2315",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto delantero",
+   "descripcion": "A partir de un pecho a 6 costillas (item 2314) se separan los músculos intercostales, serrato torácico ventral y pectoral superficial. Los depósitos grasos subyacentes a dichos músculos son eliminados, hasta que aparezca la superficie del m. pectoral profundo libre de grasa.",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [
+    "bifes-angosto-y-anchos-a-8-costillas-con-lomo",
+    "brazuelo",
+    "bola-de-lomo",
+    "bife-de-vacio"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/pecho-a-6-costillas-sin-tapa/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/pecho-a-6-costillas-sin-tapa/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/pecho-a-6-costillas-sin-tapa/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "pecho",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/pecho-a-6-costillas-sin-tapa"
+  },
+  {
+   "id": 54,
+   "slug": "tapa-de-aguja",
+   "nombre": "Tapa de Aguja",
+   "codigo": "2310 2304",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto delantero",
+   "descripcion": "Corte correspondiente a la región escapular, ubicado en la cara interna de la escápula, limitando con la aguja.",
+   "preparacion": "El operario marca a cuchillo el contorno de la escápula y efectúa la extracción de este músculo adherido a la cara interna de la escápula, mediante la utilización de un gancho. *este corte es preparado conforme a las especificaciones de israel y de chile.",
+   "composicion": "Escápula y su cartílago complementario.\nm. Subescapular.",
+   "info_adicional": "",
+   "relacionados": [
+    "cuadril",
+    "cuadril-d",
+    "cuadril-sin-tapa",
+    "corazon-de-cuadril"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/tapa-de-aguja/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/tapa-de-aguja/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/tapa-de-aguja/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "aguja",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/tapa-de-aguja"
+  },
+  {
+   "id": 89,
+   "slug": "tapa-de-aguja-asado-de-carnicero",
+   "nombre": "Tapa de Aguja - Asado de Carnicero*",
+   "codigo": "2310",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto delantero",
+   "descripcion": "",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/tapa-de-aguja-asado-de-carnicero/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/tapa-de-aguja-asado-de-carnicero/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/tapa-de-aguja-asado-de-carnicero/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "aguja",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/tapa-de-aguja-asado-de-carnicero"
+  },
+  {
+   "id": 12,
+   "slug": "bananita",
+   "nombre": "Bananita",
+   "codigo": "2474",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "A partir del tortuguita (ítem 2472), al extraerse de la misma el músculo flexor superficial constituye este músculo el producto denominado bananita.",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [
+    "bife-ancho-con-hueso-de-4-costillas",
+    "asado-de-10-costillas",
+    "aguja",
+    "colita-de-cuadril"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/bananita/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/bananita/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/bananita/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "tortuguita",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/bananita"
+  },
+  {
+   "id": 22,
+   "slug": "bife-angosto-3-4-costillas-sin-cordon",
+   "nombre": "Bife Angosto 3-4 Costillas sin Cordón",
+   "codigo": "2451",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "A partir del bife angosto 3-4 costillas con cordón se extrae el cordón correspondiente a la porción del costal largo. El dorsal largo, el espinal, espinal dorsal y multífido dorsal constituyen su conformación muscular.",
+   "preparacion": "",
+   "composicion": "El componente múscular es el mismo que en el ítem 2450 con excepción de los músculos costal largo -que es descartado totalmente-, intercostales y serrato torácico dorsal, cuyos restos son asimismo eliminados. El corte queda entonces integrado exclusivamente por los músculos dorsal largo, espinal dorsal y multífido dorsal.",
+   "info_adicional": "",
+   "relacionados": [
+    "bife-ancho-con-hueso-de-4-costillas",
+    "bife-ancho-sin-tapa-a-4-7-costillas",
+    "bife-ancho-sin-tapa-a-4-costillas",
+    "bife-ancho-con-tapa-de-7-costillas"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/bife-angosto-3-4-costillas-sin-cordon/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/bife-angosto-3-4-costillas-sin-cordon/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/bife-angosto-3-4-costillas-sin-cordon/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "bife_angosto",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/bife-angosto-3-4-costillas-sin-cordon"
+  },
+  {
+   "id": 21,
+   "slug": "bife-angosto-a-1-costilla-con-cordon",
+   "nombre": "Bife Angosto a 1 Costilla con Cordón",
+   "codigo": "2452   2142",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "Este corte difiere del ítem 2450 en cuanto a su base ósea, que contiene en su extremo craneal la mitad de la 13º vértebra dorsal y la extremidad espinal de la costilla correspondiente.",
+   "preparacion": "Se asemeja a la descripta en el ítem citado, salvo en lo relativo a la sección craneal del raquis, la que se concreta a nivel del 12º espacio intercostal",
+   "composicion": "Son los mismos que los del ítem 2450 pero en volúmenes proporcionalmente menores, conforme a la disminución de la base ósea al eliminarse las vértebras 10º, 11º y 12º y la porción de las costillas correlativas.",
+   "info_adicional": "",
+   "relacionados": [
+    "asado-de-10-costillas",
+    "aguja-con-cogote",
+    "aguja",
+    "bananita"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/bife-angosto-a-1-costilla-con-cordon/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/bife-angosto-a-1-costilla-con-cordon/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/bife-angosto-a-1-costilla-con-cordon/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "bife_angosto",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/bife-angosto-a-1-costilla-con-cordon"
+  },
+  {
+   "id": 24,
+   "slug": "bife-de-vacio",
+   "nombre": "Bife de Vacío",
+   "codigo": "2470 2210",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "Es un pequeño corte totalmente carnoso de tamaño ovoide y plano ubicado en la región inguinal.",
+   "preparacion": "Se obtiene separándolo de los músculos oblícuos abdominales, interno y externo, y abdominal transverso incidiendo a través del tejido conectivo intermuscular. Se separa la porción carnosa del músculo y se prolija eliminando la cobertura grasa y la membrana superficial.",
+   "composicion": "La misma que el vacío (ítem 2469).\nestá constituido por la porción carnosa del músculo recto abdominal.",
+   "info_adicional": "",
+   "relacionados": [
+    "bife-ancho-con-hueso-de-4-costillas",
+    "bife-ancho-sin-tapa-a-4-costillas",
+    "bife-ancho-con-tapa-de-7-costillas",
+    "bananita"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/bife-de-vacio/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/bife-de-vacio/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/bife-de-vacio/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "vacio",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/bife-de-vacio"
+  },
+  {
+   "id": 25,
+   "slug": "bola-de-lomo",
+   "nombre": "Bola de Lomo",
+   "codigo": "2462",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "Corte ubicado en la parte anterior de la región femoral, limita hacia delante con la colita de cuadril, hacia atrás y lateral con la nalga de afuera, internamente con la nalga de adentro y hacia arriba con el cuadril.",
+   "preparacion": "A partir de una rueda con hueso (ítem 1007). Se separa la colita de cuadril (en el caso de que permanezca adherida a la rueda), incidiendo a través del tejido conjuntivo intermuscular. Luego se separa de las nalgas de adentro y afuera por la misma vía. Se extrae la base ósea mediante la sección de las inserciones musculares en el cuerpo del ilión, fémur y rótula.",
+   "composicion": "Cuerpo del ilión, fémur y rótula.\nmúsculos recto femoral, recto medio, recto lateral y recto interno, que en conjunto constituyen el cuadríceps femoral.",
+   "info_adicional": "",
+   "relacionados": [
+    "asado-de-10-costillas",
+    "aguja-con-cogote",
+    "aguja",
+    "bananita"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/bola-de-lomo/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/bola-de-lomo/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/bola-de-lomo/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "bola_lomo",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/bola-de-lomo"
+  },
+  {
+   "id": 27,
+   "slug": "carnaza-de-cola-o-cuadrada",
+   "nombre": "Carnaza de Cola o Cuadrada",
+   "codigo": "2467 2050",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "Se relaciona en su parte superior con el cuadril, anteriormente con la bola de lomo, hacia atrás con el peceto y en su parte interna con la nalga de adentro.",
+   "preparacion": "A partir de una nalga de afuera (ítem 2466), se separan los músculos bíceps femoral y semitendinoso, incidiendo a través del tejido conectivo que vincula a tales músculos y extrayendo este último. Se prolijan los colgajos y se recortan los excesos de tejido adiposo superficial.",
+   "composicion": "Isquión, fémur y epífisis proximal de la tibia.\nmúsculo bíceps femoral.",
+   "info_adicional": "",
+   "relacionados": [
+    "bifes-angosto-y-anchos-a-8-costillas-con-lomo",
+    "brazuelo",
+    "bola-de-lomo",
+    "bife-de-vacio"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/carnaza-de-cola-o-cuadrada/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/carnaza-de-cola-o-cuadrada/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/carnaza-de-cola-o-cuadrada/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "nalga_afuera",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/carnaza-de-cola-o-cuadrada"
+  },
+  {
+   "id": 30,
+   "slug": "colita-de-cuadril",
+   "nombre": "Colita de Cuadril",
+   "codigo": "2461 2131",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "Corte de forma triangular que limita hacia atrás y arriba con el cuadril, hacia adelante con el vacío y hacia abajo y atrás con la bola de lomo.",
+   "preparacion": "A partir del cuadril completo (con colita, ítem 2455) se extrae el m. Tensor de la fascia lata, separándolo de los músculos glúteos y porción dorsal del m.cuadríceps femoral.",
+   "composicion": "Tuberosidad coxal y borde lateral del ilión.\nmúsculo tensor de la fascia lata.",
+   "info_adicional": "",
+   "relacionados": [
+    "asado-de-10-costillas",
+    "aguja-con-cogote",
+    "aguja",
+    "bananita"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/colita-de-cuadril/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/colita-de-cuadril/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/colita-de-cuadril/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "colita_cuadril",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/colita-de-cuadril"
+  },
+  {
+   "id": 31,
+   "slug": "corazon-de-cuadril",
+   "nombre": "Corazón de Cuadril",
+   "codigo": "2459 2093",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "En base al cuadril sin tapa (ítem 2457), se extrae el músculo glúteo profundo quedando exclusivamente integrado este corte por el músculo glúteo medio y accesorio.",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [
+    "cogote",
+    "chingolo",
+    "cuadril",
+    "colita-de-cuadril"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/corazon-de-cuadril/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/corazon-de-cuadril/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/corazon-de-cuadril/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "cuadril",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/corazon-de-cuadril"
+  },
+  {
+   "id": 35,
+   "slug": "cuadril",
+   "nombre": "Cuadril",
+   "codigo": "2456 2120",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "Este corte es obtenido del cuadril con colita (ítem 2452). La variante consiste en separarle la colita de cuadril cortando a través del tejido conjuntivo que vincula los músculos glúteo medio y tensor de la fascia lata.",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [
+    "falda",
+    "cuadril-d",
+    "entrana-fina",
+    "cuadril-sin-tapa"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/cuadril/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/cuadril/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/cuadril/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "cuadril",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/cuadril"
+  },
+  {
+   "id": 33,
+   "slug": "cuadril-d",
+   "nombre": "Cuadril D",
+   "codigo": "2458 2100",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "Este corte es obtenido del cuadril (ítem 2455) y se diferencia de éste por quedar integrado sólo con el tercio dorsal del músculo bíceps femoral, músculo glúteo medio y músculo glúteo profundo, excepto una porción del músculo glúteo accesorio. Su contorno tiene la forma de una letra D mayúscula.",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [
+    "cogote",
+    "chingolo",
+    "colita-de-cuadril",
+    "corazon-de-cuadril"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/cuadril-d/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/cuadril-d/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/cuadril-d/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "cuadril",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/cuadril-d"
+  },
+  {
+   "id": 32,
+   "slug": "cuadril-con-colita-de-cuadril",
+   "nombre": "Cuadril con Colita de Cuadril",
+   "codigo": "2455 2090",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "Corte ubicado en la región de la grupa, límite hacia craneal con el bife angosto y lomo, hacia cráneo ventral con el vacío, hacia caudal y lateral con la nalga de afuera y hacia caudal y medial con la nalga de adentro y hacia ventral con la bola de lomo.",
+   "preparacion": "A partir de un rump and loins con hueso (ítem 1005), se remueve el lomo y se secciona transversalmente el raquis a nivel de la articulación lumbo sacra, separando de este modo el cuadril del bife angosto. Se separa la masa muscular de sus inserciones en el sacro, ligamentos sacro ciático y sacro ilíaco y la superficie glútea del ilión. Finalmente, se llevan a cabo las operaciones de desgrase y prolijamiento.",
+   "composicion": "Coxal, sacro y las dos primeras vértebras coccígeas.\ncomprende las grandes masas musculares que cubren la región pelviana, fundamentalmente glúteo medio y profundo, el tensor de la fascia lata y la porción sacro coxal del bíceps femoral.",
+   "info_adicional": "",
+   "relacionados": [
+    "falda",
+    "colita-de-cuadril",
+    "entrana-fina",
+    "corazon-de-cuadril"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/cuadril-con-colita-de-cuadril/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/cuadril-con-colita-de-cuadril/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/cuadril-con-colita-de-cuadril/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "cuadril",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/cuadril-con-colita-de-cuadril"
+  },
+  {
+   "id": 34,
+   "slug": "cuadril-sin-tapa",
+   "nombre": "Cuadril sin Tapa",
+   "codigo": "2457 2110",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "Este corte es obtenido del cuadril (ítem 2456) y a partir de éste se retira el músculo bíceps femoral",
+   "preparacion": "Este corte es obtenido del cuadril (ítem 2456) y a partir de éste se retira el músculo bíceps femoral",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [
+    "cuadril-con-colita-de-cuadril",
+    "cuadril",
+    "cuadril-d",
+    "corazon-de-cuadril"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/cuadril-sin-tapa/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/cuadril-sin-tapa/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/cuadril-sin-tapa/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "cuadril",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/cuadril-sin-tapa"
+  },
+  {
+   "id": 36,
+   "slug": "entrana-fina",
+   "nombre": "Entraña Fina",
+   "codigo": "2476 2190",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "Este corte está constituido por la porción carnosa de las inserciones costales del diafragma.",
+   "preparacion": "Se prepara separando el diafragma de sus inserciones costales mediante una incisión a lo largo de la cara interna del arco costal. Una vez obtenido, se recorta la membrana serosa que no cubra directamente la porción muscular. Alternativamente, puede extraerse la membrana que envuelve directamente la mencionada porción muscular, quedando la superficie de la misma prácticamente al rojo.",
+   "composicion": "Está constituida por la cara interna de las costillas, desde el tercio vertebral de las últimas costillas hasta la unión de la octava con su cartílago y a lo largo de éste hasta el esternón.",
+   "info_adicional": "",
+   "relacionados": [
+    "falda",
+    "cuadril-d",
+    "entrana-fina",
+    "cuadril-sin-tapa"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/entrana-fina/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/entrana-fina/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/entrana-fina/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "entrana",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/entrana-fina"
+  },
+  {
+   "id": 39,
+   "slug": "garron",
+   "nombre": "Garrón",
+   "codigo": "2475 2360",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "Corte ubicado en la región de la pierna. Está integrado por los músculos extensores y flexores de la pierna y el pie.",
+   "preparacion": "Se descoyuntan las articulaciones femoro tibial y tarsotibial. Se procede luego a la desinsersión de los músculos y a la extracción de la base ósea. Finalmente, se recortan los tendones y el excedente de tejido conectivo.",
+   "composicion": "Epífisis distal del fémur, tibia y huesos del tarso.\nmúsculos extensor digital largo, extensor digital lateral, peroneo anterior, extensor digital interno, peroneo largo, tibial anterior, flexor digital profundo y poplíteo.",
+   "info_adicional": "",
+   "relacionados": [
+    "asado-de-10-costillas",
+    "aguja-con-cogote",
+    "aguja",
+    "bananita"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/garron/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/garron/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/garron/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "garron",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/garron"
+  },
+  {
+   "id": 40,
+   "slug": "lomo",
+   "nombre": "Lomo",
+   "codigo": "2454 2150",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "Está ubicado en la región sublumbar, es de forma cónica, alargada y aplanada de arriba hacia abajo. Limita hacia dorsal con los bifes angostos y hacia caudal con el cuadril.",
+   "preparacion": "Se extrae la masa de músculos sublumbares, separándola de los cuerpos vertebrales y apófisis transversas lumbares y dos últimas dorsales y la extremidad vertebral de las costillas correspondientes, como así también de las inserciones correspondientes en el cuerpo del ilión, ala del sacro y extremidad proximal del fémur. Una vez hecho esto, se efectúan las operaciones de desgrase y prolijamiento. Se puede preparar con o sin membrana conforme a los requisitos de los compradores.",
+   "composicion": "Las seis vértebras lumbares, las 12º y 13º vértebras dorsales, la extremidad vertebral de las costillas correspondientes, ala del sacro, cuerpo del ilión y epífisis proximal del fémur.\nmúsculos psoas mayor, psoas menor e ilíaco.",
+   "info_adicional": "",
+   "relacionados": [
+    "cogote",
+    "carnaza-de-paleta-con-marucha",
+    "chingolo",
+    "colita-de-cuadril"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/lomo/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/lomo/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/lomo/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "lomo",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/lomo"
+  },
+  {
+   "id": 45,
+   "slug": "medialuna-de-vacio",
+   "nombre": "Medialuna de Vacío",
+   "codigo": "2471 2208",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "Corte ubicado en la parte superior y caudal del flanco abdominal, cuyo principal componente muscular es el músculo oblicuo abdominal interno.",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [
+    "falda",
+    "garron",
+    "entrana-fina",
+    "cuadril-sin-tapa"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/medialuna-de-vacio/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/medialuna-de-vacio/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/medialuna-de-vacio/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "vacio",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/medialuna-de-vacio"
+  },
+  {
+   "id": 47,
+   "slug": "nalga-de-adentro",
+   "nombre": "Nalga de Adentro",
+   "codigo": "2463 2010",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "Corte ubicado en la región femoral en la cara interna del muslo, limita en su parte delantera con la bola de lomo, lateralmente y hacia atrás con la nalga de afuera, y en su parte superior con el cuadril.",
+   "preparacion": "A partir de una rueda con hueso (ítem 1007), se separa la nalga de adentro de la bola de lomo y de la nalga de afuera, incidiendo a través del tejido conectivo que vincula las grandes masas musculares integrantes de tales cortes. Se procede al desosado, separando dichas masas musculares de sus inserciones en el pubis, tuberosidad isquiática, fémur, rótula y epífisis proximal de la tibia. Se prolijan las superficies y se recortan los excesos de grasa.",
+   "composicion": "Isquión, pubis, fémur, rótula y epífisis proximal de la tibia.\nen un plano superficial, se encuentran hacia craneal el músculo sartorio y más atrás el m. Recto interno. En un plano más profundo, encontramos de craneal a caudal los músculos pectíneo, aductor y semimembranoso.",
+   "info_adicional": "",
+   "relacionados": [
+    "falda",
+    "garron",
+    "entrana-fina",
+    "cuadril-sin-tapa"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/nalga-de-adentro/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/nalga-de-adentro/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/nalga-de-adentro/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "nalga_adentro",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/nalga-de-adentro"
+  },
+  {
+   "id": 46,
+   "slug": "nalga-de-adentro-sin-tapa",
+   "nombre": "Nalga de Adentro sin Tapa",
+   "codigo": "2464 2011",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "A partir de la nalga de adentro completa (ítem 2463), se separan, cortando a través del tejido conectivo intermuscular, los músculos recto interno (gracilis), sartorio y pectíneo. En consecuencia, el corte queda integrado por los músculos aductor y semimembranoso. Se extraen completamente los depósitos de grasa.",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [
+    "garron-brazuelo",
+    "marucha",
+    "matambre",
+    "lomo"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/nalga-de-adentro-sin-tapa/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/nalga-de-adentro-sin-tapa/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/nalga-de-adentro-sin-tapa/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "nalga_adentro",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/nalga-de-adentro-sin-tapa"
+  },
+  {
+   "id": 48,
+   "slug": "nalga-de-afuera",
+   "nombre": "Nalga de Afuera",
+   "codigo": "2466 2030",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "Corte compuesto integrado por la cuadrada y el peceto. Limita en su parte superior con el cuadril, en la anterior con la bola de lomo, interiormente con la nalga de adentro y en su parte inferior con la tortuguita.",
+   "preparacion": "Este corte está constituido por los dos tercios distales del músculo bíceps femoral y el músculo semitendinoso. Puede obtenerse de una rueda con hueso (ítem 1007), incidiendo a través del tejido conjuntivo que vincula al músculo bíceps femoral con el m. Cuadríceps femoral (bola de lomo) y la masa de músculos aductorores del muslo (nalga de adentro), operándose la remoción de la base ósea en la misma maniobra. Finalmente, se procede a eliminar excesos de grasa como así también a recortar tendones.",
+   "composicion": "Isquion, fémur, epífisis proximal de la tibia, rótula y tuberosidad calcánea.\nmúsculos bíceps femoral y semitendinoso.",
+   "info_adicional": "",
+   "relacionados": [
+    "cuadril-con-colita-de-cuadril",
+    "cuadril",
+    "cuadril-d",
+    "cuadril-sin-tapa"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/nalga-de-afuera/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/nalga-de-afuera/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/nalga-de-afuera/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "nalga_afuera",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/nalga-de-afuera"
+  },
+  {
+   "id": 49,
+   "slug": "peceto",
+   "nombre": "Peceto",
+   "codigo": "2468 2040",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "Este corte tiene por límites, en su parte anterior a la carnaza de cola, en la inferior a la tortuguita y en la anterosuperior al cuadril.",
+   "preparacion": "A partir de una nalga de afuera (ítem 2466), se extrae la carnaza cuadrada incidiendo en el tejido conectivo que vincula los músculos bíceps femoral y semitendinoso. Se recorta el tendón y se prolija la grasa superficial.",
+   "composicion": "Isquión, tuberosidad isquiática, y tuberosidad calcánea.\nmúsculo semitendinoso.",
+   "info_adicional": "",
+   "relacionados": [
+    "bifes-angosto-y-anchos-a-8-costillas-con-lomo",
+    "brazuelo",
+    "bola-de-lomo",
+    "bife-de-vacio"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/peceto/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/peceto/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/peceto/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "nalga_afuera",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/peceto"
+  },
+  {
+   "id": 55,
+   "slug": "tapa-de-cuadril-picanha",
+   "nombre": "Tapa de Cuadril (Picanha)",
+   "codigo": "2460 2091",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "Este corte es obtenido del cuadril (ítem 2456). Se trata de un corte proveniente de la región de la grupa, cuyo componente muscular lo constituye la porción superior y anterior del músculo bíceps femoral. Como requisitos, los compradores de este corte pueden especificar su tenor de grasa de cobertura o si el tejido conectivo deberá ser removido.",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [
+    "nalga-de-adentro",
+    "medialuna-de-vacio"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/tapa-de-cuadril-picanha/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/tapa-de-cuadril-picanha/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/tapa-de-cuadril-picanha/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "cuadril",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/tapa-de-cuadril-picanha"
+  },
+  {
+   "id": 56,
+   "slug": "tapa-de-nalga",
+   "nombre": "Tapa de Nalga",
+   "codigo": "2465 2012",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "Está constituído por los músculos removidos en la preparación de la nalga de adentro sin tapa (ítem 2464), es decir recto interno, sartorio y pectíneo. Alternativamente, pueden descartarse los dos músculos mencionados. En este caso, el corte queda integrado exclusivamente por el m. recto interno (gracilis).",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [
+    "garron-brazuelo",
+    "falda",
+    "garron",
+    "entrana-fina"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/tapa-de-nalga/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/tapa-de-nalga/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/tapa-de-nalga/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "nalga_adentro",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/tapa-de-nalga"
+  },
+  {
+   "id": 57,
+   "slug": "tortuguita-sin-bananita",
+   "nombre": "Tortuguita sin Bananita",
+   "codigo": "2473",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "A partir de la tortuguita (ítem 2472) se extrae el músculo flexor superficial quedando el corte constituido solamente por el músculo gastrocnemio.",
+   "preparacion": "",
+   "composicion": "",
+   "info_adicional": "",
+   "relacionados": [
+    "tapa-de-aguja",
+    "tapa-de-cuadril-picanha",
+    "vacio",
+    "tapa-de-nalga"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/tortuguita-sin-bananita/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/tortuguita-sin-bananita/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/tortuguita-sin-bananita/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "tortuguita",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/tortuguita-sin-bananita"
+  },
+  {
+   "id": 58,
+   "slug": "vacio",
+   "nombre": "Vacío",
+   "codigo": "2469 2200",
+   "tipo": "Sin hueso",
+   "cuarto": "Cuarto trasero",
+   "descripcion": "Está ubicado en la región abdominal, y lo integran los músculos y fascias que componen la pared abdominal. Tiene por límite en su parte anterior al asado y la falda, en la superior a los bifes angostos y en la posterior a la colita de cuadril.",
+   "preparacion": "Se puede preparar a partir de un cuarto trasero a 3 costillas. Previa extracción del matambre, se lo separa de la colita de cuadril incidiendo a través del tejido conjuntivo que vincula los músculos abdominales con el tensor de la fascia lata, hasta llegar al límite ventral del bife angosto. A continuación, se completa el corte en sentido paralelo al borde del bife angosto hasta llegar a la 13º costilla, la que se bordea hacia ventral hasta lograr la separación de la pieza. Finalmente, se eliminan los excesos de tejidos conjuntivo y adiposo.",
+   "composicion": "Debe considerarse como base ósea a los puntos de inserción de los músculos abdominales, ya sea directa o indirectamente por intermedio de tendones o fascias. Tenemos entonces: la cara externa y cartílagos costales de las últimas costillas, apófisis transversas de las vértebras lumbares, el cuerpo del ilión, la tuberosidad coxal y el pubis.\ncomprende los músculos y fascias que contribuyen a formar la pared del abdomen. Estos músculos son: oblícuo abdominal externo, oblícuo abdominal interno, recto abdominal y abdominal transverso.",
+   "info_adicional": "",
+   "relacionados": [
+    "cogote",
+    "carnaza-de-paleta-con-marucha",
+    "chingolo",
+    "colita-de-cuadril"
+   ],
+   "imagenes": [
+    {
+     "tipo": "principal",
+     "archivo": "img/vacio/principal.webp"
+    },
+    {
+     "tipo": "portada",
+     "archivo": "img/vacio/portada.webp"
+    },
+    {
+     "tipo": "galeria",
+     "archivo": "img/vacio/galeria_1.webp"
+    }
+   ],
+   "modelo_3d": "vacio",
+   "url": "https://carneargentina.org.ar/nomenclador-de-cortes/vacio"
+  }
+ ]
+}

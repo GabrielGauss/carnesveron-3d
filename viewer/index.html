@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Media res interactiva</title>
+<meta name="claude:search" content="Visor 3D interactivo de una media res vacuna con los cortes argentinos. Se hace clic en un grupo muscular (rueda, tren de bifes, costillar, delantero) y la cámara se acerca mientras el grupo se despieza en sus cortes; un segundo clic aísla un corte y muestra su ficha. Estética de carnicería nocturna, carne realista con vetas de grasa sobre fondo oscuro. También llamado despiece interactivo, mapa de cortes de vaca o atlas de carnicería.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#120b09;--bg2:#1c1210;--ink:#f3e7da;--mute:#b9a493;--line:#3a2723;--acc:#e0472f;--bone:#e8dccb}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:1.02;margin:0;letter-spacing:.005em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.subs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}.subs button{font:600 12px/1 'Instrument Sans',sans-serif;padding:8px 11px;border-radius:999px;border:1px solid #e0472f88;background:transparent;color:#f3e9e1;cursor:pointer}.subs button.on,.subs button:hover{background:#e0472f;border-color:#e0472f}.subd{color:#f3c9b8}#list li.si button{opacity:.92;padding-left:12px;border-style:dashed}#list li.si button::before{content:'↳ ';opacity:.6}
+</style>
+</head>
+<body>
+<style>
+#app{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr) 360px}
+#stage{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 42% 38%,#2a1714 0%,#160d0b 55%,#0c0706 100%)}
+#c{display:block;width:100%;height:100%;touch-action:none}
+#top{position:absolute;left:clamp(16px,3vw,32px);top:clamp(14px,2.6vw,28px);right:16px;pointer-events:none}
+#top h1{font-size:clamp(34px,4.6vw,52px)}
+#crumbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;pointer-events:auto}
+#crumbs button{background:none;border:0;padding:4px 0;color:var(--mute);font-size:15px}
+#crumbs button:hover{color:var(--ink)}
+#crumbs span{color:var(--line)}
+#crumbs button:last-of-type{color:var(--ink);font-weight:600}
+#hint{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);background:#0d0807cc;border:1px solid var(--line);padding:9px 16px;border-radius:999px;font-size:14px;color:var(--mute);white-space:nowrap;pointer-events:none;transition:opacity .4s}
+#tools{position:absolute;right:16px;bottom:18px;display:flex;gap:8px}
+#tools button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#160e0ccc;font-size:14px}
+#tools button:hover{border-color:var(--mute)}
+#sepw{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#160e0ccc;font-size:14px;color:var(--mute)}#sepw[hidden]{display:none}#sep{accent-color:var(--acc);width:110px}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:#1a0f0c;font-weight:600;font-size:14px;padding:5px 10px;border-radius:6px;transform:translate(14px,-50%);opacity:0;transition:opacity .15s;white-space:nowrap}
+.lbl{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);background:#120b09e6;border:1px solid #5a3a33;color:var(--ink);font-size:13px;font-weight:600;padding:4px 9px;border-radius:999px;white-space:nowrap;transition:opacity .3s,background .2s;cursor:pointer}
+.lbl:hover,.lbl.on{background:var(--acc);border-color:var(--acc)}
+#load{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:var(--mute);transition:opacity .6s}
+#load b{display:block;font:800 30px "Big Shoulders Display",sans-serif;color:var(--ink);margin-bottom:6px;text-align:center}
+</style>
+<div id="app">
+<div id="stage">
+  <canvas id="c" aria-label="Media res en 3D"></canvas>
+  <div id="load"><div><b>Colgando la media res…</b><span id="pct">0%</span></div></div>
+  <div id="top"><h1>Cortes de la media res</h1><nav id="crumbs" aria-label="Ubicación"></nav></div>
+  <div id="tip"></div>
+  <div id="labels"></div>
+  <div id="hint">Tocá un grupo muscular para despiezarlo</div>
+  <div id="tools"><label id="sepw" hidden>Separación <input id="sep" type="range" min="0" max="2.5" step="0.05" value="1"></label><button id="skel" type="button">Ver esqueleto</button><button id="flip" type="button">Ver cara interna</button><button id="back" type="button" hidden>Volver</button></div>
+</div>
+<style>
+#side{background:var(--bg2);border-left:1px solid var(--line);overflow-y:auto;padding:26px 22px 32px}
+#card h2{font-size:38px}
+#card .grp{color:var(--acc);font-weight:600;font-size:14px;margin-bottom:6px}
+#card p{color:#e1d2c3;margin:12px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;color:var(--mute)}
+.sub{margin-top:14px;font-size:14px;color:var(--mute)}
+.sub b{color:var(--ink);font-weight:600}
+#list{margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+#list h3{font-size:22px;margin:16px 0 6px;display:flex;align-items:center;gap:8px;cursor:pointer}
+#list h3 i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+#list ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+#list li button{min-height:36px;border:1px solid var(--line);background:none;border-radius:8px;padding:4px 10px;font-size:14px;color:#dccbbb}
+#list li button:hover,#list li button.on{border-color:var(--acc);color:var(--ink);background:#e0472f22}
+.note{margin-top:18px;font-size:13px;color:#8d7868}.note a{color:#c9a995}
+@media (max-width:820px){
+ #tools{flex-wrap:wrap;justify-content:flex-end;left:12px}
+ #app{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
+ #side{border-left:0;border-top:1px solid var(--line);max-height:42vh;padding:16px}
+ #card h2{font-size:30px}
+ #tools{bottom:12px;right:12px}#hint{bottom:70px;font-size:13px}
+}
+</style>
+<aside id="side">
+  <div id="card"></div>
+  <div id="list"></div>
+  <p class="note">Despiece según el nomenclador argentino de cortes vacunos. Las fronteras entre cortes son una guía visual; cada carnicero las ajusta.</p>
+  <p class="note">Esqueleto: escaneo «Skelet jonge koe» del <a href="https://sketchfab.com/3d-models/skelet-jonge-koe-skeleton-young-cow-800-1000-f35da42a9d0243d483b437646985f757">Archeologiemuseum Huis van Hilde</a> (modelo de Kees Zwaan), procesado por <a href="https://github.com/ketbome/vet-atlas">Vet Atlas</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. El modelo 3D de la media res se comparte bajo la misma licencia.</p>
+</aside>
+</div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script>window.__TEX=["aguja", "aranita", "asado", "azotillo", "bife_ancho", "bife_angosto", "bola_lomo", "brazuelo", "carnaza_paleta", "chingolo", "cogote", "colita_cuadril", "cuadril", "entrana", "espinazo", "falda", "garron", "lomo", "marucha", "matambre", "nalga_adentro", "nalga_afuera", "pecho", "roast_beef", "tortuguita", "vacio"];</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import CameraControls from 'https://cdn.jsdelivr.net/npm/camera-controls@2.9.0/dist/camera-controls.module.min.js';
+{
+CameraControls.install({THREE});
+const $=s=>document.querySelector(s);
+
+const GROUPS={
+ rueda:{n:'Rueda',c:'#c9473a',d:'La pierna trasera completa: los cortes magros de la rueda más el cuadril. De acá salen las milanesas, los peceto al horno y los bifes de cuadril.'},
+ tren_bifes:{n:'Tren de bifes',c:'#e08a3c',d:'El lomo de la res a lo largo del espinazo: bife angosto, bife ancho y, por dentro, el lomo. Los cortes de parrilla más buscados.'},
+ costillar:{n:'Costillar',c:'#d9a23a',d:'La caja torácica y el bajo: asado, vacío, matambre, falda y la entraña pegada al diafragma. El corazón del asado argentino.'},
+ delantero:{n:'Delantero',c:'#a8536b',d:'Cuarto delantero: paleta, aguja, cogote, pecho y brazuelo. Cortes con más colágeno, ideales para cocción lenta, guisos y horno.'},
+};
+const CUTS={
+ garron:['Garrón','rueda','Corte de la pata trasera, con hueso y mucho colágeno.',['Osobuco','Puchero','Guiso']],
+ nalga_afuera:['Nalga de afuera','rueda','Músculo grande y magro de la parte externa de la pierna.',['Milanesas','Horno','Vitel toné'],'Incluye <b>cuadrada</b> y <b>peceto</b>.'],
+ bola_lomo:['Bola de lomo','rueda','Corte magro y redondo, de fibra fina.',['Milanesas','Estofado','Picada especial']],
+ cuadril:['Cuadril','rueda','Corte tierno de la cadera, entre el bife angosto y la nalga.',['Parrilla','Bifes','Horno'],'Incluye <b>tapa de cuadril</b> y <b>corazón de cuadril</b>.'],
+ colita_cuadril:['Colita de cuadril','rueda','Pieza triangular, tierna y con poca grasa.',['Parrilla','Horno']],
+ tortuguita:['Tortuguita','rueda','Músculo de la parte interna de la pierna, sobre el garrón.',['Guiso','Puchero','Estofado']],
+ nalga_adentro:['Nalga de adentro','rueda','El corte más magro de la pierna, de fibra pareja.',['Milanesas','Escalopes','Plancha'],'Incluye <b>tapa de nalga</b>.'],
+ bife_angosto:['Bife angosto','tren_bifes','El bife de chorizo: tierno, jugoso, con su cordón de grasa.',['Parrilla','Plancha']],
+ bife_ancho:['Bife ancho','tren_bifes','Bife con más grasa intramuscular, muy sabroso.',['Parrilla','Plancha'],'Incluye <b>ojo de bife</b> y <b>tapa de bife</b>.'],
+ lomo:['Lomo','tren_bifes','El corte más tierno de la res. Corre por dentro, pegado al espinazo.',['Parrilla','Medallones','Horno']],
+ asado:['Asado','costillar','Tira de costillas con carne y grasa: el clásico de la parrilla.',['Parrilla','Horno']],
+ vacio:['Vacío','costillar','Corte del flanco con una capa de grasa que lo protege al asarlo.',['Parrilla','Horno']],
+ matambre:['Matambre','costillar','Capa muscular fina que cubre el costado entre el cuero y las costillas.',['Arrollado','A la pizza','Parrilla']],
+ entrana:['Entraña','costillar','El diafragma, pegado por dentro al arco de las costillas. La fina es una cinta larga de fibra cruzada entre dos membranas; la gruesa son los pilares, junto al lomo.',['Parrilla','Plancha'],'Incluye <b>entraña fina</b> y <b>entraña gruesa</b>.'],
+ aranita:['Arañita','rueda','Músculo chico escondido en la cavidad de la pelvis, sobre la cara interna del hueso de la cadera. También le dicen churrasquito escondido: muy tierno y jugoso.',['Parrilla','Plancha']],
+ falda:['Falda','costillar','Corte del bajo, con hueso, grasa y colágeno.',['Puchero','Guiso','Parrilla'],'Incluye el <b>asado de falda</b>.'],
+ cogote:['Cogote','delantero','Cuello de la res, muy trabajado y gelatinoso.',['Guiso','Estofado','Picada']],
+ aguja:['Aguja','delantero','Zona dorsal del delantero, continuación del bife ancho.',['Parrilla','Horno','Guiso'],'De acá sale la <b>tapa de aguja</b>.'],
+ carnaza_paleta:['Carnaza de paleta','delantero','La paleta: corte grande del hombro, magro y versátil.',['Horno','Estofado','Milanesas']],
+ chingolo:['Palomita o chingolo','delantero','También llamado palomita. Músculo pequeño escondido en la paleta.',['Estofado','Carne mechada']],
+ marucha:['Marucha','delantero','Corte del hombro, sobre la paleta. Tierno y sabroso.',['Parrilla','Horno']],
+ brazuelo:['Brazuelo','delantero','La pata delantera con hueso. De acá sale el osobuco.',['Osobuco','Puchero','Guiso']],
+ pecho:['Pecho','delantero','Corte del pecho con capas de grasa, ideal para cocción larga.',['Puchero','Horno lento','Ahumado'],'Incluye la <b>tapa de asado</b> (flat) y el <b>grano de pecho</b> (point).'],
+ azotillo:['Azotillo','delantero','Corte del delantero, cerca del pecho y el brazuelo.',['Guiso','Picada']],
+ roast_beef:['Roast beef','delantero','Corte del delantero sobre las primeras costillas, debajo de la aguja. Tiene varios músculos con mucho nervio entre ellos, por eso va al horno o a la olla.',['Horno','Estofado']],
+ espinazo:['Espinazo','delantero','Vértebras del cuello con carne adherida.',['Caldos','Puchero','Sopas']],
+};
+const MEAT={aranita:[.38,.06,.05],garron:[.40,.07,.06],nalga_afuera:[.36,.04,.04],bola_lomo:[.38,.06,.05],cuadril:[.33,.035,.04],colita_cuadril:[.40,.07,.05],tortuguita:[.37,.06,.05],nalga_adentro:[.34,.04,.035],bife_angosto:[.37,.05,.04],bife_ancho:[.39,.06,.05],lomo:[.30,.03,.035],asado:[.40,.075,.055],vacio:[.36,.055,.045],matambre:[.42,.09,.07],entrana:[.28,.03,.035],falda:[.41,.08,.06],cogote:[.35,.06,.06],aguja:[.37,.06,.05],carnaza_paleta:[.38,.055,.05],chingolo:[.33,.05,.05],marucha:[.36,.05,.045],brazuelo:[.39,.07,.06],pecho:[.41,.08,.06],azotillo:[.39,.07,.055],roast_beef:[.34,.045,.045],espinazo:[.40,.08,.07]};
+const hashOf=id=>id.replace(/_/g,'-'), idOf=h=>h.replace(/-/g,'_');
+
+/* ---------- render ---------- */
+const canvas=$('#c'), stage=$('#stage');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+renderer.setClearColor(0x000000,0);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.NeutralToneMapping; renderer.toneMappingExposure=1.0;
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+scene.environmentIntensity=0.55;
+const camera=new THREE.PerspectiveCamera(32,1,0.05,60);
+const key=new THREE.DirectionalLight(0xffe2c4,2.6); key.position.set(-2.2,3.6,3.4); key.castShadow=true;
+key.shadow.mapSize.set(2048,2048); Object.assign(key.shadow.camera,{left:-2,right:2,top:2,bottom:-1.2,near:0.5,far:10}); key.shadow.bias=-0.0004; key.shadow.normalBias=0.02;
+const rim=new THREE.DirectionalLight(0xffb59a,1.6); rim.position.set(2.5,2.4,-3);
+const fill=new THREE.DirectionalLight(0xc9d6ff,0.35); fill.position.set(3,1,2);
+scene.add(key,rim,fill);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(8,8),new THREE.ShadowMaterial({opacity:.38}));
+floor.rotation.x=-Math.PI/2; floor.position.y=0.42; floor.receiveShadow=true; scene.add(floor);
+
+const controls=new CameraControls(camera,canvas);
+controls.minDistance=0.6; controls.maxDistance=9; controls.smoothTime=0.42; controls.draggingSmoothTime=0.12;
+controls.minPolarAngle=0.12; controls.maxPolarAngle=Math.PI*0.88;
+
+/* ---------- material de carne ---------- */
+const NOISE=`
+float h3(vec3 p){p=fract(p*0.3183099+.1);p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float vn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
+mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.03+17.1;a*=.5;}return s;}`;
+const VCOMMON='#include <common>\nvarying vec3 vOP;uniform vec3 uOrigin;';
+const VBEGIN='#include <begin_vertex>\nvec3 sc=vec3(length(modelMatrix[0].xyz),length(modelMatrix[1].xyz),length(modelMatrix[2].xyz));vOP=transformed*sc+uOrigin;';
+// grasa de cobertura (m), marmoleado (0-1)
+const TIS={aranita:[0.001,0.45],garron:[0.001,0.1],nalga_afuera:[0.005,0.3],bola_lomo:[0.001,0.12],cuadril:[0.006,0.32],colita_cuadril:[0.005,0.3],tortuguita:[0.001,0.12],nalga_adentro:[0.005,0.25],bife_angosto:[0.009,0.45],bife_ancho:[0.009,0.65],lomo:[0.003,0.42],asado:[0.006,0.55],vacio:[0.01,0.38],matambre:[0.006,0.2],entrana:[0.002,0.4],falda:[0.01,0.5],cogote:[0.004,0.35],aguja:[0.006,0.62],carnaza_paleta:[0.002,0.22],chingolo:[0.001,0.2],marucha:[0.004,0.55],brazuelo:[0.001,0.15],pecho:[0.015,0.35],azotillo:[0.004,0.25],roast_beef:[0.006,0.6],espinazo:[0.003,0.3]};
+const MN=`
+vec3 m_h33(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.xxy+p.yxx)*p.zyx)*2.-1.;}
+vec2 m_h22(vec2 p){vec3 p3=fract(p.xyx*vec3(.1031,.1030,.0973));p3+=dot(p3,p3.yzx+33.33);return fract((p3.xx+p3.yz)*p3.zy);}
+float m_n3(vec3 p){vec3 i=floor(p),f=fract(p),u=f*f*f*(f*(f*6.-15.)+10.);
+return mix(mix(mix(dot(m_h33(i),f),dot(m_h33(i+vec3(1,0,0)),f-vec3(1,0,0)),u.x),mix(dot(m_h33(i+vec3(0,1,0)),f-vec3(0,1,0)),dot(m_h33(i+vec3(1,1,0)),f-vec3(1,1,0)),u.x),u.y),
+mix(mix(dot(m_h33(i+vec3(0,0,1)),f-vec3(0,0,1)),dot(m_h33(i+vec3(1,0,1)),f-vec3(1,0,1)),u.x),mix(dot(m_h33(i+vec3(0,1,1)),f-vec3(0,1,1)),dot(m_h33(i+vec3(1,1,1)),f-vec3(1,1,1)),u.x),u.y),u.z);}
+vec2 m_cell(vec2 x){vec2 i=floor(x),f=fract(x);float d1=8.,d2=8.;
+for(int y=-1;y<=1;y++)for(int k=-1;k<=1;k++){vec2 g=vec2(k,y);vec2 r=g+m_h22(i+g)*.85-f;float d=dot(r,r);if(d<d1){d2=d1;d1=d;}else if(d<d2)d2=d;}
+d1=sqrt(d1);return vec2(d1,sqrt(d2)-d1);}
+vec3 m_bump(vec3 n,vec3 pV,float h,float k){vec3 dx=dFdx(pV),dy=dFdy(pV);vec3 r1=cross(dy,n),r2=cross(n,dx);float det=dot(dx,r1);vec3 g=sign(det)*(dFdx(h)*r1+dFdy(h)*r2);return normalize(abs(det)*n-k*g);}`;
+const LEANP={"nalga_adentro": [0.4487, 0.0981, 0.0887], "nalga_afuera": [0.4172, 0.1042, 0.0793], "bola_lomo": [0.4172, 0.0703, 0.0608], "cuadril": [0.5877, 0.1063, 0.1008], "colita_cuadril": [0.5332, 0.1021, 0.1029], "tortuguita": [0.4069, 0.0606, 0.0656], "garron": [0.4224, 0.094, 0.0758], "bife_angosto": [0.4928, 0.0921, 0.0812], "bife_ancho": [0.4816, 0.0921, 0.0812], "lomo": [0.4487, 0.096, 0.0887], "asado": [0.3968, 0.0737, 0.0793], "vacio": [0.5157, 0.1021, 0.0966], "matambre": [0.5391, 0.1063, 0.0907], "falda": [0.3578, 0.072, 0.0656], "entrana": [0.4224, 0.0827, 0.0812], "pecho": [0.4487, 0.096, 0.0887], "carnaza_paleta": [0.5215, 0.1332, 0.1049], "chingolo": [0.4985, 0.1149, 0.1092], "marucha": [0.4381, 0.0863, 0.0723], "aguja": [0.3968, 0.0755, 0.0723], "cogote": [0.5332, 0.1084, 0.0926], "brazuelo": [0.4328, 0.094, 0.0793]};
+let CAL={"nalga_adentro": {"l": [0.349, 0.175, 0.316], "f": 1.0, "s": 0.0, "m": 1.4}, "nalga_afuera": {"l": [0.335, 0.265, 0.265], "f": 1.0, "s": 0.0, "m": 1.4}, "bola_lomo": {"l": [0.375, 0.175, 0.18], "f": 1.0, "s": 0.0, "m": 0.4}, "cuadril": {"l": [0.556, 0.23, 0.37], "f": 1.0, "s": 0.0, "m": 0.4}, "colita_cuadril": {"l": [0.688, 0.482, 0.869], "f": 1.0, "s": 0.0, "m": 1.4}, "tortuguita": {"l": [0.444, 0.175, 0.24], "f": 1.0, "s": 0.0, "m": 1.081}, "garron": {"l": [0.326, 0.175, 0.18], "f": 1.0, "s": 0.0, "m": 1.4}, "bife_angosto": {"l": [0.35, 0.2, 0.338], "f": 1.0, "s": 0.0, "m": 1.4}, "bife_ancho": {"l": [0.332, 0.178, 0.284], "f": 1.0, "s": 0.0, "m": 1.4}, "lomo": {"l": [0.383, 0.291, 0.421], "f": 1.0, "s": 0.0, "m": 1.4}, "asado": {"l": [0.32, 0.199, 0.364], "f": 1.0, "s": 0.0, "m": 0.647}, "vacio": {"l": [0.763, 0.686, 1.071], "f": 1.0, "s": 0.0, "m": 1.4}, "matambre": {"l": [0.94, 0.587, 0.877], "f": 1.0, "s": 0.0, "m": 1.4}, "falda": {"l": [0.4, 0.47, 0.645], "f": 1.0, "s": 0.0, "m": 0.4}, "entrana": {"l": [0.503, 0.202, 0.39], "f": 1.0, "s": 0.0, "m": 1.4}, "pecho": {"l": [0.601, 0.687, 0.899], "f": 1.0, "s": 0.0, "m": 1.075}, "carnaza_paleta": {"l": [0.478, 0.532, 0.571], "f": 1.0, "s": 0.0, "m": 0.821}, "chingolo": {"l": [0.554, 0.449, 0.57], "f": 1.0, "s": 0.0, "m": 0.537}, "marucha": {"l": [0.361, 0.209, 0.29], "f": 1.0, "s": 0.0, "m": 1.4}, "aguja": {"l": [0.249, 0.175, 0.213], "f": 1.0, "s": 0.0, "m": 1.4}, "cogote": {"l": [0.721, 0.573, 0.639], "f": 1.0, "s": 0.0, "m": 0.475}, "brazuelo": {"l": [0.361, 0.232, 0.284], "f": 1.0, "s": 0.0, "m": 0.4}};
+function meatMaterial(rgb,id){
+  const cal=CAL[id]||{l:[1,1,1],f:1,s:0,m:1};
+  const t=TIS[id]||[.006,.3];
+  const v=[rgb[0]/.36,rgb[1]/.05,rgb[2]/.045].map(x=>Math.min(1.25,Math.max(.8,x)));
+  const m=new THREE.MeshPhysicalMaterial({vertexColors:true,roughness:.42,metalness:0,ior:1.38,clearcoat:.4,clearcoatRoughness:.15,sheen:1,sheenColor:new THREE.Color(0,0,0),sheenRoughness:.5});
+  m.userData.u={uHL:{value:0},uOrigin:{value:new THREE.Vector3()},uFat:{value:t[0]*1000*cal.f},uMarb:{value:Math.min(1,t[1]*cal.m)},uSilv:{value:cal.s},uFB:{value:new THREE.Matrix3()},
+    uLean:{value:new THREE.Color(.62*v[0]*cal.l[0],.16*v[1]*cal.l[1],.13*v[2]*cal.l[2])},uDeoxy:{value:new THREE.Color(.17,.025,.035)},uTS:{value:1},uMS:{value:1},uMus:{value:-1},uFatMus:{value:-1},uSlice:{value:0},uSliceAx:{value:new THREE.Vector3(1,0,0)},uSubOff:{value:new THREE.Vector3()},tA:{value:null},tB:{value:null},uBakePass:{value:0},uStamp:{value:new THREE.Vector4(0,0,1,0)},tStamp:{value:null},uClean:{value:0},uLeanP:{value:LEANP[id]?new THREE.Color(...LEANP[id]):new THREE.Color(.45,.12,.10)}};
+  m.onBeforeCompile=s=>{
+    Object.assign(s.uniforms,m.userData.u);
+    if(m.userData.baked) s.fragmentShader='#define BAKED\n'+s.fragmentShader;
+    s.vertexShader=s.vertexShader.replace('#include <common>',VCOMMON+'\nattribute vec4 _tissue;attribute vec4 _mus;attribute vec2 bakeuv;varying vec2 vBUV;varying vec4 vT;varying float vMu;varying vec3 vNo;uniform float uTS,uMS,uMus;uniform vec3 uSubOff;').replace('#include <begin_vertex>',VBEGIN+'\nvNo=objectNormal;vT=_tissue*uTS;vBUV=bakeuv;vMu=floor(_mus.x*uMS+.5);if(uMus>-.5&&abs(vMu-uMus)<.5)transformed+=uSubOff;');
+    s.fragmentShader='precision highp float;\n'+s.fragmentShader.replace('#include <common>',`#include <common>
+varying vec3 vOP;varying vec4 vT;varying vec2 vBUV;uniform sampler2D tA,tB;uniform float uBakePass;varying float vMu;uniform float uMus,uFatMus,uSlice;uniform vec3 uSliceAx;uniform float uHL,uFat,uMarb,uSilv,uClean;uniform mat3 uFB;uniform vec3 uLean,uDeoxy;float mFat=0.,mSil=0.,mHgt=0.,mRem=0.;uniform vec3 uLeanP;uniform vec4 uStamp;uniform sampler2D tStamp;varying vec3 vNo;${MN}`)
+    .replace('#include <color_fragment>',`
+if(uSlice>.5){float st=dot(vOP,uSliceAx)/.05;if(fract(st)<.32)discard;}
+float outer=vColor.g,cav=vColor.b,seam=vT.x,saw=vT.y,dep=vT.z*100.;
+float selM=uMus<-.5?1.:(abs(vMu-uMus)<.5?1.:0.);
+float fatM=(uFatMus>-.5&&abs(vMu-uFatMus)<.5)?1.:0.;
+#ifndef BAKED
+vec3 q=uFB*(vOP*1000.);                       // espacio de fibra, mm
+float lod=length(fwidth(q));
+vec2 w=vec2(m_n3(vec3(q.x*.08,q.yz*.15)),m_n3(vec3(q.x*.08+17.,q.yz*.15)));
+vec2 c=m_cell(q.yz/2.2+w*.6);                           // haces ~2 mm
+float perim=1.-smoothstep(.02,.10,c.y);
+float fine=m_cell(q.yz/.4+w*2.).x;
+float fd=1.-smoothstep(.25,.7,lod);
+// marmoleo anisotropico
+vec3 sq=q*vec3(.12,.45,.45); vec3 wp=sq+.9*vec3(m_n3(sq*.5),m_n3(sq*.5+31.4),m_n3(sq*.5+57.1));
+float r=1.-abs(m_n3(wp)); r*=r;
+float veins=smoothstep(.97-.08*uMarb,1.,r+.12*perim*uMarb);
+float fleck=smoothstep(.58-.15*uMarb,.64-.15*uMarb,m_n3(q*vec3(.6,1.6,1.6)+7.));
+float region=smoothstep(-.3,.5,m_n3(q*.05));
+float marb=clamp((veins+.6*fleck)*mix(.35,1.,region)*uMarb,0.,1.)*(.35+.65*max(saw,seam));
+// grasa de cobertura en capas y costuras
+float jit=m_n3(q*.3)*1.5;
+float cap=(1.-smoothstep(uFat-.6,uFat+.6,dep+jit))*step(.5,uFat)*(1.-outer);
+float cover=outer*smoothstep(1.,8.,uFat)*(.70+.28*smoothstep(-.5,.3,m_n3(q*.035)+.4*m_n3(q*.11)));
+float sfat=smoothstep(.45,.85,seam+.25*m_n3(q*.2))*.55;
+mFat=clamp(max(max(cap,cover),max(marb,sfat)),0.,1.);
+mFat=max(mFat,fatM*outer*(.86+.12*m_n3(q*.07)));
+vec3 lean=mix(uLean,uDeoxy,max(seam*.55,cav*.6));
+lean*=1.+.12*(c.x-.5)+.07*(fine-.5)*fd;
+lean=mix(lean,vec3(.42,.16,.15),.12*perim*fd);
+vec3 fatC=mix(vec3(.90,.82,.68),vec3(.86,.62,.55),.35*smoothstep(-.2,.6,m_n3(q*.06+11.)))*(1.+.07*m_n3(q*.5));
+diffuseColor.rgb=mix(lean,mix(fatC,fatC*vec3(1.,.93,.86),marb),mFat);
+mSil=seam*(1.-mFat)*smoothstep(-.1,.3,m_n3(q*vec3(.08,.4,.4)));
+mSil=max(mSil,outer*(1.-mFat)*uSilv*(.55+.45*smoothstep(-.4,.4,m_n3(q*vec3(.05,.2,.2)))));
+diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.66,.62,.62),.72*mSil);
+diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.05,.8,.82),cav*.3);
+mHgt=(perim*.6-c.x*.4)*fd-marb*.3;
+mRem=clamp(max(max(max(cap,cover),sfat),mSil),0.,1.);
+#else
+vec3 q=uFB*(vOP*1000.); vec2 w=vec2(0.); vec3 fatC=vec3(.80,.69,.50);
+vec4 bA=texture2D(tA,vBUV), bB=texture2D(tB,vBUV);
+diffuseColor.rgb=pow(bA.rgb,vec3(2.2)); float marb=0.; mFat=bB.b; mRem=bB.g; mSil=mRem*(1.-mFat); mHgt=bB.r*2.-1.;
+#endif
+#ifdef BAKED
+{ // micro-detalle sobre la textura horneada: grano de fibra, vetas finas y grasa grumosa (como las fotos IPCVA)
+ float lw=clamp(1.-mFat*1.4,0.,1.);
+ float fib=m_n3(q*vec3(.12,1.8,1.8))*.5+m_n3(q*vec3(.3,4.5,4.5))*.25;
+ diffuseColor.rgb*=1.+.10*fib*lw;
+ float fl=smoothstep(.80,.93,m_n3(q*vec3(.35,1.1,1.1)+3.1))*lw*clamp(uMarb*1.6,0.,1.);
+ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.78,.66),fl*.7); mFat=max(mFat,fl*.6);
+ float lump=m_n3(q*.09)*.6+m_n3(q*.25)*.4;
+ vec3 fatTint=mix(vec3(.95,.90,.80),vec3(.88,.62,.56),.5*smoothstep(.1,.8,m_n3(q*.04+7.)));
+ diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*.55+fatTint*.45,mFat*.6)*(1.+.06*lump*mFat);
+ // grasa de cobertura irregular: donde es fina se transparenta la carne (vetas rosadas), como en las fotos
+ float thin=smoothstep(.15,.75,m_n3(q*vec3(.02,.035,.035)+5.)+.35*m_n3(q*.11));
+ float vein=1.-smoothstep(.0,.06,abs(m_n3(q*vec3(.03,.08,.08)+9.)));
+ float fz=mFat*(1.-lw*.5);
+ diffuseColor.rgb=mix(diffuseColor.rgb,mix(uLeanP*1.05,diffuseColor.rgb,.45),fz*(.38*thin+.25*vein));
+ diffuseColor.rgb*=mix(1.,.94+.1*m_n3(q*.5),fz);
+ mHgt+=.35*lump*mFat+.12*fib*lw;
+}
+if(uStamp.w>.5){ // sello de tinta violeta de Carnes Verón sobre la cara externa de la rueda
+ vec2 p=(vOP.xy-uStamp.xy)/uStamp.z; float an=1.36; p=mat2(cos(an),-sin(an),sin(an),cos(an))*p; vec2 suv=p+.5;
+ if(suv.x>0.&&suv.x<1.&&suv.y>0.&&suv.y<1.){
+  float face=smoothstep(.35,.75,normalize(vNo).z);
+  float ink=texture2D(tStamp,vec2(suv.x,1.-suv.y)).a;
+  float blot=.55+.45*smoothstep(-.35,.45,m_n3(vOP*vec3(60.,60.,60.))+.5*m_n3(vOP*240.));   // tinta despareja, como sello real
+  float a=ink*face*blot*.88;
+  diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.30,.16,.42),a); mFat*=1.-a*.5;
+ }
+}
+#endif
+if(uClean>.001){float cl=uClean*clamp(mRem*1.25,0.,1.);
+ vec3 ln=uLeanP*.56*(1.0+.16*m_n3(q*.05)+.07*m_n3(q*.4));
+ diffuseColor.rgb=mix(diffuseColor.rgb,ln,cl);mFat=max(0.,mFat-cl);mSil*=1.-uClean;mHgt*=1.-.6*cl;cav*=1.-uClean;seam*=1.-uClean;}
+if(!gl_FrontFacing&&uSlice>.5){vec2 cc=m_cell(q.yz/20.+w*1.5);float con=1.-smoothstep(.02,.08,cc.y);diffuseColor.rgb=mix(mix(uLean*1.15,fatC,marb*.5),vec3(.78,.74,.70),con*.85);mFat=max(marb*.5,con*.6);mSil=con;mHgt=0.;}
+diffuseColor.rgb=mix(dot(diffuseColor.rgb,vec3(.3,.5,.2))*vec3(.30,.26,.26),diffuseColor.rgb,selM);diffuseColor.a*=mix(.28,1.,selM);`)
+    .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(mix(.40,.30,mSil),.52,mFat);')
+    .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=m_bump(normal,-vViewPosition,mHgt,.0035*(1.-mFat*.7));')
+    .replace('#include <lights_physical_fragment>',`#include <lights_physical_fragment>
+material.clearcoat=mix(.28,.18,mFat)*(1.-.6*cav)+.45*cav;material.clearcoatRoughness=mix(mix(.15,.3,mFat),.08,cav);
+material.sheenColor=vec3(.55,.60,.72)*max(mSil,.45*cav)+vec3(.08)*mFat;material.sheenRoughness=mix(.6,.3,mSil);`)
+    .replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
+{vec3 sc=mix(vec3(1.,.18,.10),vec3(1.,.78,.5),mFat);float thin=exp(-max(dep,.0)/7.);vec3 kd=material.diffuseColor*RECIPROCAL_PI;
+#if NUM_DIR_LIGHTS > 0
+for(int i=0;i<NUM_DIR_LIGHTS;i++){vec3 L=directionalLights[i].direction;vec3 Lc=directionalLights[i].color;float ndl=dot(geometryNormal,L);
+float wr=max(0.,(ndl+.45)/1.45)-max(0.,ndl);vec3 H=normalize(L+geometryNormal*.15);float tr=pow(saturate(dot(geometryViewDir,-H)),3.)*4.;
+reflectedLight.directDiffuse+=Lc*kd*sc*(wr+(tr+.07)*thin);}
+#endif
+}`)
+    .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+float fr=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),2.);
+totalEmissiveRadiance+=uHL*(.05+.55*fr)*vec3(1.,.46,.28)*(.3+.7*selM)+(uMus>-.5?selM*.6*fr*vec3(1.,.46,.28):vec3(0.));`);
+    if(window.__BAKE){s.vertexShader=s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\ngl_Position=vec4(bakeuv*2.-1.,0.,1.);');
+      s.fragmentShader=s.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\ngl_FragColor=uBakePass<.5?vec4(pow(clamp(diffuseColor.rgb,0.,1.),vec3(1./2.2)),1.):vec4(clamp(mHgt*.5+.5,0.,1.),clamp(mRem,0.,1.),clamp(mFat,0.,1.),1.);');}
+  };
+  m.customProgramCacheKey=()=>'meat6'+(m.userData.baked?'b':'')+(window.__BAKE?'k':'');
+  return m;
+}
+function shellMaterial(src){
+  const u=Object.assign({},src,{uShell:{value:0}});
+  const m=new THREE.MeshStandardMaterial({color:0xe8d6b4,roughness:.5,transparent:true,depthWrite:false,opacity:1});
+  m.userData.u=u;
+  m.onBeforeCompile=s=>{Object.assign(s.uniforms,u);
+    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec2 bakeuv;varying vec2 vBUV;').replace('#include <begin_vertex>','#include <begin_vertex>\nvBUV=bakeuv;transformed+=objectNormal*.0045;');
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D tB;uniform float uShell;varying vec2 vBUV;').replace('#include <color_fragment>','#include <color_fragment>\n{vec4 b=texture2D(tB,vBUV);float f=smoothstep(.12,.55,b.g);if(f*uShell<.01)discard;diffuseColor.a=f*uShell;}');};
+  m.customProgramCacheKey=()=>'shell1';
+  return m;
+}
+function boneMaterial(){
+  const m=new THREE.MeshPhysicalMaterial({color:0xcfbba2,roughness:.6,clearcoat:.15,sheen:.2,sheenColor:new THREE.Color(.6,.4,.35),side:THREE.DoubleSide,vertexColors:true});
+  m.userData.u={uHL:{value:0},uOrigin:{value:new THREE.Vector3()}};
+  m.onBeforeCompile=s=>{Object.assign(s.uniforms,m.userData.u);
+    s.vertexShader=s.vertexShader.replace('#include <common>',VCOMMON).replace('#include <begin_vertex>',VBEGIN);
+    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vOP;uniform float uHL;${NOISE}`)
+    .replace('#include <color_fragment>',`diffuseColor.rgb=diffuse;
+float sawn=vColor.r;
+float bn=fbm(vOP*40.);diffuseColor.rgb*=.86+.22*bn;
+if(sawn>.5){float sp=smoothstep(.30,.70,.6*vn(vOP*900.)+.4*vn(vOP*2300.));diffuseColor.rgb=mix(vec3(.70,.40,.33),vec3(.90,.82,.70),.25+.7*sp);}
+diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.55,.2,.16),smoothstep(.62,.8,fbm(vOP*12.))*.28);
+if(!gl_FrontFacing){float sp=vn(vOP*220.);diffuseColor.rgb=mix(vec3(.42,.08,.07),vec3(.78,.42,.32),smoothstep(.35,.75,sp));}`)
+    .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nfloat frb=pow(1.-abs(dot(normal,normalize(vViewPosition))),2.);totalEmissiveRadiance+=uHL*(.05+.5*frb)*vec3(1.,.46,.28);');};
+  m.customProgramCacheKey=()=>'bone2';
+  return m;
+}
+function cartMaterial(){
+  const m=new THREE.MeshPhysicalMaterial({color:0xcfd3c8,roughness:.26,clearcoat:.7,clearcoatRoughness:.15,sheen:.6,sheenColor:new THREE.Color(.6,.68,.8),sheenRoughness:.4});
+  m.userData.u={uHL:{value:0},uOrigin:{value:new THREE.Vector3()}};
+  m.onBeforeCompile=s=>{Object.assign(s.uniforms,m.userData.u);
+    s.vertexShader=s.vertexShader.replace('#include <common>',VCOMMON).replace('#include <begin_vertex>',VBEGIN);
+    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vOP;uniform float uHL;${NOISE}`)
+    .replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb*=.9+.15*fbm(vOP*60.);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.78,.62,.6),smoothstep(.55,.8,fbm(vOP*14.))*.35);')
+    .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nfloat frc=pow(1.-abs(dot(normal,normalize(vViewPosition))),2.);totalEmissiveRadiance+=vec3(.06,.05,.05)*frc+uHL*(.05+.5*frc)*vec3(1.,.46,.28);');};
+  m.customProgramCacheKey=()=>'cart1';
+  return m;
+}
+function tendonMaterial(){
+  const m=new THREE.MeshPhysicalMaterial({color:0xe8dcc0,roughness:.3,clearcoat:.6,clearcoatRoughness:.2,sheen:.8,sheenColor:new THREE.Color(.75,.78,.85),sheenRoughness:.35});
+  m.userData.u={uHL:{value:0},uOrigin:{value:new THREE.Vector3()}};
+  m.onBeforeCompile=s=>{Object.assign(s.uniforms,m.userData.u);
+    s.vertexShader=s.vertexShader.replace('#include <common>',VCOMMON).replace('#include <begin_vertex>',VBEGIN);
+    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vOP;uniform float uHL;${NOISE}`)
+    .replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb*=.88+.18*vn(vOP*vec3(30.,400.,400.));')
+    .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nfloat frt=pow(1.-abs(dot(normal,normalize(vViewPosition))),2.);totalEmissiveRadiance+=uHL*(.05+.5*frt)*vec3(1.,.46,.28);');};
+  m.customProgramCacheKey=()=>'tend1'; return m;
+}
+function fatMaterial(){
+  const m=new THREE.MeshPhysicalMaterial({color:0xd8c39c,roughness:.5,clearcoat:.3,clearcoatRoughness:.3,sheen:.3,sheenColor:new THREE.Color(1,.95,.85)});
+  m.userData.u={uHL:{value:0},uOrigin:{value:new THREE.Vector3()}};
+  m.onBeforeCompile=s=>{Object.assign(s.uniforms,m.userData.u);
+    s.vertexShader=s.vertexShader.replace('#include <common>',VCOMMON).replace('#include <begin_vertex>',VBEGIN);
+    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vOP;uniform float uHL;${NOISE}`)
+    .replace('#include <color_fragment>','#include <color_fragment>\nfloat fn1=fbm(vOP*18.);diffuseColor.rgb*=.86+.2*fn1;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.55,.2,.16),smoothstep(.66,.8,fbm(vOP*9.))*.4);');};
+  m.customProgramCacheKey=()=>'fat1'; return m;
+}
+const MUSC={
+ aranita:'Un músculo de la cavidad pélvica, en la cara interna del coxal, con fibras en abanico y bastante grasa intramuscular.',
+ garron:'Extensores y flexores digitales, tibial anterior, peroneos y poplíteo; terminan en tendones gruesos.',
+ nalga_afuera:'Bíceps femoral (la <b>cuadrada</b>) y semitendinoso (el <b>peceto</b>), unidos por una fascia gruesa.',
+ bola_lomo:'Los cuatro del cuádriceps: recto femoral al centro, vasto lateral, vasto medial y vasto intermedio.',
+ cuadril:'Glúteo medio y accesorio (<b>corazón</b>) y la porción dorsal del bíceps femoral (<b>tapa</b>, con grasa gruesa).',
+ colita_cuadril:'Tensor de la fascia lata, un solo músculo triangular.',
+ tortuguita:'Gastrocnemio (cabezas lateral y medial) y flexor superficial de los dedos (la <b>bananita</b>), que terminan en el tendón de Aquiles.',
+ nalga_adentro:'Semimembranoso, aductor y pectíneo; la <b>tapa</b> es el grácil con el sartorio.',
+ bife_angosto:'Longísimo dorsal (el ojo), espinal y multífidos, con una tira de grasa y nervio en el borde.',
+ bife_ancho:'Longísimo dorsal (ojo), espinal (la tapita) y multífidos; la tapa externa es trapecio y gran dorsal.',
+ lomo:'Psoas mayor, psoas menor (el <b>cordón</b>) e ilíaco.',
+ asado:'Intercostales entre las costillas, con serrato ventral y gran dorsal encima.',
+ vacio:'Oblicuo externo, oblicuo interno y transverso del abdomen, en capas de fibras cruzadas.',
+ matambre:'Músculo cutáneo del tronco: una sola lámina sin hueso.',
+ entrana:'Diafragma: la porción costal (<b>entraña fina</b>) y los pilares (<b>entraña gruesa</b>).',
+ falda:'Porciones caudales de los pectorales, transverso del tórax y comienzo de los abdominales.',
+ cogote:'Esplenio, complexo, trapecio cervical, largo del cuello, romboides y braquiocefálico, entre otros.',
+ aguja:'Romboides, complexo, esplenio, longísimo, espinal, multífidos y serrato dorsal craneal.',
+ carnaza_paleta:'Tríceps braquial (cabezas larga, lateral y medial), deltoides, trapecio y redondo mayor.',
+ chingolo:'Supraespinoso, un solo músculo cónico.',
+ marucha:'Infraespinoso, con una placa de tejido conectivo a lo largo del centro.',
+ brazuelo:'Extensores y flexores del carpo y los dedos, bíceps braquial y braquial.',
+ pecho:'Pectoral superficial y pectoral profundo, separados por grasa; además recto del tórax e intercostales.',
+ azotillo:'Cutáneo del cuello y porción cervical del trapecio.',
+ roast_beef:'Serrato ventral sobre una capa de intercostales, con nervio entre capas.',
+ espinazo:'Restos de multífidos y longísimo sobre las vértebras.'
+};
+const PESO={"nalga_adentro": "6 a 7 kg (la tapa, 1,2 a 1,5)", "nalga_afuera": "6 a 7 kg (cuadrada 3 a 4; peceto 1,6 a 2)", "bola_lomo": "4 a 4,6 kg", "cuadril": "4,7 a 4,8 kg (picaña 1,4 a 1,6)", "colita_cuadril": "0,7 a 1,1 kg", "tortuguita": "1,4 a 1,9 kg", "garron": "1,7 a 2,3 kg", "bife_angosto": "4 a 4,3 kg sin hueso", "bife_ancho": "2,3 kg sin hueso; 5 a 6 con hueso", "lomo": "1,6 a 2 kg", "asado": "9,5 a 10 kg con hueso", "vacio": "unos 3,2 kg", "matambre": "unos 1,5 kg", "falda": "unos 3,5 kg", "entrana": "0,5 a 1 kg", "pecho": "3,4 a 4,1 kg", "carnaza_paleta": "2,5 a 4 kg", "chingolo": "unos 1 kg", "marucha": "1,3 a 1,7 kg", "aguja": "unos 4 kg", "cogote": "unos 5,6 kg", "brazuelo": "3 a 3,4 kg", "roast_beef": "unos 2,6 kg", "azotillo": "0,8 a 1,5 kg (estimado)", "aranita": "0,2 a 0,4 kg (estimado)"};
+const GRASA={"nalga_adentro": "3 a 8 mm en la cara externa; aponeurosis entre la tapa y el cuerpo", "nalga_afuera": "3 a 8 mm del lado del cuero; nervio plano en la cara interna de la cuadrada", "bola_lomo": "casi sin grasa externa; nervio entre las cuatro cabezas", "cuadril": "la picaña lleva 10 a 20 mm, la capa más gruesa del cuarto trasero", "colita_cuadril": "3 a 8 mm de un solo lado", "tortuguita": "casi nada; mucho tendón y nervio", "garron": "casi nada; tendones y colágeno", "bife_angosto": "5 a 10 mm en el borde, con el cordón y el nervio debajo", "bife_ancho": "5 a 10 mm por fuera y grasa entre el ojo y la tapita", "lomo": "grasa de riñonada pegada si no se pela; cordón lateral", "asado": "3 a 8 mm por fuera y capas entre costillas", "vacio": "5 a 15 mm y membrana del lado externo", "matambre": "2 a 10 mm de grasa subcutánea", "falda": "5 a 15 mm y mucha grasa entre capas", "entrana": "membrana en una cara, que se pela", "pecho": "10 a 20 mm, el grano de pecho", "carnaza_paleta": "unos 2 mm y septos de nervio", "chingolo": "casi nada; nervio central", "marucha": "2 a 5 mm y un nervio central a lo largo", "aguja": "3 a 8 mm y mucha grasa entre músculos", "cogote": "2 a 5 mm y mucho tejido conectivo", "brazuelo": "casi nada; tendones", "roast_beef": "3 a 8 mm y capas de nervio", "azotillo": "2 a 5 mm y mucha aponeurosis", "aranita": "casi nada; fibras separadas por tejido conectivo, como una red"};
+const SUB={
+ nalga_adentro:[['nalga','Nalga','semimembranoso','El centro de la nalga de adentro (semimembranoso): la parte más magra y pareja, para milanesas y bifes.'],['tapa-nalga','Tapa de nalga','tapa_nalga','Grácil y sartorio: la lámina que cubre la cara interna de la nalga.']],
+ nalga_afuera:[['cuadrada','Cuadrada','cuadrada','Bíceps femoral: losa plana de fibra gruesa. Milanesas, estofado.'],['peceto','Peceto','peceto','Semitendinoso: cilindro parejo y magro, sin marmoleo. Vitel toné, peceto al horno.']],
+ tortuguita:[['bananita','Bananita','flexor','Flexor superficial de los dedos: músculo largo y fusiforme.']],
+ cuadril:[['tapa-cuadril','Tapa de cuadril (picaña)','tapa_cuadril','La picaña: porción del bíceps femoral en forma de triángulo, con 1 a 2 cm de grasa encima. Parrilla.'],['corazon-cuadril','Corazón de cuadril','corazon_cuadril','Glúteo medio: bloque magro y compacto. Bifes y medallones.']],
+ bife_ancho:[['ojo-bife-ancho','Ojo de bife ancho','ojo','Longísimo dorsal con el espinal: el centro del bife ancho, el más marmoleado.'],['tapa-bife-ancho','Tapa de bife ancho','tapa_bife','Trapecio y gran dorsal: la lámina externa. Parrilla lenta, horno.']],
+ lomo:[['cordon','Cordón','psoas_menor','Psoas menor: la tira lateral pegada al lomo.']],
+ entrana:[['entrana-fina','Entraña fina','entrana_fina','Porción costal del diafragma: cinta larga y fina.'],['entrana-gruesa','Entraña gruesa','entrana_gruesa','Pilares del diafragma: más gruesa y corta.']],
+ falda:[['asado-falda','Asado de falda','recto_transverso','La capa interna, con las puntas de costilla y el cartílago: se corta en tiras como el asado.']],
+ pecho:[['tapa-asado','Tapa de asado (flat)','pectoral_prof','La parte plana del pecho (pectoral profundo), que recubre la parte delantera y alta del costillar. Horno, ahumado, olla.'],['grano-pecho','Grano de pecho (point)','pectoral_sup','La otra mitad del pecho (pectoral superficial), más grasa; se vende como grano de pecho o dentro del pecho.']],
+ carnaza_paleta:[['paleta','Paleta','triceps_largo','La cabeza larga del tríceps: la masa principal de la carnaza. Horno, milanesas.']],
+ garron:[['osobuco','Osobuco trasero','*slice','El garrón cortado en rodajas con el hueso al centro.']],
+ brazuelo:[['osobuco-del','Osobuco delantero','*slice','El brazuelo cortado en rodajas con el hueso al centro.']],
+};
+const PIECES_MUS={"garron": ["extensores", "flexores"], "nalga_afuera": ["cuadrada", "peceto"], "bola_lomo": ["recto_femoral", "vasto_intermedio", "vasto_lateral", "vasto_medial"], "cuadril": ["corazon_cuadril", "tapa_cuadril"], "colita_cuadril": ["colita_cuadril"], "tortuguita": ["flexor", "gastrocnemio_lat", "gastrocnemio_med"], "nalga_adentro": ["semimembranoso", "tapa_nalga"], "aranita": ["aranita"], "bife_angosto": ["ojo"], "bife_ancho": ["espinal", "ojo", "tapa_bife"], "lomo": ["psoas_mayor"], "asado": ["intercostales", "serrato"], "vacio": ["oblicuo_ext", "oblicuo_int"], "matambre": ["matambre"], "entrana": ["entrana_fina", "entrana_gruesa"], "falda": ["pectoral_caudal", "recto_transverso"], "cogote": ["esplenio", "largo_cuello", "trapecio_cerv"], "aguja": ["longisimo", "romboides", "serrato"], "carnaza_paleta": ["triceps_largo", "triceps_lateral"], "chingolo": ["chingolo"], "marucha": ["marucha"], "brazuelo": ["extensores", "flexores"], "pecho": ["pectoral_prof", "pectoral_sup"], "azotillo": ["azotillo"], "roast_beef": ["roast_beef"], "espinazo": ["espinazo"]};
+const BONES_TXT={asado:'Tercio medio de las 13 costillas, serrado en tiras.',bife_ancho:'Con hueso: vértebras T4 a T10 y el extremo alto de las costillas 4 a 10. Sin hueso es el ojo de bife con su tapa.',bife_angosto:'Con hueso: mitad de las vértebras T11 a T13 y lumbares L1 a L6, con sus apófisis transversas y el extremo alto de las costillas 11 a 13. Sin hueso es el bife de chorizo.',aguja:'Con hueso: vértebras T1 a T3 y el extremo alto de las costillas 1 a 3.',pecho:'Se vende sin hueso: al separarlo del asado se descartan el esternón, los extremos de las costillas y sus cartílagos.',falda:'Con hueso y cartílago: extremos ventrales de las costillas 7 a 13, sus cartílagos costales (el arco costal) y la mitad caudal del esternón. La tapa de asado va sin hueso.',espinazo:'Vértebras cervicales con su carne.',cogote:'Con hueso: vértebras cervicales.',brazuelo:'Con hueso: húmero, radio y cúbito. En rodajas es el osobuco.',garron:'Con hueso: tibia y tarso. En rodajas es el osobuco trasero.'};
+
+/* ---------- estado ---------- */
+const pieces={};            // id -> {mesh, home, exp, group, mat}
+window.__pieces=pieces;
+const others=[];            // huesos, gancho
+const hbs=[];
+let curSub=null; let level='all', curGroup=null, curCut=null, hoverId=null, t0=performance.now();
+window.__solo=function(k,az,el){window.__SOLOK=k;const keep=pieces[k].mesh;scene.traverse(o=>{if(o.isMesh)o.visible=(o===keep);});
+  for(const id in pieces){pieces[id].fadeT=1;pieces[id].fade=1;}slot.visible=false;renderer.setClearColor(0xd9d9dc,1);
+  document.querySelectorAll('body > *').forEach(e=>{if(!e.contains(canvas))e.style.visibility='hidden';});
+  let n=canvas.parentElement;while(n&&n!==document.body){[...n.children].forEach(ch=>{if(!ch.contains(canvas))ch.style.visibility='hidden';});n=n.parentElement;}
+  level='cut';curCut=k;fitIds([k],1.25,false);if(az)controls.rotate(az,el??-0.35,false);return true;};
+window.__bakeAll=function(info){const out={};const cam=new THREE.Camera();const prev=renderer.getRenderTarget();
+  for(const k in pieces){const res=(info[k]||{}).res||512;const m=pieces[k].mesh;const mat=m.material;m.frustumCulled=false;mat.side=THREE.DoubleSide;mat.transparent=false;mat.opacity=1;mat.needsUpdate=true;
+    const rt=new THREE.WebGLRenderTarget(res,res,{samples:4});const r={};
+    for(const pass of [0,1]){mat.userData.u.uBakePass.value=pass;renderer.setRenderTarget(rt);renderer.setClearColor(0x000000,0);renderer.clear();renderer.render(m,cam);
+      const px=new Uint8Array(res*res*4);renderer.readRenderTargetPixels(rt,0,0,res,res,px);
+      const cv=document.createElement('canvas');cv.width=cv.height=res;const cx=cv.getContext('2d');const im=cx.createImageData(res,res);
+      im.data.set(px);cx.putImageData(im,0,0);r[pass]=cv.toDataURL('image/png');}
+    out[k]=r;rt.dispose();}
+  renderer.setRenderTarget(prev);return out;};
+const tmpBox=new THREE.Box3(), tmpS=new THREE.Sphere();
+
+function loadGLB(onLoad,onProg,onErr){
+  const sc=document.createElement('script');sc.src='modelo.js';
+  sc.onload=()=>{try{const bin=atob(window.__GLB);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parse(u.buffer,'',onLoad,onErr);}catch(e){onErr(e);}};
+  sc.onerror=onErr; document.head.appendChild(sc); onProg({loaded:0,total:0});
+}
+loadGLB(g=>{
+  const root=g.scene; const wrap=new THREE.Group(); wrap.add(root); scene.add(wrap);
+  root.rotation.z=Math.PI/2; wrap.scale.x=-1; wrap.updateMatrixWorld(true);
+  const bb=new THREE.Box3().setFromObject(root); const ctr=bb.getCenter(new THREE.Vector3());
+  wrap.position.set(-ctr.x,0.95-ctr.y,-ctr.z+0.05); wrap.updateMatrixWorld(true);
+  root.traverse(o=>{
+    if(o.name&&o.name.startsWith('shell__'))return;
+    if(!o.isMesh) return;
+    o.castShadow=true; o.receiveShadow=true;
+    const id=o.name;
+    {const G=o.geometry; if(G.attributes._col){const a=G.attributes._col; G.setAttribute('color',new THREE.BufferAttribute(a.array,a.itemSize,!(a.array instanceof Float32Array)));}
+     if(G.attributes.uv) G.setAttribute('bakeuv',G.attributes.uv);}
+    if(CUTS[id]){
+      o.material=meatMaterial(MEAT[id]||[.36,.05,.045],id);
+      {const ta=o.geometry.attributes._tissue; let mx=0; if(ta){for(let i=0;i<Math.min(ta.array.length,4000);i++) mx=Math.max(mx,ta.array[i]);} o.material.userData.u.uTS.value=(ta&&!ta.normalized&&mx>1.5)?1/255:1;
+       const ma=o.geometry.attributes._mus; o.material.userData.u.uMS.value=(ma&&ma.normalized)?255:1;
+       const mus=PIECES_MUS[id]||[];
+       {const p=o.geometry.attributes.position,n=p.count,mc=mus.map(()=>[0,0,0,0]),c=[0,0,0];const sm=o.material.userData.u.uMS.value;
+        for(let i=0;i<n;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);c[0]+=x;c[1]+=y;c[2]+=z;if(ma){const j=Math.round(ma.getX(i)*sm);if(mc[j]){mc[j][0]+=x;mc[j][1]+=y;mc[j][2]+=z;mc[j][3]++;}}}
+        o.userData.cen=new THREE.Vector3(c[0]/n,c[1]/n,c[2]/n);o.userData.mcen=mc.map(a=>new THREE.Vector3(a[0],a[1],a[2]).divideScalar(Math.max(a[3],1)));} if(id==='cuadril') o.material.userData.u.uFatMus.value=mus.indexOf('tapa_cuadril');
+       if(id==='garron'||id==='brazuelo'){const p=o.geometry.attributes.position,n=p.count,c=new THREE.Vector3();for(let i=0;i<n;i++)c.x+=p.getX(i),c.y+=p.getY(i),c.z+=p.getZ(i);c.divideScalar(n);
+         const C=[0,0,0,0,0,0,0,0,0];for(let i=0;i<n;i+=2){const d=[p.getX(i)-c.x,p.getY(i)-c.y,p.getZ(i)-c.z];for(let a=0;a<3;a++)for(let b=0;b<3;b++)C[a*3+b]+=d[a]*d[b];}
+         let v=new THREE.Vector3(1,1,1);for(let it=0;it<30;it++){v.set(C[0]*v.x+C[1]*v.y+C[2]*v.z,C[3]*v.x+C[4]*v.y+C[5]*v.z,C[6]*v.x+C[7]*v.y+C[8]*v.z).normalize();}
+         o.material.userData.u.uSliceAx.value.copy(v);}
+      }
+      pieces[id]={mesh:o,home:o.position.clone(),group:CUTS[id][1],off:new THREE.Vector3(),cur:new THREE.Vector3(),fade:1,fadeT:1};
+      if(!window.__BAKE){const sh=new THREE.Mesh(o.geometry,shellMaterial(o.material.userData.u));sh.visible=false;sh.renderOrder=3;sh.name='shell__'+id;sh.raycast=()=>{};o.add(sh);pieces[id].shell=sh;pieces[id].cl=0;}
+      o.material.userData.u.uOrigin.value.copy(o.position);
+    }else if(id.startsWith('hb__')||id.startsWith('hc__')||id.startsWith('hl__')){
+      if(o.geometry.attributes.normal===undefined) o.geometry.computeVertexNormals();
+      o.material=id.startsWith('hc__')?cartMaterial():(id.startsWith('hl__')?tendonMaterial():boneMaterial()); o.material.userData.u.uOrigin.value.copy(o.position); hbs.push(o);
+    }else if(id==='gancho'){
+      o.visible=false;
+    }else{
+      if(o.geometry.attributes.normal===undefined) o.geometry.computeVertexNormals(); o.material=id.startsWith('tejido_')?fatMaterial():boneMaterial(); o.material.userData.u.uOrigin.value.copy(o.position); others.push(o);
+    }
+  });
+  hbs.forEach(o=>{const c=o.name.slice(4);if(pieces[c]){(pieces[c].bones=pieces[c].bones||[]).push({mesh:o,home:o.position.clone()});}});
+  for(const k in pieces){const p=pieces[k];const g=p.mesh.geometry;const pos=g.attributes.position;const sc=p.mesh.scale;const n=pos.count;let mx=0,my=0,mz=0;for(let i=0;i<n;i+=3){mx+=pos.getX(i);my+=pos.getY(i);mz+=pos.getZ(i);}const c3=n/3;mx/=c3;my/=c3;mz/=c3;const C=[0,0,0,0,0,0];for(let i=0;i<n;i+=3){const x=(pos.getX(i)-mx)*sc.x,y=(pos.getY(i)-my)*sc.y,z=(pos.getZ(i)-mz)*sc.z;C[0]+=x*x;C[1]+=x*y;C[2]+=x*z;C[3]+=y*y;C[4]+=y*z;C[5]+=z*z;}let v=new THREE.Vector3(1,.7,.3).normalize();for(let it=0;it<24;it++){v=new THREE.Vector3(C[0]*v.x+C[1]*v.y+C[2]*v.z,C[1]*v.x+C[3]*v.y+C[4]*v.z,C[2]*v.x+C[4]*v.y+C[5]*v.z).normalize();}if(k==='entrana'){/* fibras transversales */ v=new THREE.Vector3(-v.y,v.x,0).normalize();} const B=new THREE.Vector3(0,0,1).cross(v); if(B.lengthSq()<1e-3) B.set(1,0,0).cross(v); B.normalize(); const Cc=v.clone().cross(B).normalize(); p.mesh.material.userData.u.uFB.value.set(v.x,v.y,v.z,B.x,B.y,B.z,Cc.x,Cc.y,Cc.z);}
+  root.updateMatrixWorld(true);
+  for(const k in pieces){const b=new THREE.Box3().setFromObject(pieces[k].mesh);pieces[k].r=b.getSize(new THREE.Vector3()).length()/2;}
+  // offsets de explosión por grupo
+  for(const gk in GROUPS){
+    const ids=Object.keys(pieces).filter(k=>pieces[k].group===gk);
+    const c=new THREE.Vector3(); ids.forEach(k=>c.add(pieces[k].home)); c.divideScalar(ids.length);
+    GROUPS[gk].center=c; GROUPS[gk].ids=ids;
+    ids.forEach(k=>{const d=pieces[k].home.clone().sub(c); d.z*=1.8; if(d.length()<.03) d.set(0,0,pieces[k].home.z>=c.z?1:-1); pieces[k].exp=d.normalize().multiplyScalar(.085);});
+  }
+  $('#load').style.opacity=0; setTimeout(()=>$('#load').remove(),700);
+  if(window.__TEX&&!window.__BAKE){const TL=new THREE.TextureLoader();for(const k in pieces){if(!window.__TEX.includes(k))continue;const m=pieces[k].mesh.material;let n=0;
+      const done=()=>{if(++n===2){m.userData.baked=true;m.needsUpdate=true;}};
+      for(const [u,suf,cs] of [['tA','a',THREE.NoColorSpace],['tB','b',THREE.NoColorSpace]]){TL.load('tex/'+k+'_'+suf+'.webp',t=>{t.flipY=false;t.colorSpace=cs;t.anisotropy=4;m.userData.u[u].value=t;done();});}}}
+  {const tl=new THREE.TextureLoader();const st=tl.load('tex/sello.png');st.colorSpace=THREE.NoColorSpace;st.anisotropy=4;
+   const bb=new THREE.Box3();const ids=['nalga_afuera','cuadril','bola_lomo','nalga_adentro','tortuguita','colita_cuadril'].filter(k=>pieces[k]);
+   ids.forEach(k=>{const g=pieces[k].mesh.geometry;g.computeBoundingBox();const b=g.boundingBox.clone();const _s=pieces[k].mesh.scale;b.min.multiply(_s);b.max.multiply(_s);const o=pieces[k].mesh.material.userData.u.uOrigin.value;b.min.add(o);b.max.add(o);bb.union(b);});window.__stampBB=bb;const c=bb.getCenter(new THREE.Vector3()),sz=bb.getSize(new THREE.Vector3());
+   const size=Math.min(sz.x,sz.y)*.60, cx=c.x+sz.x*.04, cy=c.y+sz.y*.04;
+   ids.forEach(k=>{const u=pieces[k].mesh.material.userData.u;u.tStamp.value=st;u.uStamp.value.set(cx,cy,size,1);});}
+  window.__ready=true;
+  buildList(); fromHash(true);
+},e=>{if(e.total) $('#pct').textContent=Math.round(e.loaded/e.total*100)+'%'; else $('#pct').textContent='Cargando modelo (1,4 MB)…';},
+()=>{$('#pct').textContent='No se pudo cargar el modelo.';});
+
+/* ---------- cámara ---------- */
+const HOME={pos:new THREE.Vector3(.2,1.42,3.6),tgt:new THREE.Vector3(0,.95,0)};
+function camHome(anim){controls.setLookAt(...HOME.pos.toArray(),...HOME.tgt.toArray(),anim);}
+function fitIds(ids,scale=1,anim=true){
+  tmpBox.makeEmpty();
+  ids.forEach(k=>{const p=pieces[k];const b=new THREE.Box3().setFromObject(p.mesh);const par=p.mesh.parent;const now=p.mesh.getWorldPosition(new THREE.Vector3());const tgt=par.localToWorld(p.home.clone().add(p.off).multiplyScalar(1));b.translate(tgt.sub(now));tmpBox.union(b);});
+  tmpBox.getBoundingSphere(tmpS); tmpS.radius*=scale;
+  controls.fitToSphere(tmpS,anim);
+}
+
+/* ---------- navegación ---------- */
+function setTargets(){
+  for(const k in pieces){
+    const p=pieces[k];
+    const inG=curGroup&&p.group===curGroup;
+    p.off.copy(inG?p.exp.clone().multiplyScalar(sep*(level==='cut'&&k===curCut?2.4:1)):new THREE.Vector3());
+    let f=1;
+    if(level==='group') f=inG?1:.12;
+    if(level==='cut') f=k===curCut?1:(inG?.32:.05);
+    p.fadeT=f;
+  }
+  others.forEach(o=>o.userData.fadeT=o.name.startsWith('tejido_')?(level==='all'?(skel?.15:1):(level==='group'?.1:.04)):(level==='all'?1:(level==='group'?.035:.02)));
+  slot.visible=level==='cut'; if(level==='cut'){const p=pieces[curCut];slot.geometry=p.mesh.geometry;p.mesh.parent.add(slot);slot.position.copy(p.home);slot.scale.copy(p.mesh.scale);slot.quaternion.copy(p.mesh.quaternion);}
+  $('#sepw').hidden=level==='all';
+  if(level==='all'&&skel){for(const k in pieces) pieces[k].fadeT=.1;}
+}
+const subOff=new THREE.Vector3(),subOffT=new THREE.Vector3();
+function applySub(){subOffT.set(0,0,0);subOff.set(0,0,0);for(const k in pieces){const u=pieces[k].mesh.material.userData.u;u.uMus.value=-1;u.uSubOff.value.set(0,0,0);u.uSlice.value=0;pieces[k].mesh.material.side=THREE.FrontSide;}
+  if(curSub&&curCut&&pieces[curCut]){const e=(SUB[curCut]||[]).find(x=>x[0]===curSub);if(e){const m=pieces[curCut].mesh;const u=m.material.userData.u;
+    if(e[2]==='*slice'){u.uSlice.value=1;m.material.side=THREE.DoubleSide;}else{const j=(PIECES_MUS[curCut]||[]).indexOf(e[2]);u.uMus.value=j;
+      const d=m.userData.mcen[j].clone().sub(m.userData.cen);if(d.length()<1e-3)d.set(0,1,0);subOffT.copy(d.normalize().multiplyScalar(.11));subOff.set(0,0,0);}}}
+  for(const k in pieces) pieces[k].mesh.material.needsUpdate=true;}
+function go(lv,g,c,anim=true,sub=null){
+  curSub=lv==='cut'?sub:null;
+  level=lv; curGroup=g; curCut=c; applySub(); setTargets(); t0=performance.now();
+  if(lv==='all') camHome(anim);
+  else if(lv==='group') setTimeout(()=>fitIds(GROUPS[g].ids,1.08,anim),anim?60:0);
+  else fitIds([c],1.9,anim);
+  const h=lv==='all'?'':hashOf(lv==='group'?g:c)+(curSub?'/'+curSub:'');
+  if(location.hash.slice(1)!==h) history.replaceState(null,'',h?'#'+h:location.pathname+location.search);
+  render_ui();
+}
+function fromHash(first){
+  const [hc,hs]=location.hash.slice(1).split('/'); const h=idOf(hc||'');
+  let found=null; if(!CUTS[h]&&!GROUPS[h]) for(const k in SUB) for(const e of SUB[k]) if(e[0]===hc) found=[k,e[0]];
+  if(found) go('cut',CUTS[found[0]][1],found[0],!first,found[1]);
+  else if(GROUPS[h]) go('group',h,null,!first);
+  else if(CUTS[h]) go('cut',CUTS[h][1],h,!first,hs||null);
+  else go('all',null,null,!first);
+}
+addEventListener('hashchange',()=>fromHash(false));
+function up(){ if(level==='cut') go('group',curGroup,null); else if(level==='group') go('all',null,null); }
+$('#back').onclick=up;
+addEventListener('keydown',e=>{if(e.key==='Escape') up();});
+let inner=false, skel=false, sep=1;
+const slot=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshBasicMaterial({color:0xe0472f,transparent:true,opacity:.22,depthWrite:false}));
+const slotEdge=null; slot.visible=false; slot.renderOrder=2;
+$('#sep').oninput=e=>{sep=+e.target.value; setTargets();};
+/* ---------- API para insertar el visor en otra página (iframe + postMessage) ----------
+   Entrada  (parent -> visor): {type:'mr:go', level:'all'|'group'|'cut', group, cut, sub}
+                              {type:'mr:skeleton', on:true|false}
+                              {type:'mr:separation', value:0..2.5}
+                              {type:'mr:flip'}  (cara interna / externa)
+   Salida   (visor -> parent): {type:'mr:ready', cuts:[...], groups:[...]}
+                              {type:'mr:change', level, group, cut, sub, name, hash}
+   Parámetros de URL: ?embed=1 (oculta el título grande), &panel=0 (oculta la ficha lateral: la pone el sitio), ?origin=https://www.carnesveron.com (restringe mensajes) */
+(function(){
+  const qs=new URLSearchParams(location.search); const EMBED=qs.get('embed')==='1'; const ORIGIN=qs.get('origin')||'*';
+  if(EMBED){const st=document.createElement('style');st.textContent='#top h1{display:none}#top{padding-top:6px}'+(qs.get('panel')==='0'?'#side{display:none!important}#app,body{grid-template-columns:1fr!important;grid-template-rows:1fr!important}':'');document.head.appendChild(st);setTimeout(()=>window.dispatchEvent(new Event('resize')),50);}
+  const post=m=>{try{if(window.parent!==window)window.parent.postMessage(m,ORIGIN);}catch(e){}};
+  const info=()=>({type:'mr:change',level,group:curGroup,cut:curCut,sub:curSub,name:curCut&&CUTS[curCut]?CUTS[curCut][0]:(curGroup&&GROUPS[curGroup]?GROUPS[curGroup].n:'Media res'),hash:location.hash.slice(1)});
+  const _go=go; go=function(lv,g,c,anim=true,sub=null){_go(lv,g,c,anim,sub);post(info());};
+  window.addEventListener('message',e=>{
+    if(ORIGIN!=='*'&&e.origin!==ORIGIN) return;
+    const d=e.data||{}; if(typeof d!=='object'||!d.type||!String(d.type).startsWith('mr:')) return;
+    if(d.type==='mr:go'){
+      if(d.level==='all'||(!d.group&&!d.cut)) go('all',null,null);
+      else if(d.cut&&CUTS[d.cut]) go('cut',CUTS[d.cut][1],d.cut,true,d.sub||null);
+      else if(d.group&&GROUPS[d.group]) go('group',d.group,null);
+    } else if(d.type==='mr:skeleton'){ if(!!d.on!==!!skel) $('#skel').click(); }
+    else if(d.type==='mr:separation'){ const v=Math.max(0,Math.min(2.5,+d.value||0)); $('#sep').value=v; sep=v; setTargets(); }
+    else if(d.type==='mr:flip'){ $('#flip').click(); }
+  });
+  const waitReady=()=>{ if(window.__ready){ post({type:'mr:ready',cuts:Object.keys(CUTS).map(k=>({id:k,name:CUTS[k][0],group:CUTS[k][1]})),groups:Object.keys(GROUPS).map(k=>({id:k,name:GROUPS[k].n}))}); post(info()); } else setTimeout(waitReady,200); };
+  waitReady();
+})();
+$('#skel').onclick=()=>{skel=!skel; $('#skel').textContent=skel?'Ocultar esqueleto':'Ver esqueleto'; if(level!=='all') go('all',null,null); else setTargets();};
+$('#flip').onclick=()=>{inner=!inner; controls.rotate(Math.PI,0,true); $('#flip').textContent=inner?'Ver cara externa':'Ver cara interna';};
+
+/* ---------- UI ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function render_ui(){
+  const cr=[`<button data-go="all" type="button">Media res</button>`];
+  if(curGroup) cr.push(`<span>/</span><button data-go="g:${curGroup}" type="button">${GROUPS[curGroup].n}</button>`);
+  if(curCut) cr.push(`<span>/</span><button data-go="c:${curCut}" type="button">${CUTS[curCut][0]}</button>`);
+  $('#crumbs').innerHTML=cr.join('');
+  $('#back').hidden=level==='all';
+  $('#hint').style.opacity=level==='cut'?0:1;
+  $('#hint').textContent=level==='all'?'Tocá un grupo muscular para despiezarlo':'Tocá un corte para ver su ficha · Esc para volver';
+  let html;
+  if(level==='cut'){const [n,g,d,tags,sub]=CUTS[curCut];
+    html=`<div class="grp">${GROUPS[g].n}</div><h2>${n}</h2><p>${d}</p><div class="tags">${tags.map(t=>`<span>${t}</span>`).join('')}</div>${sub?`<div class="sub">${sub}</div>`:''}${SUB[curCut]?`<div class="subs">${SUB[curCut].map(e=>`<button type="button" data-sub="${e[0]}" class="${e[0]===curSub?'on':''}">${e[1]}</button>`).join('')}</div>${curSub?`<div class="sub subd">${(SUB[curCut].find(e=>e[0]===curSub)||[])[3]||''}</div>`:''}`:''}${MUSC[curCut]?`<div class="sub"><b>Músculos.</b> ${MUSC[curCut]}</div>`:''}${PESO[curCut]?`<div class="sub"><b>Peso típico.</b> ${PESO[curCut]} en una media res de unos 120 kg.</div>`:''}${GRASA[curCut]?`<div class="sub"><b>Grasa y tejido.</b> ${GRASA[curCut][0].toUpperCase()+GRASA[curCut].slice(1)}.</div>`:''}${BONES_TXT[curCut]?`<div class="sub"><b>Hueso.</b> ${BONES_TXT[curCut]}</div>`:'<div class="sub">Se vende sin hueso.</div>'}`;}
+  else if(level==='group'){const G=GROUPS[curGroup];
+    html=`<div class="grp">${G.ids.length} cortes</div><h2>${G.n}</h2><p>${G.d}</p>`;}
+  else html=`<div class="grp">Media res vacuna</div><h2>Elegí un grupo</h2><p>La media res se divide en cuatro grandes grupos musculares. Tocá uno para acercarte y ver cómo se despieza; después elegí un corte para conocerlo.</p>`;
+  $('#card').innerHTML=html;
+  $('#card').querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>go('cut',curGroup,curCut,false,b.dataset.sub===curSub?null:b.dataset.sub));
+  document.querySelectorAll('#list button').forEach(b=>b.classList.toggle('on',b.dataset.c===curCut&&(b.dataset.s||null)===(b.dataset.s?curSub:null)&&(!b.dataset.s||b.dataset.s===curSub)));
+  buildLabels();
+}
+$('#crumbs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.go;
+  if(v==='all') go('all',null,null); else if(v.startsWith('g:')) go('group',v.slice(2),null); else go('cut',curGroup,v.slice(2));};
+function buildList(){
+  $('#list').innerHTML=Object.entries(GROUPS).map(([k,G])=>`<h3 data-g="${k}" style="--c:${G.c}"><i></i>${G.n}</h3><ul>${G.ids.map(c=>`<li><button type="button" data-c="${c}">${CUTS[c][0]}</button></li>`+(SUB[c]||[]).map(e=>`<li class="si"><button type="button" data-c="${c}" data-s="${e[0]}">${e[1]}</button></li>`).join('')).join('')}</ul>`).join('');
+  $('#list').onclick=e=>{const h=e.target.closest('h3'),b=e.target.closest('button');
+    if(b) go('cut',CUTS[b.dataset.c][1],b.dataset.c,true,b.dataset.s||null); else if(h) go('group',h.dataset.g,null);};
+  $('#list').onmouseover=e=>{const b=e.target.closest('button');setHover(b?b.dataset.c:null);};
+  $('#list').onmouseleave=()=>setHover(null);
+}
+let lbls=[];
+function buildLabels(){
+  $('#labels').innerHTML=''; lbls=[];
+  if(level==='cut'&&SUB[curCut]&&pieces[curCut]){SUB[curCut].forEach(e=>{if(e[2]==='*slice')return;const j=(PIECES_MUS[curCut]||[]).indexOf(e[2]);if(j<0)return;
+      const d=document.createElement('div');d.className='lbl'+(curSub===e[0]?' on':'');d.textContent=e[1];d.onclick=()=>go('cut',curGroup,curCut,false,curSub===e[0]?null:e[0]);
+      $('#labels').appendChild(d); lbls.push(['§'+j,d]);}); return;}
+  if(level!=='group') return;
+  GROUPS[curGroup].ids.forEach(k=>{const d=document.createElement('div');d.className='lbl';d.textContent=CUTS[k][0];d.onclick=()=>go('cut',curGroup,k);
+    d.onmouseenter=()=>setHover(k); d.onmouseleave=()=>setHover(null);
+    $('#labels').appendChild(d); lbls.push([k,d]);});
+}
+
+/* ---------- picking ---------- */
+let lastMu=null; const ray=new THREE.Raycaster(), ptr=new THREE.Vector2(); let ptrIn=false, downAt=null;
+function pick(e){
+  const r=canvas.getBoundingClientRect(); ptr.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
+  ray.setFromCamera(ptr,camera);
+  const cands=[];Object.values(pieces).filter(p=>p.fade>.5).forEach(p=>{cands.push(p.mesh);if(p.bones)p.bones.forEach(b=>cands.push(b.mesh));});
+  const hit=ray.intersectObjects(cands,false)[0];
+  lastMu=null; if(hit&&hit.face&&hit.object.geometry.attributes._mus){const ma=hit.object.geometry.attributes._mus;lastMu=Math.round(ma.getX(hit.face.a)*hit.object.material.userData.u.uMS.value);}
+  return hit?(/^h[bcl]__/.test(hit.object.name)?hit.object.name.slice(4):hit.object.name):null;
+}
+function setHover(id){hoverId=id;}
+canvas.addEventListener('pointermove',e=>{
+  if(e.buttons) return;
+  const id=pick(e); setHover(id);
+  const tip=$('#tip'); canvas.style.cursor=id?'pointer':'grab';
+  if(id&&level!=='cut'){const r=stage.getBoundingClientRect();tip.textContent=level==='all'?GROUPS[CUTS[id][1]].n:CUTS[id][0];tip.style.left=(e.clientX-r.left)+'px';tip.style.top=(e.clientY-r.top)+'px';tip.style.opacity=1;}
+  else tip.style.opacity=0;
+});
+canvas.addEventListener('pointerleave',()=>{setHover(null);$('#tip').style.opacity=0;});
+canvas.addEventListener('pointerdown',e=>downAt=[e.clientX,e.clientY]);
+canvas.addEventListener('pointerup',e=>{
+  if(!downAt||Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>6) return;
+  const id=pick(e);
+  if(!id){ if(level!=='all') up(); return; }
+  const g=CUTS[id][1];
+  if(level==='all') go('group',g,null);
+  else if(level==='group') g===curGroup?go('cut',g,id):go('group',g,null);
+  else if(id!==curCut) go(g===curGroup?'cut':'group',g,g===curGroup?id:null);
+  else if(SUB[id]&&lastMu!=null){const mn=(PIECES_MUS[id]||[])[lastMu];const e=SUB[id].find(x=>x[2]===mn);go('cut',g,id,false,e&&e[0]!==curSub?e[0]:null);}
+});
+
+/* ---------- loop ---------- */
+const clock=new THREE.Clock(), v3=new THREE.Vector3();
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+new ResizeObserver(resize).observe(stage); resize();
+camHome(false);
+const ease=x=>1-Math.pow(1-x,3);
+renderer.setAnimationLoop(()=>{
+  const dt=Math.min(clock.getDelta(),.05);
+  controls.update(dt);
+  const k=1-Math.exp(-dt*7);
+  let i=0;
+  for(const id in pieces){
+    const p=pieces[id], m=p.mesh, u=m.material.userData.u;
+    const stagger=Math.min(1,Math.max(0,(performance.now()-t0-i*45)/1));i++;
+    if(stagger>0) p.cur.lerp(p.off,k);
+    m.position.copy(p.home).add(p.cur);
+    if(p.bones) p.bones.forEach(b=>{b.mesh.position.copy(b.home).add(p.cur);const bm=b.mesh.material;const bf=(level==='all'&&skel)?0:(p.fade>.9?p.fade:p.fade*.3);const tr=bf<.985;if(bm.transparent!==tr){bm.transparent=tr;bm.depthWrite=!tr;bm.needsUpdate=true;}bm.opacity=bf;bm.userData.u.uHL.value=u.uHL.value;b.mesh.visible=bf>.02;});
+    p.fade+=(p.fadeT-p.fade)*k;
+    if(p.shell){const ct=(level==='cut'&&id===curCut&&(!window.__SOLOK||window.__SOLOCLEAN))?1:0;p.cl+=(ct-p.cl)*k;u.uClean.value=p.cl;p.shell.material.userData.u.uShell.value=p.cl*.14*p.fade;p.shell.visible=p.cl>.01;}
+    const tr=p.fade<.985||(id===curCut&&u.uMus.value>-.5); if(m.material.transparent!==tr){m.material.transparent=tr;m.material.depthWrite=!tr;m.material.needsUpdate=true;}
+    m.material.opacity=p.fade; m.castShadow=p.fade>.5;
+    const want=hoverId&&!(level==='all'&&skel)&&(level==='all'?CUTS[hoverId][1]===p.group:hoverId===id)?1:0;
+    u.uHL.value+=(want-u.uHL.value)*k;
+  }
+  if(curCut&&pieces[curCut]){subOff.lerp(subOffT.clone().multiplyScalar(Math.max(sep,.4)),k*.8);pieces[curCut].mesh.material.userData.u.uSubOff.value.copy(subOff);}
+  others.forEach(o=>{const f=o.userData.fade??1,t=o.userData.fadeT??1,nf=f+(t-f)*k;o.userData.fade=nf;
+    const tr=nf<.985;if(o.material.transparent!==tr){o.material.transparent=tr;o.material.depthWrite=!tr;o.material.needsUpdate=true;}o.material.opacity=nf;});
+  if(lbls.length){const r=stage.getBoundingClientRect();
+    lbls.forEach(([k,d])=>{if(k[0]==='§'){const m=pieces[curCut].mesh,j=+k.slice(1);v3.copy(m.userData.mcen[j]);if(curSub&&m.material.userData.u.uMus.value===j)v3.add(subOff);m.localToWorld(v3);v3.project(camera);d.style.left=((v3.x+1)/2*r.width)+'px';d.style.top=((1-v3.y)/2*r.height)+'px';return;}const p=pieces[k];p.mesh.getWorldPosition(v3);v3.y+=(p.r||.1)*.25;v3.project(camera);
+      d.style.left=((v3.x+1)/2*r.width)+'px';d.style.top=((1-v3.y)/2*r.height)+'px';d.classList.toggle('on',hoverId===k);});
+    {const A=lbls.map(([k,d])=>({d,x:parseFloat(d.style.left),y:parseFloat(d.style.top),w:d.offsetWidth||90,h:d.offsetHeight||26})).sort((a,b)=>a.y-b.y);const P=[];
+     for(const a of A){let moved=true,g=0;while(moved&&g++<12){moved=false;for(const p of P){if(Math.abs(a.x-p.x)<(a.w+p.w)/2+4&&Math.abs(a.y-p.y)<(a.h+p.h)/2+3){a.y=p.y+(a.h+p.h)/2+3;moved=true;}}}P.push(a);a.d.style.top=a.y+'px';}}}
+  if(window.__SOLOK){const P=pieces[window.__SOLOK],keep=[P.mesh,...(window.__SOLOCLEAN&&P.shell?[P.shell]:[]),...(window.__SOLOB&&P.bones?P.bones.map(b=>b.mesh):[])];scene.traverse(o=>{if(o.isMesh||o.isLine||o.isPoints)o.visible=keep.includes(o);});}
+  renderer.render(scene,camera);
+});
+}
+</script>
+</body>
+</html>

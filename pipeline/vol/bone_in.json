@@ -1,0 +1,3 @@
+{"asado":["ribs"],"falda":["ribs","sternum"],"bife_ancho":["vertebrae-thoracic","ribs"],"bife_angosto":["vertebrae-lumbar","vertebrae-thoracic","ribs"],
+ "aguja":["vertebrae-thoracic","ribs"],"cogote":["vertebrae-cervical","atlas","axis"],"espinazo":["vertebrae-cervical","atlas","axis","vertebrae-thoracic"],
+ "pecho":["sternum","ribs"],"brazuelo":["radius","ulna","humerus"],"garron":["tibia","tarsus"],"roast_beef":["ribs","vertebrae-thoracic"]}

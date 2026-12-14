@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cortes — Carnes Verón (ejemplo de integración)</title>
+<!--
+  Sección "Tocá la vaca" lista para pegar en www.carnesveron.com (reemplaza el bloque #cortes actual).
+  Copiá al hosting la carpeta del repo como /3d/ (viewer/, embed/, data/cortes.json) y pegá desde
+  <section id="cortes"> hasta el </script> final. Ajustá BASE si lo subís a otra ruta o a un CDN.
+-->
+<style>
+  :root{--cv-bg:#140d0c;--cv-panel:#211614;--cv-txt:#f2e7e1;--cv-mut:#b9a59b;--cv-acc:#c9473a;--cv-r:16px}
+  #cortes{background:var(--cv-bg);color:var(--cv-txt);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:56px 20px}
+  #cortes .cv-wrap{max-width:1200px;margin:0 auto}
+  #cortes h2{font-size:clamp(28px,4vw,44px);margin:0 0 6px;letter-spacing:-.01em}
+  #cortes .cv-lead{color:var(--cv-mut);margin:0 0 24px}
+  #cortes .cv-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px}
+  #cortes media-res-3d{height:min(72vh,640px);border-radius:var(--cv-r)}
+  #cortes .cv-ficha{background:var(--cv-panel);border-radius:var(--cv-r);padding:22px;align-self:start;position:sticky;top:16px}
+  #cortes .cv-ficha h3{margin:0 0 4px;font-size:24px}
+  #cortes .cv-tag{display:inline-block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--cv-acc);margin-bottom:10px}
+  #cortes dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:14px 0;font-size:14px}
+  #cortes dt{color:var(--cv-mut)} #cortes dd{margin:0}
+  #cortes .cv-usos{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
+  #cortes .cv-usos span{background:#ffffff12;border-radius:99px;padding:3px 10px;font-size:13px}
+  #cortes .cv-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+  #cortes .cv-chips button,#cortes .cv-cta{border:0;border-radius:99px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;background:#ffffff14;color:var(--cv-txt)}
+  #cortes .cv-chips button[aria-pressed=true]{background:var(--cv-acc)}
+  #cortes .cv-cta{background:var(--cv-acc);display:inline-block;text-decoration:none;font-weight:600}
+  @media (max-width:860px){#cortes .cv-grid{grid-template-columns:1fr}#cortes .cv-ficha{position:static}#cortes media-res-3d{height:62vh}}
+</style>
+</head>
+<body style="margin:0">
+
+<section id="cortes" aria-labelledby="cv-cortes-t">
+  <div class="cv-wrap">
+    <h2 id="cv-cortes-t">Tocá la vaca</h2>
+    <p class="cv-lead">Girá la media res, tocá un grupo para despiezarlo y elegí un corte para ver de dónde sale, cuánto pesa y cómo cocinarlo.</p>
+    <div class="cv-chips" role="toolbar" aria-label="Grupos de cortes"></div>
+    <div class="cv-grid">
+      <media-res-3d lazy sin-ficha></media-res-3d>
+      <aside class="cv-ficha" aria-live="polite">
+        <span class="cv-tag">Media res</span>
+        <h3>Elegí un corte</h3>
+        <p class="cv-desc">Tocá cualquier parte del animal. Cada corte muestra sus músculos, su hueso (si lo lleva) y para qué conviene.</p>
+        <div class="cv-extra"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script type="module">
+  // Carpeta donde quedó el repo en el hosting (con barra final).
+  const BASE = '/3d/';
+  // Para pedir un corte por WhatsApp desde la ficha (dejar '' para ocultar el botón).
+  const WHATSAPP = '';   // ej. '5492235551234'
+
+  await import(BASE + 'embed/media-res-3d.js');
+  const sec = document.getElementById('cortes');
+  const visor = sec.querySelector('media-res-3d');
+  visor.setAttribute('src', BASE + 'viewer/index.html');
+
+  const datos = await fetch(BASE + 'data/cortes.json').then(r => r.json());
+  const $ = s => sec.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  // Botones de grupo
+  const chips = $('.cv-chips');
+  const btn = (txt, fn) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = txt; b.onclick = fn; chips.append(b); return b; };
+  btn('Media res entera', () => visor.reset()).dataset.g = '';
+  for (const [id, g] of Object.entries(datos.grupos)) btn(g.nombre, () => visor.grupo(id)).dataset.g = id;
+
+  function ficha(e) {
+    chips.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.g === (e.grupo || ''))));
+    const c = e.corte && datos.cortes[e.corte];
+    const g = e.grupo && datos.grupos[e.grupo];
+    if (c) {
+      const sub = e.sub && (c.subcortes || []).find(s => s.id === e.sub);
+      $('.cv-tag').textContent = datos.grupos[c.grupo]?.nombre || '';
+      $('h3').textContent = sub ? sub.nombre : c.nombre;
+      $('.cv-desc').textContent = sub ? sub.descripcion : c.descripcion;
+      $('.cv-extra').innerHTML = `
+        <div class="cv-usos">${(c.usos || []).map(u => `<span>${esc(u)}</span>`).join('')}</div>
+        <dl>
+          ${c.peso ? `<dt>Peso</dt><dd>${esc(c.peso)}</dd>` : ''}
+          ${c.grasa ? `<dt>Grasa</dt><dd>${esc(c.grasa)}</dd>` : ''}
+          ${c.hueso ? `<dt>Hueso</dt><dd>${esc(c.hueso)}</dd>` : ''}
+          ${c.musculos ? `<dt>Músculos</dt><dd>${esc(c.musculos)}</dd>` : ''}
+        </dl>
+        ${WHATSAPP ? `<a class="cv-cta" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola! Quería consultar por ' + c.nombre)}">Pedir ${esc(c.nombre)}</a>` : ''}`;
+    } else if (g) {
+      $('.cv-tag').textContent = 'Grupo';
+      $('h3').textContent = g.nombre; $('.cv-desc').textContent = g.descripcion; $('.cv-extra').innerHTML = '';
+    } else {
+      $('.cv-tag').textContent = 'Media res';
+      $('h3').textContent = 'Elegí un corte';
+      $('.cv-desc').textContent = 'Tocá cualquier parte del animal. Cada corte muestra sus músculos, su hueso (si lo lleva) y para qué conviene.';
+      $('.cv-extra').innerHTML = '';
+    }
+  }
+  visor.addEventListener('corte-seleccionado', e => {
+    ficha(e.detail);
+    // Mantener el corte en la URL (#cortes/bife_angosto) para compartir enlaces.
+    history.replaceState(null, '', '#cortes' + (e.detail.corte ? '/' + e.detail.corte : ''));
+  });
+  // Enlaces entrantes: carnesveron.com/#cortes/vacio abre directamente el vacío.
+  const pedido = location.hash.match(/^#cortes\/([a-z_]+)/);
+  if (pedido && datos.cortes[pedido[1]]) visor.setAttribute('corte', pedido[1]);
+  // Cualquier enlace de la página con data-corte="asado" enfoca ese corte.
+  document.addEventListener('click', ev => {
+    const a = ev.target.closest('[data-corte]'); if (!a) return;
+    ev.preventDefault(); sec.scrollIntoView({ behavior: 'smooth' }); visor.enfocar(a.dataset.corte);
+  });
+</script>
+</body>
+</html>
