@@ -85,6 +85,7 @@ def proc_bones(Lf,idx,X0=None,Z0=None,VOX=0.004):
             _st=np.zeros((3,3,3),bool); _st[:,1,:]=True
             Rin=ndimage.binary_erosion(R,_st,iterations=2)            # sin asomar por arriba, abajo ni los extremos
             bb=tproc&Rin
+            if 'bone' in LOIN: bb=LOIN['bone']&(R|ndimage.binary_dilation(R,iterations=1))
             out['bife_angosto']=(bb,np.zeros_like(R))
     # ---- costillar: costillas con su recorrido real, embebidas contra la cara interna (pleura) ----
     RM=rib_maps(NZ,NX,X0,Z0,VOX) if X0 is not None else None
@@ -135,7 +136,7 @@ def fill_spine(L,solid,idx,ymid=124):
     """Lleva la carne de los cortes del tren (y aguja/espinazo) hasta la línea media, donde está la columna:
     el bife con hueso es músculo pegado a la vértebra, sin hueco entre ambos."""
     NZ,NY,NX=L.shape; add=0
-    for c in ('aguja','bife_ancho','bife_angosto','espinazo','pecho'):
+    for c in ('aguja','bife_ancho','espinazo','pecho'):
         if c not in idx: continue
         k=idx[c]; R=(L==k)&solid
         for z in np.nonzero(R.any((1,2)))[0]:
@@ -351,3 +352,60 @@ def cap_ventral(L,solid,idx,k,pct=35):
         _,ind=ndimage.distance_transform_edt(~other,return_indices=True)
         L[ex]=L[ind[0][ex],ind[1][ex],ind[2][ex]]
     return int(ex.sum())
+
+LOIN={}
+def loin_template(L,solid,idx,ymid=124,nv=7):
+    """Bife angosto como en la res real (corte transversal tipo T-bone, IPCVA):
+    apófisis espinosa en la línea media, cuerpo vertebral (media vértebra por el aserrado),
+    apófisis transversa hacia lateral; el ojo de bife apoyado en el ángulo espinosa/transversa con su
+    tapa de grasa y cordón, y el lomo (psoas) debajo de la transversa, contra el cuerpo."""
+    NZ,NY,NX=L.shape
+    ka,kl=idx['bife_angosto'],idx['lomo']
+    R=(L==ka)&solid; Lo=(L==kl)&solid
+    zs=np.nonzero((R|Lo).any((1,2)))[0]
+    zr=[z for z in zs if Lo[z].sum()>150]
+    if not zr: return 0
+    z0,z1=min(zr),max(zr)+1
+    zz=np.arange(z0,z1)
+    xt=np.array([np.nonzero(solid[z,ymid-6:ymid+1].any(0))[0].max() for z in zz],float)
+    xt=ndimage.uniform_filter1d(xt,9,mode='nearest')
+    yi=np.arange(NY)[:,None].astype(float); xi=np.arange(NX)[None,:].astype(float)
+    bone=np.zeros(L.shape,bool); eye=np.zeros(L.shape,bool); cap=np.zeros(L.shape,bool); pso=np.zeros(L.shape,bool)
+    Lv=(z1-z0)/nv
+    for j,z in enumerate(zz):
+        t=xt[j]; ph=((z-z0)%Lv)/Lv; u=(z-z0)/max(z1-z0-1,1)
+        e=1.0-0.25*np.clip(abs(u-0.5)*2-0.6,0,1)/0.4             # extremos levemente más chicos (sierra)
+        dy=ymid-yi; dx=t-xi
+        spin=(dy>=-0.5)&(dy<=1.2)&(dx>=1.5)&(dx<=24)&(ph>0.18)&(ph<0.82)
+        body=((dy/8.0)**2+((dx-30)/7.0)**2<1)&(dy>=-0.5)
+        disc=(ph<0.06)|(ph>0.94)
+        body&=~(disc&((dy>5)|(abs(dx-30)>5)))                      # disco: el cuerpo se angosta entre vértebras
+        tp=(dx>=23.5)&(dx<=26.2)&(dy>=6)&(dy<=6+22*e*(1-0.35*abs(ph-0.5)*2))&(ph>0.14)&(ph<0.86)
+        b=spin|body|tp
+        # ojo (longissimus): superelipse que llena el ángulo espinosa/transversa
+        ey=(dy-1.2-14.0*e)/(14.0*e); ex=(dx-12.5)/(11.0)
+        oj=(np.abs(ey)**2.6+np.abs(ex)**2.6<1)&(dy>1.2)&(dx>1.0)&(dx<23.5)
+        cp=ndimage.binary_dilation(oj,iterations=2)&~oj&(dx>-0.5)&(dx<16)&(dy>1.2)
+        cord=((dy-1.2-29*e)/(5.0))**2+((dx-9)/7.0)**2<1                 # cordón lateral del bife angosto
+        cp|=cord&(dx>0)&~oj
+        ps=(((dy-14.0)/11.0)**2+((dx-33.4)/8.2)**2<1)&(dx>26.2)&(dy>6.5)
+        ps|=(dx>=23.5)&(dx<=26.4)&(dy>6)&(dy<=6+18*e)            # entre transversas: músculos intertransversos, sin hueco
+        bone[z]=b; eye[z]=oj&~b; cap[z]=cp&~b&~oj; pso[z]=ps&~b&~oj&~cp
+    new=eye|cap|pso|bone
+    allowed=(L<0)|~solid|R|Lo|np.isin(L,[idx[c] for c in ('vacio','matambre','hueso') if c in idx])
+    new&=allowed
+    # lo viejo del bife/lomo fuera de la plantilla pasa al vecino más cercano
+    old=(R|Lo); old[:z0]=False; old[z1:]=False
+    keep=R&old&ndimage.binary_dilation(new,iterations=2)&~new
+    L[keep]=ka
+    rest=old&~new&~keep
+    solid[new]=True
+    L[(eye|cap|bone)&new]=ka; L[pso&new]=kl
+    if rest.any():
+        other=solid&(L>=0)&~np.isin(L,[ka,kl])
+        sub=slice(max(z0-2,0),min(z1+2,NZ))
+        _,ind=ndimage.distance_transform_edt(~other[sub],return_indices=True)
+        rz=rest[sub]; tgt=L[sub][ind[0][rz],ind[1][rz],ind[2][rz]]
+        Ls=L[sub]; Ls[rz]=tgt
+    LOIN['bone']=bone&new; LOIN['z']=(z0,z1)
+    return int(new.sum()),int(rest.sum()),(z0,z1)

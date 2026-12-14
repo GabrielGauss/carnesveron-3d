@@ -200,8 +200,8 @@ from procbone import clean_cut
 for _n,_o3,_o2 in (('tortuguita',2,0),('carnaza_paleta',2,0),('marucha',2,0),('cogote',2,0),('brazuelo',2,0),('garron',1,0),('chingolo',2,0),('nalga_adentro',2,0),('nalga_afuera',1,0),('bola_lomo',1,0),('cuadril',1,0),('aguja',1,0),('lomo',1,0),('pecho',2,0),
                    ('matambre',0,3),('falda',2,3),('vacio',0,2),('asado',0,2),('colita_cuadril',1,0),('azotillo',1,0),('roast_beef',1,0)):
     if _n in idx: print('clean',_n,clean_cut(L,solid,idx,idx[_n],_o3,_o2))
-from procbone import cap_ventral
-print('angosto cap',cap_ventral(L,solid,idx,idx['bife_angosto']))
+from procbone import loin_template, LOIN
+print('loin',loin_template(L,solid,idx))
 from procbone import round_leg
 print('foreleg',round_leg(L,solid,idx,idx['brazuelo'],88))
 g=np.where(solid&(g<=0),VOX*2.0,g)   # el relleno hasta la columna es cuerpo: que la malla no lo recorte
@@ -242,7 +242,7 @@ PB=proc_bones(Lfull,idx,X0=X0,Z0=Z0,VOX=VOX)
 PBB=np.zeros(L.shape,np.int8); PBC=np.zeros(L.shape,bool)
 for _c,(_b,_cm) in PB.items(): PBB[_b]=idx[_c]+1; PBC|=_cm
 np.savez_compressed(_W+'/vol/bonevox.npz',PBB=PBB,PBC=PBC)
-_inb=np.isin(Lfull,[idx[c] for c in BCUT if c in idx])
+_inb=np.isin(Lfull,[idx[c] for c in list(BCUT)+['lomo'] if c in idx])
 boneM=(boneM&~prot&~_inb)|(PBB>0)|PBC
 L[boneM]=-1
 print('bone vox',int(boneM.sum()),'meat vox',int((L>=0).sum()))
